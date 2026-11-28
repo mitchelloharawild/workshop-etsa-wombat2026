@@ -1291,7 +1291,7 @@ Days first: applying `time_is_complete_at()` to half-hours also drops the weeks 
 
 ### Temporal aggregation
 
-`stat_summary_time()` aggregates within the plot.
+As with annual gas production, `stat_summary_time()` can aggregate within the plot.
 
 ```{r}
 #| echo: true

@@ -139,7 +139,7 @@ show each day directly.
 
 1. Annual, weekly and daily patterns are hidden at 30 minutes
 2. Weekly totals, keeping only complete weeks
-3. `stat_summary_time()`
+3. `stat_summary_time()`, recalling annual gas production in session 1
 4. Season plot over ISO years
 5. Pedestrians: annual, then **Ex 12** on the weekly pattern and its answer
 
