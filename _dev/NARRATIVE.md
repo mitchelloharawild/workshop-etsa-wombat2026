@@ -172,12 +172,14 @@ Before looking at daily patterns:
 
 | Question | Tool |
 |---|---|
+| Which series are interesting? | Features |
 | What patterns are there? | Time plot |
+| Is it trend or seasonality? | STL decomposition |
 | What shape is the seasonality? | Season plot (`coord_loop()`) |
 | Is the seasonality changing? | Seasonal subseries plot |
 | Are holidays different? | Calendar plot |
-| Is it trend or seasonality? | STL decomposition |
-| Which series are interesting? | Features |
+
+The rows follow an analysis from start to finish, as in Ex 15.
 
 ### Close
 
