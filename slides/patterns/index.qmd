@@ -1238,41 +1238,6 @@ Match each time series (1-4) to its ACF (A-D).
 
 ## {}
 
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### Visualising time series
-
-::: {.callout-caution}
-## Exercise 5
-
-Visualise and describe the temporal patterns of visitors to Victoria in the `tourism` dataset.
-
-Here's some code to get you started:
-
-```{r}
-#| echo: true
-vic_tourism <- tourism |> 
-  filter(State == "Victoria") |> 
-  summarise(Trips = sum(Trips))
-vic_tourism |> 
-  autoplot(Trips)
-```
-
-
-:::
-
-:::
-:::
-
-![](../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg){.image-left}
-
-## {}
-
 ### Seasonal or Cyclical?
 
 These common patterns are commonly confused, can you tell them apart?
@@ -1417,6 +1382,41 @@ Daily Amazon closing stock price: seasonal, cyclical, both or neither?
 :::
 :::
 
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### Visualising time series
+
+::: {.callout-caution}
+## Exercise 5
+
+Visualise and describe the temporal patterns of visitors to Victoria in the `tourism` dataset.
+
+Here's some code to get you started:
+
+```{r}
+#| echo: true
+vic_tourism <- tourism |> 
+  filter(State == "Victoria") |> 
+  summarise(Trips = sum(Trips))
+vic_tourism |> 
+  autoplot(Trips)
+```
+
+
+:::
+
+:::
+:::
+
+![](../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg){.image-left}
 
 ## {}
 

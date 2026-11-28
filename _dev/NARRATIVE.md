@@ -63,9 +63,9 @@ The workshop is on 30 November 2026, 1:30pm to 5:00pm: 3 hours of content and a
 4. Lag plots
 5. Morph: time plot → lag plots → ACF (beer)
 6. ACF plots (scripts), then a poll matching series to their ACF
-7. **Ex 5**: describe the patterns of Victorian tourism
-8. Seasonal or cyclical? Definitions, then polls on deaths (seasonal), lynx
-   (cyclical), bricks (both) and Amazon (neither)
+7. Seasonal or cyclical? Definitions, then polls on deaths (seasonal), lynx
+   (cyclical), bricks (both) and Amazon (neither), each with its ACF
+8. **Ex 5**: describe the patterns of Victorian tourism
 
 ### 5. Decomposition
 
