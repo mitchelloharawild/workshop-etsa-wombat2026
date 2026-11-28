@@ -36,13 +36,13 @@ source("../R/morph/acf.R")
 source("../R/webr-slider.R")
 ```
 
+## {}
+
 ```{=html}
 <script src="../libs/d3.min.js"></script>
 <script src="../libs/plot.umd.min.js"></script>
 <script src="../libs/webr-slider.js"></script>
 ```
-
-## {}
 
 ::: columns
 ::: {.column width="40%"}

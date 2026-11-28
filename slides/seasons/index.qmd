@@ -55,13 +55,13 @@ source("../R/morph/subseries.R")
 source("../R/loop-slider.R")
 ```
 
+## {}
+
 ```{=html}
 <script src="../libs/d3.min.js"></script>
 <script src="../libs/plot.umd.min.js"></script>
 <script src="../libs/loop-slider.js"></script>
 ```
-
-## {}
 
 ::: columns
 ::: {.column width="40%"}
