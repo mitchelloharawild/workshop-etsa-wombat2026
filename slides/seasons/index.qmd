@@ -1145,21 +1145,21 @@ Useful for annual seasonality.
 
 ::: {.fragment .fade-up}
 ::: callout-note
-## Calendar plots
-
-Lay out time like a calendar.
-
-Useful for holidays and sub-daily patterns.
-:::
-:::
-
-::: {.fragment .fade-up}
-::: callout-note
 ## Seasonal decomposition
 
 Separate each seasonal pattern with MSTL (multiple STL).
 
 Best for daily / weekly seasonality.
+:::
+:::
+
+::: {.fragment .fade-up}
+::: callout-note
+## Calendar plots
+
+Lay out time like a calendar.
+
+Useful for holidays and sub-daily patterns.
 :::
 :::
 
@@ -1463,7 +1463,7 @@ pedestrian |>
 
 ### Time zones
 
-Local time repeats when daylight saving ends.
+Daily patterns follow the local clock, which repeats when daylight saving ends.
 
 ```{r}
 #| echo: true
@@ -1561,153 +1561,6 @@ Local time aligns human behaviour, absolute time shows when events coincide.
 :::
 
 ![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
-
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### Calendar plots
-
-Using calendar layouts for time plots helps to visualise a large number of frequent (sub-daily) observations.
-
-This is especially useful to show calendar specific patterns such as holidays.
-
-```{r}
-#| echo: true
-#| eval: false
-vic_elec |>
-  filter(
-    yearmonth(Time) <= yearmonth("2012 Apr")
-  ) |>
-  ggplot(aes(
-    x = Time, y = Demand,
-    colour = Holiday, group = 1
-  )) +
-  geom_time_line() +
-  coord_calendar(
-    rows = weeks(1L), cols = months(2L)
-  )
-```
-
-:::
-:::
-
-![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
-
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-```{r}
-#| fig-height: 10
-vic_elec |>
-  filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
-  ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
-  geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
-  scale_y_continuous(breaks = NULL) +
-  theme(legend.position = "bottom")
-```
-
-:::
-:::
-
-![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
-
-## {.fragment-remove}
-
-::: columns
-
-::: {.column width="60%"}
-
-### Calendar plots
-
-::: callout-caution
-
-## Exercise 13
-
-Create a calendar plot for the first few months of pedestrians at Southern Cross Station.
-
-Here's some code to get you started.
-
-```{r}
-#| echo: true
-#| eval: false
-pedestrian |> 
-  filter(Sensor == "Southern Cross Station") |> 
-  filter(yearmonth(Date_Time) <= yearmonth(???)) |> 
-  ggplot(aes(x = ???, y = ???)) + 
-  geom_time_line() + 
-  coord_???(rows = ???, cols = ???)
-```
-
-Can you see any holiday effects?
-
-:::
-
-:::
-:::
-
-![](../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg){.image-right}
-
-
-## {.fragment-remove}
-
-::: columns
-
-::: {.column width="60%"}
-
-### Calendar plots
-
-::: {.fragment .fade-out fragment-index=1}
-```{r}
-#| echo: true
-#| eval: false
-pedestrian |>
-  filter(Sensor == "Southern Cross Station") |>
-  filter(
-    yearmonth(Date_Time) <= yearmonth("2015 Apr")
-  ) |>
-  ggplot(aes(x = Date_Time, y = Count)) +
-  geom_time_line() +
-  coord_calendar(
-    rows = weeks(1L), cols = months(2L)
-  ) +
-  scale_y_continuous(breaks = NULL) +
-  labs(x = "Time", y = "Pedestrian count")
-```
-:::
-
-::: {.fragment .fade-up fragment-index=1}
-```{r}
-#| fig-height: 8.5
-pedestrian |>
-  filter(Sensor == "Southern Cross Station") |>
-  filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
-  ggplot(aes(x = Date_Time, y = Count)) +
-  geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
-  scale_y_continuous(breaks = NULL) +
-  labs(x = "Time", y = "Pedestrian count")
-```
-:::
-
-:::
-:::
-
-![](../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg){.image-right}
 
 
 ## {.fragment-remove}
@@ -1852,7 +1705,7 @@ Recall the STL decomposition is additive, so interactions between different seas
 ### Seasonal decomposition
 
 ::: callout-caution
-## Exercise 14
+## Exercise 13
 
 Use an STL decomposition and `gg_season()` to clearly show the seasonal patterns in pedestrian traffic.
 
@@ -1981,6 +1834,153 @@ ped_dcmp |>
     time_breaks = hours(6L),
     time_labels = "{cyc(hour, day)}h"
   )
+```
+:::
+
+:::
+:::
+
+![](../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg){.image-right}
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### Calendar plots
+
+When seasonal patterns interact, or some days are different, look at each day directly.
+
+Calendar layouts show many frequent (sub-daily) observations, and calendar specific patterns such as holidays.
+
+```{r}
+#| echo: true
+#| eval: false
+vic_elec |>
+  filter(
+    yearmonth(Time) <= yearmonth("2012 Apr")
+  ) |>
+  ggplot(aes(
+    x = Time, y = Demand,
+    colour = Holiday, group = 1
+  )) +
+  geom_time_line() +
+  coord_calendar(
+    rows = weeks(1L), cols = months(2L)
+  )
+```
+
+:::
+:::
+
+![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+```{r}
+#| fig-height: 10
+vic_elec |>
+  filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
+  ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
+  geom_time_line() +
+  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  scale_y_continuous(breaks = NULL) +
+  theme(legend.position = "bottom")
+```
+
+:::
+:::
+
+![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Calendar plots
+
+::: callout-caution
+
+## Exercise 14
+
+Create a calendar plot for the first few months of pedestrians at Southern Cross Station.
+
+Here's some code to get you started.
+
+```{r}
+#| echo: true
+#| eval: false
+pedestrian |> 
+  filter(Sensor == "Southern Cross Station") |> 
+  filter(yearmonth(Date_Time) <= yearmonth(???)) |> 
+  ggplot(aes(x = ???, y = ???)) + 
+  geom_time_line() + 
+  coord_???(rows = ???, cols = ???)
+```
+
+Can you see any holiday effects?
+
+:::
+
+:::
+:::
+
+![](../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Calendar plots
+
+::: {.fragment .fade-out fragment-index=1}
+```{r}
+#| echo: true
+#| eval: false
+pedestrian |>
+  filter(Sensor == "Southern Cross Station") |>
+  filter(
+    yearmonth(Date_Time) <= yearmonth("2015 Apr")
+  ) |>
+  ggplot(aes(x = Date_Time, y = Count)) +
+  geom_time_line() +
+  coord_calendar(
+    rows = weeks(1L), cols = months(2L)
+  ) +
+  scale_y_continuous(breaks = NULL) +
+  labs(x = "Time", y = "Pedestrian count")
+```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+```{r}
+#| fig-height: 8.5
+pedestrian |>
+  filter(Sensor == "Southern Cross Station") |>
+  filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
+  ggplot(aes(x = Date_Time, y = Count)) +
+  geom_time_line() +
+  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  scale_y_continuous(breaks = NULL) +
+  labs(x = "Time", y = "Pedestrian count")
 ```
 :::
 

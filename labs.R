@@ -290,43 +290,6 @@ dst |>
   )
 
 
-# Demo: Calendar plot of electricity demand ----
-vic_elec |>
-  filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
-  ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
-  geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
-  scale_y_continuous(breaks = NULL) +
-  theme(legend.position = "bottom")
-
-
-# Exercise 13: Calendar plot of pedestrians ----
-pedestrian |>
-  filter(Sensor == "Southern Cross Station") |>
-  filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
-  ggplot(aes(x = Date_Time, y = Count)) +
-  geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
-  scale_y_continuous(breaks = NULL) +
-  labs(x = "Time", y = "Pedestrian count")
-# Holidays (e.g. Easter and Anzac Day) have much lower counts.
-
-
-# Exercise 14: Seasonal decomposition of pedestrians ----
-ped_dcmp <- pedestrian |>
-  filter(Sensor == "Southern Cross Station") |>
-  fill_gaps(Count = 0) |>
-  model(STL(Count)) |>
-  components()
-ped_dcmp |>
-  autoplot()
-ped_dcmp |>
-  gg_season(season_year, period = years(1L))
-ped_dcmp |>
-  gg_season(season_week, period = weeks(1L))
-# The weekly pattern interacts with the daily pattern, so this model
-# doesn't work well here.
-
 # Demo: Decomposing multiple seasonalities ----
 dcmp <- vic_elec |>
   model(STL(
@@ -350,6 +313,43 @@ dcmp |>
 # Specific combinations of seasonal patterns
 dcmp |>
   gg_season(season_day + season_week, period = weeks(1L))
+
+
+# Exercise 13: Seasonal decomposition of pedestrians ----
+ped_dcmp <- pedestrian |>
+  filter(Sensor == "Southern Cross Station") |>
+  fill_gaps(Count = 0) |>
+  model(STL(Count)) |>
+  components()
+ped_dcmp |>
+  autoplot()
+ped_dcmp |>
+  gg_season(season_year, period = years(1L))
+ped_dcmp |>
+  gg_season(season_week, period = weeks(1L))
+# The weekly pattern interacts with the daily pattern, so this model
+# doesn't work well here.
+
+# Demo: Calendar plot of electricity demand ----
+vic_elec |>
+  filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
+  ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
+  geom_time_line() +
+  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  scale_y_continuous(breaks = NULL) +
+  theme(legend.position = "bottom")
+
+
+# Exercise 14: Calendar plot of pedestrians ----
+pedestrian |>
+  filter(Sensor == "Southern Cross Station") |>
+  filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
+  ggplot(aes(x = Date_Time, y = Count)) +
+  geom_time_line() +
+  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  scale_y_continuous(breaks = NULL) +
+  labs(x = "Time", y = "Pedestrian count")
+# Holidays (e.g. Easter and Anzac Day) have much lower counts.
 
 
 # Exercise 15: Exploring many series ----

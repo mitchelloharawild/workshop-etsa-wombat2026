@@ -453,6 +453,37 @@ pedestrian |>
 ::: {.callout-caution}
 ## Exercise 13
 
+Use an STL decomposition and `gg_season()` to clearly show the seasonal patterns in pedestrian traffic.
+:::
+
+```r
+ped_dcmp <- pedestrian |>
+  filter(Sensor == "Southern Cross Station") |>
+  fill_gaps(Count = 0) |>
+  model(STL(Count)) |>
+  components()
+ped_dcmp |>
+  autoplot()
+```
+
+::: {.callout-note collapse="true"}
+## Solution
+
+```r
+ped_dcmp |>
+  gg_season(season_year, period = years(1L))
+ped_dcmp |>
+  gg_season(season_week, period = weeks(1L))
+```
+
+The weekly seasonal pattern interacts with the daily seasonal pattern, so the model doesn't work here. STL is additive, so interactions between different seasonalities are not captured.
+:::
+
+## Exercise 14
+
+::: {.callout-caution}
+## Exercise 14
+
 Create a calendar plot for the first few months of pedestrians at Southern Cross Station.
 
 Can you see any holiday effects?
@@ -482,37 +513,6 @@ pedestrian |>
 ```
 
 Holidays (such as Easter and Anzac Day) have much lower counts.
-:::
-
-## Exercise 14
-
-::: {.callout-caution}
-## Exercise 14
-
-Use an STL decomposition and `gg_season()` to clearly show the seasonal patterns in pedestrian traffic.
-:::
-
-```r
-ped_dcmp <- pedestrian |>
-  filter(Sensor == "Southern Cross Station") |>
-  fill_gaps(Count = 0) |>
-  model(STL(Count)) |>
-  components()
-ped_dcmp |>
-  autoplot()
-```
-
-::: {.callout-note collapse="true"}
-## Solution
-
-```r
-ped_dcmp |>
-  gg_season(season_year, period = years(1L))
-ped_dcmp |>
-  gg_season(season_week, period = weeks(1L))
-```
-
-The weekly seasonal pattern interacts with the daily seasonal pattern, so the model doesn't work here. STL is additive, so interactions between different seasonalities are not captured.
 :::
 
 ## Exercise 15

@@ -128,7 +128,9 @@ A chain of "can we do better?" with Australian gas production:
 ### 3. Complex seasonality
 
 Introduced with Victorian electricity demand (four animations), then three
-strategies, presented in this order.
+strategies, presented in this order. Aggregation hides some seasons, MSTL
+models them, and where the model fails (interactions, holidays) calendar plots
+show each day directly.
 
 #### 3a. Temporal aggregation
 
@@ -138,20 +140,26 @@ strategies, presented in this order.
 4. Season plot over ISO years
 5. Pedestrians: annual, then **Ex 12** on the weekly pattern and its answer
 
-#### 3b. Time zones and calendar plots
+#### 3b. Time zones
+
+Before looking at daily patterns:
 
 1. Daylight saving: repeated hours, and days that aren't 24 hours
 2. Absolute and local time on a plot
-3. `coord_calendar()` with electricity demand and holidays
-4. **Ex 13**: calendar plot of pedestrians, then the answer
 
 #### 3c. Seasonal decomposition (MSTL)
 
 1. Decompose annual, weekly and daily seasonality
 2. Season plot of each, then combined; the model is additive
-3. **Ex 14**: decompose pedestrian counts
+3. **Ex 13**: decompose pedestrian counts
 4. The model fails when seasonalities interact
 5. Combine them, and separate weekdays from weekends
+
+#### 3d. Calendar plots
+
+1. When seasonalities interact or days differ, look at each day directly
+2. `coord_calendar()` with electricity demand and holidays
+3. **Ex 14**: calendar plot of pedestrians, then the answer
 
 ### 4. Synthesis
 
