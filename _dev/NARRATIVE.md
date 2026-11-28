@@ -106,9 +106,10 @@ Each plot is motivated by a limitation of the one before it.
 ### 1. Season plots (looping time)
 
 1. **Ex 8**: `coord_loop()`, then the answer
-2. Morph: how looping works
-3. **Ex 9**: describe the shape; poll on the trough month
-4. Why loop time, rather than use seasonal factors?
+2. Morph: how looping works (after Ex 8, as its last step is the answer)
+3. Why loop time, rather than use seasonal factors? (follows the morph's
+   December to January connection)
+4. **Ex 9**: describe the shape; poll on the trough month
 5. Circular time: `coord_radial()`
 6. The helper `gg_season()` and its `period`
 7. Slider: what if the loop is the wrong length?

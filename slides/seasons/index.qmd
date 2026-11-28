@@ -351,6 +351,43 @@ December still connects to the next January.
 
 ::: {.column width="60%"}
 
+### Why loop time?
+
+Without `coord_loop()`, the season plot needs seasonal factors.
+
+```{r}
+#| echo: true
+#| eval: false
+aes(
+  x = lubridate::month(Month, label = TRUE),
+  group = lubridate::year(Month)
+)
+```
+
+::: {.callout-important}
+## Seasonal factors are error-prone
+
+* the wrong `group` draws sawtooth lines
+* December isn't connected to January
+* each month has equal length
+* `x` and `group` both change with the season
+:::
+
+:::
+:::
+
+![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
 ### Visualising seasonality
 
 ```{r}
@@ -404,43 +441,6 @@ In which month are the fewest scripts usually issued?
 
 :::
 :::
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### Why loop time?
-
-Without `coord_loop()`, the season plot needs seasonal factors.
-
-```{r}
-#| echo: true
-#| eval: false
-aes(
-  x = lubridate::month(Month, label = TRUE),
-  group = lubridate::year(Month)
-)
-```
-
-::: {.callout-important}
-## Seasonal factors are error-prone
-
-* the wrong `group` draws sawtooth lines
-* December isn't connected to January
-* each month has equal length
-* `x` and `group` both change with the season
-:::
-
-:::
-:::
-
-![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
-
 
 ## {}
 
