@@ -44,10 +44,12 @@ The workshop is on 30 November 2026, 1:30pm to 5:00pm: 3 hours of content and a
 2. Time classes for each granularity
 3. Arithmetic and durations
 4. Linear and cyclical time
-5. Mixing granularities: conversions must be certain
-6. mixtime as a tsibble index; update the workshop datasets
-7. Creating a tsibble: tidy, class the time, convert (follow along with `tourism`)
-8. **Ex 3**: redo Ex 2 with the appropriate time class
+5. Extra: `time_components()` and `time_parse()` with `lin()` and `cyc()`
+   (skippable; the notation returns in axis labels)
+6. Mixing granularities: conversions must be certain
+7. mixtime as a tsibble index; update the workshop datasets
+8. Creating a tsibble: tidy, class the time, convert (follow along with `tourism`)
+9. **Ex 3**: redo Ex 2 with the appropriate time class
 
 ### 3. Manipulating time series
 
@@ -90,7 +92,7 @@ The workshop is on 30 November 2026, 1:30pm to 5:00pm: 3 hours of content and a
 ### Close
 
 Break slide, previewing seasonal patterns, multiple seasonality and holiday
-effects. An extra slide on `time_components()` and `time_parse()` follows it.
+effects.
 
 ## Session 2: seasonality and calendrical patterns
 
