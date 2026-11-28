@@ -246,7 +246,9 @@ Install them with:
 install.packages("fpp3")
 
 # Time classes, time graphics, and features
-install.packages(c("mixtime", "ggtime", "feasts"))
+install.packages(
+  c("mixtime", "ggtime", "feasts")
+)
 ```
 
 :::
@@ -262,24 +264,17 @@ install.packages(c("mixtime", "ggtime", "feasts"))
 ### Tidy time series packages
 
 ```r
-# Data manipulation
-library(dplyr)
-# Plotting functions
-library(ggplot2)
-# Time series class
-library(tsibble)
-# Tidy time series datasets
-library(tsibbledata)
-# Feature extraction and statistics
-library(feasts)
-# Grammar of time series graphics
-library(ggtime)
-# Semantic time vectors
-library(mixtime)
+library(dplyr)       # Data manipulation
+library(ggplot2)     # Plotting functions
+library(tsibble)     # Time series class
+library(tsibbledata) # Time series datasets
+library(feasts)      # Features and statistics
+library(ggtime)      # Time series graphics
+library(mixtime)     # Semantic time vectors
 ```
 ::: {.fragment .fade-in}
 
-![](resources/fpp3.svg){style="height:200px;float:right;padding-left:10px;margin-top:-50px"}
+![](resources/fpp3.svg){style="height:200px;float:right;padding-left:10px;margin-top:-20px"}
 ```r
 # All of the above
 library(fpp3)
@@ -388,6 +383,7 @@ The quarterly visitors to Australia are found in the `tourism` dataset.
 ```{r}
 #| echo: true
 #| message: false
+#| R.options: !expr list(width = 54, pillar.print_max = 5, pillar.print_min = 5)
 library(fpp3)
 tourism
 ```
@@ -446,6 +442,7 @@ pedestrian
 ```
 ```{r}
 #| message: false
+#| R.options: !expr list(width = 54, pillar.print_max = 5, pillar.print_min = 5)
 as_tibble(pedestrian)
 ```
 
@@ -483,6 +480,7 @@ It is created with `as_tsibble()`.
 
 ```{r}
 #| echo: true
+#| R.options: !expr list(width = 54, pillar.print_max = 5, pillar.print_min = 5)
 tourism |> 
   as_tsibble(
     key = c(Region, State, Purpose),
@@ -518,9 +516,8 @@ Then use `as_tsibble()` to convert it into a tsibble.
 #| eval: false
 #| echo: true
 library(fpp3)
-read.csv(
-  "https://workshop.nectric.com.au/wombat2026/data/aus_accommodation.csv"
-)
+url <- "https://workshop.nectric.com.au/wombat2026/"
+read.csv(paste0(url, "data/aus_accommodation.csv"))
 ```
 
 :::
@@ -588,8 +585,6 @@ tribble(
 ```
 
 :::{.callout-tip}
-## Sub-daily granularity
-
 `mixtime()` finds the granularity (e.g. 30 minutes), `datetime()` uses seconds.
 :::
 
@@ -653,7 +648,7 @@ date("2026-12-25") - date("2026-11-30")
 
 ### Linear and cyclical time
 
-Linear time moves forward, cyclical time repeats.
+Linear time moves on, cyclical time repeats.
 
 ```{r}
 #| echo: true
@@ -664,7 +659,7 @@ day_of_week(today)
 ```
 
 ::: {.fragment .fade-up}
-Cyclical time is useful for finding specific seasons.
+Cyclical time finds specific seasons.
 
 ```{r}
 #| echo: true
@@ -708,12 +703,10 @@ Use the same parts to parse text.
 
 ```{r}
 #| echo: true
-time_parse(
-  "30/11/2026", format = paste0(
-    "{cyc(day, month)}/{cyc(month, year)}/",
-    "{lin(year)}"
-  )
-)
+time_parse("30/11/2026", format = paste0(
+  "{cyc(day, month)}/{cyc(month, year)}/",
+  "{lin(year)}"
+))
 ```
 :::
 
@@ -723,7 +716,7 @@ time_parse(
 ![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
 
-## {}
+## {.fragment-remove}
 
 ::: columns
 
@@ -734,6 +727,7 @@ time_parse(
 
 ### Mixing granularities
 
+::: {.fragment .fade-out fragment-index=1}
 Time of different granularities can be combined...
 
 ```{r}
@@ -743,8 +737,9 @@ c(
   date("2026-11-30")
 )
 ```
+:::
 
-::: {.fragment .fade-up}
+::: {.fragment .fade-up fragment-index=1}
 ... but only converted when the result is certain.
 
 ```{r}
@@ -755,6 +750,7 @@ year(yearmonth("2026 Nov"))
 ```{r}
 #| echo: true
 #| error: true
+#| R.options: !expr list(width = 54, cli.width = 54)
 # Weeks can span two months!
 yearmonth(yearweek(date("2026-11-30")))
 ```
@@ -833,9 +829,8 @@ Let's convert the tourism dataset into a tsibble.
 #| echo: true
 library(fpp3)
 library(mixtime)
-read.csv(
-  "https://workshop.nectric.com.au/wombat2026/data/tourism.csv"
-)
+url <- "https://workshop.nectric.com.au/wombat2026/"
+read.csv(paste0(url, "data/tourism.csv"))
 ```
 
 *Hint: parse text with `date()`, then use `yearquarter()`.*
@@ -1008,6 +1003,7 @@ The most common time series graphic is the "time plot", created with `autoplot()
 
 ```{r}
 #| echo: true
+#| fig-height: 4.5
 pbs_scripts <- PBS |>
   summarise(Scripts = sum(Scripts))
 pbs_scripts |>
@@ -1030,11 +1026,11 @@ pbs_scripts |>
 
 ### Time plots of mixed granularities
 
-`stat_summary_time()` aggregates in the plot.
+`stat_summary_time()` aggregates.
 
 ```{r}
 #| echo: true
-#| fig-height: 3.5
+#| fig-height: 3
 aus_production |>
   ggplot(aes(x = Quarter, y = Gas)) +
   geom_time_line(colour = "grey60") +
@@ -1122,7 +1118,8 @@ A lag plot compares observations with those before them, coloured by season.
 ```{r}
 #| echo: true
 aus_production |>
-  gg_lag(Gas, geom = "point", period = years(1L))
+  gg_lag(Gas, geom = "point",
+    period = years(1L))
 ```
 
 :::
@@ -1216,10 +1213,11 @@ Bars beyond the dashed lines are unlikely for uncorrelated data.
 
 ### ACF plots
 
-An ACF plot shows autocorrelations (lagged relationships). This helps to identify trends, seasons and cycles. Lags are durations (e.g. 12 months).
+ACF plots show autocorrelations, revealing trends, seasons and cycles.
 
 ```{r}
 #| echo: true
+#| fig-height: 4.5
 pbs_scripts |>
   ACF(Scripts) |> 
   autoplot()
@@ -1447,6 +1445,7 @@ Here's some code to get you started:
 
 ```{r}
 #| echo: true
+#| fig-height: 3.8
 vic_tourism <- tourism |> 
   filter(State == "Victoria") |> 
   summarise(Trips = sum(Trips))
@@ -1502,6 +1501,7 @@ $$y_t = S_t + T_t + R_t$$
 ```{r}
 #| echo: true
 #| code-fold: true
+#| fig-height: 4.3
 library(ggplot2)
 
 i <- 1:119
@@ -1672,7 +1672,8 @@ Estimate with `STL()`, then access the components with `components()`.
 
 ```{r}
 #| echo: true
-#| code-line-numbers: "4|5"
+#| code-line-numbers: "1-3|4|5|6"
+#| R.options: !expr list(width = 54, pillar.print_max = 4, pillar.print_min = 4)
 library(feasts)
 dcmp <- tourism |> 
   summarise(Trips = sum(Trips)) |> 
@@ -1848,7 +1849,7 @@ as_tsibble(a10_dcmp) |> autoplot(???)
 #| label: a10-dcmp
 #| echo: true
 #| fig-width: 7
-#| fig-height: 5
+#| fig-height: 4.5
 a10 <- PBS |>
   filter(ATC2 == "A10") |>
   summarise(Cost = sum(Cost) / 1e6)
@@ -1891,6 +1892,7 @@ For example, `tourism` contains 304 series.
 
 ```{r}
 #| echo: true
+#| R.options: !expr list(width = 54, pillar.print_max = 5, pillar.print_min = 5)
 tourism |> 
   distinct(Region, State, Purpose)
 ```
@@ -1994,10 +1996,12 @@ These features can then be plotted to reveal the patterns and structure of many 
 ```{r}
 #| label: features-plot
 #| echo: true
-#| fig-height: 5.5
+#| fig-height: 4
 tourism |>
   features(Trips, feat_stl) |>
-  ggplot(aes(x = trend_strength, y = seasonal_strength_year, col = Purpose)) +
+  ggplot(aes(x = trend_strength,
+    y = seasonal_strength_year,
+    col = Purpose)) +
   geom_point() + facet_wrap(vars(State))
 ```
 
@@ -2080,7 +2084,7 @@ tourism |>
 ```{r}
 #| label: season-plot
 #| echo: true
-#| fig-height: 4.8
+#| fig-height: 4.4
 tourism |>
   features(Trips, feat_stl) |>
   slice_max(seasonal_strength_year, n = 3) |>
@@ -2108,7 +2112,7 @@ tourism |>
 ```{r}
 #| label: trend-plot
 #| echo: true
-#| fig-height: 4.8
+#| fig-height: 4.4
 tourism |>
   features(Trips, feat_stl) |>
   slice_max(trend_strength, n = 3) |>
@@ -2169,15 +2173,16 @@ tourism |>
 
 ```{r}
 #| echo: true
-#| fig-height: 5
+#| fig-height: 4.4
 tourism |>
   features(Trips, feat_stl) |>
   filter(seasonal_strength_year > 0.6) |>
   ggplot(aes(
-    x = format(seasonal_peak_year), fill = Purpose
+    x = format(seasonal_peak_year),
+    fill = Purpose
   )) +
   geom_bar() +
-  labs(x = "Peak quarter", y = "Number of series")
+  labs(x = "Peak quarter", y = "Series count")
 ```
 
 :::

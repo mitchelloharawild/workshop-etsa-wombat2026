@@ -137,10 +137,11 @@ Restarted R? Catch up from the first session.
 
 ### Visualising temporal patterns
 
-Recall the time plot allowed us to identify temporal patterns including trend, seasonality, and cycles.
+Recall time plots reveal trend, seasonality, and cycles.
 
 ```{r}
 #| echo: true
+#| fig-height: 4.4
 pbs_scripts <- PBS |>
   summarise(Scripts = sum(Scripts))
 pbs_scripts |>
@@ -164,7 +165,7 @@ pbs_scripts |>
 
 ### Visualising temporal patterns
 
-Creating a time plot with `autoplot()` is quick and easy. A time plot can also be made with the grammar of time series graphics for more options.
+`autoplot()` is quick, but the grammar of time series graphics gives more options.
 
 ```{r}
 #| echo: true
@@ -194,7 +195,7 @@ Axis breaks use durations, and labels use calendar components.
 
 ```{r}
 #| echo: true
-#| fig-height: 3.2
+#| fig-height: 2.7
 pbs_scripts |>
   ggplot(aes(x = Month, y = Scripts)) +
   geom_time_line() +
@@ -453,11 +454,11 @@ In which month are the fewest scripts usually issued?
 
 ### Circular time
 
-Looped time can also be drawn around a circle.
+Loops can also be drawn around a circle.
 
 ```{r}
 #| echo: true
-#| fig-height: 4.5
+#| fig-height: 4
 pbs_scripts |>
   ggplot(aes(x = Month, y = Scripts)) +
   geom_time_line() +
@@ -557,6 +558,7 @@ The `aus_production` dataset contains the production of Australian Gas in petajo
 
 ```{r}
 #| echo: true
+#| fig-height: 4.6
 aus_production |>
   autoplot(Gas)
 ```
@@ -615,6 +617,7 @@ In which quarter does gas production peak?
 
 ```{r}
 #| echo: true
+#| fig-height: 4.6
 aus_production |>
   gg_season(Gas, period = years(1L))
 ```
@@ -651,6 +654,7 @@ It's hard to see the seasonality from the early data, how can we improve it?
 ::: {.fragment .fade-out fragment-index=1}
 ```{r}
 #| echo: true
+#| fig-height: 4.3
 aus_production |>
   gg_season(log(Gas), period = years(1L))
 ```
@@ -659,6 +663,7 @@ aus_production |>
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
 #| echo: true
+#| fig-height: 4.3
 aus_production |>
   gg_season(Gas, period = years(1L)) +
   scale_y_log10()
@@ -699,7 +704,7 @@ The trend makes it difficult to compare across and within seasons, can we remove
 ::: {.fragment .fade-out fragment-index=1}
 ```{r}
 #| echo: true
-#| fig-height: 4.5
+#| fig-height: 4
 aus_production |>
   model(STL(log(Gas))) |>
   components() |>
@@ -716,7 +721,7 @@ Recall that STL allows us to separate trend from seasonality, let's plot only th
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
 #| echo: true
-#| fig-height: 4.5
+#| fig-height: 4
 aus_production |>
   model(STL(log(Gas))) |>
   components() |>
@@ -768,8 +773,7 @@ aus_production |>
   model(STL(log(Gas))) |>
   components() |>
   ggplot(aes(
-    x = Quarter,
-    y = season_year,
+    x = Quarter, y = season_year,
     colour =
       format(Quarter, "Q{cyc(quarter, year)}")
   )) +
@@ -876,17 +880,15 @@ A 'seasonal sub-series plot' shows changing seasonality.
 
 ```{r}
 #| echo: true
-#| fig-height: 2.7
+#| fig-height: 2.5
 aus_production |>
   model(STL(log(Gas))) |>
   components() |>
   ggplot(aes(x = Quarter, y = season_year)) +
   geom_time_line() +
-  facet_grid(
-    cols = vars(
-      format(Quarter, "Q{cyc(quarter, year)}")
-    )
-  )
+  facet_grid(cols = vars(
+    format(Quarter, "Q{cyc(quarter, year)}")
+  ))
 ```
 
 :::
@@ -932,12 +934,12 @@ This plot is known as a **seasonal subseries plot**, which can be made quickly w
 ::: callout-tip
 ## Seasonal decomposition advised
 
-Seeing changes in seasonality when the data has trend, noise, and other patterns is tricky! This plot works best in combination with STL decomposition.
+Trend and noise hide changing seasonality, so this plot works best with STL decomposition.
 :::
 
 ```{r}
 #| echo: true
-#| fig-height: 4.2
+#| fig-height: 3.9
 aus_production |>
   model(STL(log(Gas))) |>
   components() |>
@@ -970,6 +972,7 @@ Is the seasonal pattern in the total subsidised prescriptions (`Scripts`) in Aus
 
 ```{r}
 #| echo: true
+#| fig-height: 4
 pbs_scripts <- PBS |>
   summarise(Scripts = sum(Scripts))
 pbs_scripts |>
@@ -1025,7 +1028,7 @@ How is the December peak in scripts changing since the mid 1990s?
 
 ```{r}
 #| echo: true
-#| fig-height: 5
+#| fig-height: 4.6
 pbs_scripts |>
   model(STL(Scripts)) |>
   components() |>
@@ -1131,7 +1134,7 @@ It can be difficult to forecast, so first consider if you need daily or sub-dail
 
 ### Complex seasonality
 
-There are three key strategies for clearly plotting multiple seasonal patterns:
+Three ways to plot complex seasonality:
 
 ::: {.fragment .fade-up}
 ::: callout-note
@@ -1229,7 +1232,7 @@ Aggregation to a weekly frequency will sum over the daily and weekly patterns.
 
 ```{r}
 #| echo: true
-#| fig-height: 4.5
+#| fig-height: 4
 vic_elec |>
   index_by(Week = yearweek(Time)) |>
   summarise(Demand = sum(Demand)) |>
@@ -1259,14 +1262,16 @@ The first and last weeks are incomplete. How did we keep only complete years in 
 
 ```{r}
 #| echo: true
-#| fig-height: 4.5
-#| code-line-numbers: "5-6"
+#| fig-height: 3.2
+#| code-line-numbers: "1-3|4-10|5-8|11-12"
 vic_daily <- vic_elec |>
   index_by(Day = date(Time)) |>
   summarise(Demand = sum(Demand))
 vic_weekly <- vic_daily |>
   # Only days in weeks with all 7 days
-  filter(time_is_complete_at(Day, cal_isoweek$week)) |>
+  filter(
+    time_is_complete_at(Day, cal_isoweek$week)
+  ) |>
   index_by(Week = yearweek(Day)) |>
   summarise(Demand = sum(Demand))
 vic_weekly |>
@@ -1291,11 +1296,11 @@ Days first: applying `time_is_complete_at()` to half-hours also drops the weeks 
 
 ### Temporal aggregation
 
-As with annual gas production, `stat_summary_time()` can aggregate within the plot.
+`stat_summary_time()` aggregates within the plot.
 
 ```{r}
 #| echo: true
-#| fig-height: 3
+#| fig-height: 2.8
 vic_daily |>
   ggplot(aes(x = Day, y = Demand)) +
   geom_time_line(colour = "grey60") +
@@ -1323,7 +1328,7 @@ Incomplete weeks become `NA`.
 
 ```{r}
 #| echo: true
-#| fig-height: 4
+#| fig-height: 3.6
 vic_weekly |>
   gg_season(
     Demand,
@@ -1350,7 +1355,7 @@ Weeks can span two Gregorian years, so they loop around the ISO week calendar's 
 
 ### Temporal aggregation
 
-The `pedestrian` dataset contains the hourly number of pedestrians at various places in Melbourne, Australia.
+`pedestrian` contains hourly pedestrian counts around Melbourne.
 
 ```{r}
 #| echo: true
@@ -1375,18 +1380,18 @@ pedestrian |>
 
 ```{r}
 #| echo: true
-#| fig-height: 4.4
+#| fig-height: 3.4
 pedestrian |>
   filter(Sensor == "Southern Cross Station") |>
   index_by(Day = date(Date_Time)) |>
   summarise(Count = sum(Count)) |>
-  filter(time_is_complete_at(Day, cal_isoweek$week)) |>
+  filter(
+    time_is_complete_at(Day, cal_isoweek$week)
+  ) |>
   index_by(Week = yearweek(Day)) |>
   summarise(Count = sum(Count)) |>
-  gg_season(
-    Count,
-    period = years(1L, calendar = cal_isoweek)
-  )
+  gg_season(Count,
+    period = years(1L, calendar = cal_isoweek))
 ```
 
 
@@ -1467,10 +1472,8 @@ Daily patterns follow the local clock, which repeats when daylight saving ends.
 
 ```{r}
 #| echo: true
-x <- datetime(
-  "2026-04-05 01:30:00",
-  tz = "Australia/Melbourne"
-)
+x <- datetime("2026-04-05 01:30:00",
+  tz = "Australia/Melbourne")
 x + hours(1:2)
 ```
 
@@ -1505,7 +1508,7 @@ Sub-daily time is shown in absolute time.
 
 ```{r}
 #| echo: true
-#| fig-height: 3
+#| fig-height: 2.6
 dst <- vic_elec |>
   filter(
     date(Time) >= date("2012-03-31"),
@@ -1575,7 +1578,7 @@ The STL model can also decompose multiple seasonalities.
 
 ```{r}
 #| echo: true
-#| fig-height: 3.5
+#| fig-height: 2.9
 dcmp <- vic_elec |>
   model(STL(
     log(Demand) ~ season(period = "year") +
@@ -1648,7 +1651,7 @@ This is effective in combination with season plots to show seasonal patterns.
 
 ```{r}
 #| echo: true
-#| fig-height: 4.8
+#| fig-height: 4.1
 dcmp |>
   gg_season(season_day, period = days(1L)) +
   scale_x_mixtime(
@@ -1676,6 +1679,7 @@ Specific combinations of seasonal patterns can also be computed and plotted.
 ::: {.fragment .fade-out fragment-index=1}
 ```{r}
 #| echo: true
+#| fig-height: 4.6
 dcmp |>
   gg_season(
     season_day + season_week, period = weeks(1L)
@@ -1711,7 +1715,7 @@ Use an STL decomposition and `gg_season()` to clearly show the seasonal patterns
 
 ```{r}
 #| echo: true
-#| fig-height: 4.7
+#| fig-height: 4.1
 ped_dcmp <- pedestrian |>
   filter(Sensor == "Southern Cross Station") |>
   fill_gaps(Count = 0) |>
@@ -1758,6 +1762,7 @@ ped_dcmp |>
 
 ```{r}
 #| echo: true
+#| fig-height: 4.6
 ped_dcmp |>
   gg_season(season_week, period = weeks(1L))
 ```
@@ -1806,10 +1811,8 @@ ped_dcmp |>
   )) +
   geom_time_line(alpha = 0.2) +
   coord_loop(time_loops = days(1L)) +
-  scale_x_mixtime(
-    time_breaks = hours(6L),
-    time_labels = "{cyc(hour, day)}h"
-  )
+  scale_x_mixtime(time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 ```
 :::
 
@@ -1856,7 +1859,7 @@ ped_dcmp |>
 
 When seasonal patterns interact, or some days are different, look at each day directly.
 
-Calendar layouts show many frequent (sub-daily) observations, and calendar specific patterns such as holidays.
+Calendar layouts reveal sub-daily patterns and holidays.
 
 ```{r}
 #| echo: true
@@ -1891,7 +1894,7 @@ vic_elec |>
 ::: {.column width="60%"}
 
 ```{r}
-#| fig-height: 10
+#| fig-height: 9.2
 vic_elec |>
   filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
   ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
@@ -1958,7 +1961,8 @@ Can you see any holiday effects?
 pedestrian |>
   filter(Sensor == "Southern Cross Station") |>
   filter(
-    yearmonth(Date_Time) <= yearmonth("2015 Apr")
+    yearmonth(Date_Time) <=
+      yearmonth("2015 Apr")
   ) |>
   ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
@@ -1972,7 +1976,7 @@ pedestrian |>
 
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
-#| fig-height: 8.5
+#| fig-height: 8
 pedestrian |>
   filter(Sensor == "Southern Cross Station") |>
   filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
@@ -2061,7 +2065,7 @@ tourism |>
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
 #| echo: true
-#| fig-height: 4.2
+#| fig-height: 3.8
 tourism |>
   filter(Region == "Blue Mountains") |>
   filter(Purpose == "Holiday") |>
