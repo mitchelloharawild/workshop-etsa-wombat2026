@@ -1132,6 +1132,17 @@ aus_production |>
 
 ### From lag plots to the ACF
 
+```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+beer <- aus_production |>
+  filter(Quarter >= yearquarter("1992 Q1"))
+beer |> autoplot(Beer)
+beer |> gg_lag(Beer, geom = "point")
+beer |> ACF(Beer) |> autoplot()
+```
+
 ::::: {.morph-slide}
 
 ```{r}
@@ -1237,8 +1248,10 @@ pbs_scripts |>
 
 ```{r}
 #| label: acf-match-plot
+#| echo: true
+#| code-fold: true
 #| fig-width: 8
-#| fig-height: 7
+#| fig-height: 6.5
 #| warning: false
 library(patchwork)
 cowtemp <- read.csv("resources/cowtemp.csv") |>
@@ -1246,20 +1259,31 @@ cowtemp <- read.csv("resources/cowtemp.csv") |>
 mink <- read.csv("resources/mink.csv") |>
   mutate(time = year(as.integer(time))) |>
   as_tsibble(index = time)
-us_deaths <- as_tsibble(USAccDeaths) |> mutate(index = yearmonth(index))
-air <- as_tsibble(AirPassengers) |> mutate(index = yearmonth(index))
+us_deaths <- as_tsibble(USAccDeaths) |>
+  mutate(index = yearmonth(index))
+air <- as_tsibble(AirPassengers) |>
+  mutate(index = yearmonth(index))
 series_plot <- function(x, title) {
-  autoplot(x, value) + labs(x = NULL, y = NULL, title = title)
+  autoplot(x, value) +
+    labs(x = NULL, y = NULL, title = title)
 }
 acf_plot <- function(x, title) {
   autoplot(ACF(x, value)) +
-    labs(x = NULL, y = NULL, title = title) + ylim(-0.5, 1)
+    labs(x = NULL, y = NULL, title = title) +
+    ylim(-0.5, 1)
 }
-year_axis <- scale_x_mixtime(time_breaks = years(4L), time_labels = "{lin(year)}")
-(series_plot(cowtemp, "1. Cow temperature (daily)") | acf_plot(us_deaths, "A")) /
-  (series_plot(us_deaths, "2. Accidental deaths (monthly)") + year_axis | acf_plot(cowtemp, "B")) /
-  (series_plot(air, "3. Air passengers (monthly)") + year_axis | acf_plot(mink, "C")) /
-  (series_plot(mink, "4. Mink trappings (annual)") | acf_plot(air, "D"))
+year_axis <- scale_x_mixtime(
+  time_breaks = years(4L),
+  time_labels = "{lin(year)}"
+)
+(series_plot(cowtemp, "1. Cow temperature (daily)") |
+    acf_plot(us_deaths, "A")) /
+  (series_plot(us_deaths, "2. Accidental deaths (monthly)") +
+    year_axis | acf_plot(cowtemp, "B")) /
+  (series_plot(air, "3. Air passengers (monthly)") +
+    year_axis | acf_plot(mink, "C")) /
+  (series_plot(mink, "4. Mink trappings (annual)") |
+    acf_plot(air, "D"))
 ```
 
 :::
@@ -1308,11 +1332,15 @@ Cyclical patterns have...
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 library(patchwork)
-deaths <- as_tsibble(USAccDeaths) |> mutate(index = yearmonth(index))
-(autoplot(deaths, value)+ylab(NULL))/autoplot(ACF(deaths, value))
+deaths <- as_tsibble(USAccDeaths) |>
+  mutate(index = yearmonth(index))
+(autoplot(deaths, value) + ylab(NULL)) /
+  autoplot(ACF(deaths, value))
 ```
 
 :::
@@ -1338,11 +1366,15 @@ Monthly accidental deaths in the USA: seasonal, cyclical, both or neither?
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 library(patchwork)
-lynx_pelt <- pelt |> mutate(Year = year(as.integer(Year)))
-(autoplot(lynx_pelt, Lynx)+ylab(NULL))/autoplot(ACF(lynx_pelt, Lynx))
+lynx_pelt <- pelt |>
+  mutate(Year = year(as.integer(Year)))
+(autoplot(lynx_pelt, Lynx) + ylab(NULL)) /
+  autoplot(ACF(lynx_pelt, Lynx))
 ```
 
 :::
@@ -1368,10 +1400,14 @@ Annual Canadian lynx trappings: seasonal, cyclical, both or neither?
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
-bricks <- aus_production |> filter(!is.na(Bricks))
-(autoplot(bricks, Bricks)+ylab(NULL))/autoplot(ACF(bricks, Bricks, lag_max = 40))
+bricks <- aus_production |>
+  filter(!is.na(Bricks))
+(autoplot(bricks, Bricks) + ylab(NULL)) /
+  autoplot(ACF(bricks, Bricks, lag_max = 40))
 ```
 
 :::
@@ -1398,15 +1434,23 @@ Quarterly Australian clay brick production: seasonal, cyclical, both or neither?
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
-# Trading days, as there are no prices on weekends and holidays
+# Trading days, as there are no prices on
+# weekends and holidays
 amazon <- gafa_stock |>
-  filter(Symbol == "AMZN", year(Date) >= year(2018L)) |>
+  filter(
+    Symbol == "AMZN",
+    year(Date) >= year(2018L)
+  ) |>
   as_tibble() |>
   mutate(Day = row_number()) |>
   as_tsibble(index = Day)
-(autoplot(amazon, Close)+labs(x = "Trading day", y = NULL))/autoplot(ACF(amazon, Close))
+(autoplot(amazon, Close) +
+    labs(x = "Trading day", y = NULL)) /
+  autoplot(ACF(amazon, Close))
 ```
 
 :::
@@ -1576,6 +1620,8 @@ pattern_types_demo |>
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 aus_retail |>
@@ -1604,6 +1650,7 @@ Total retail turnover: additive or multiplicative patterns?
 ### Additive or multiplicative?
 
 ```{r}
+#| echo: true
 #| code-fold: true
 aus_retail |>
   summarise(Turnover = sum(Turnover)) |> 
@@ -1752,6 +1799,18 @@ More info: <https://otexts.com/fpp3/stl.html>
 ### Fine-tuning decomposition
 
 ```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+aus_retail |>
+  summarise(Turnover = sum(Turnover)) |>
+  model(STL(log(Turnover) ~
+    trend(window = 21) + season(window = 13))) |>
+  components() |>
+  autoplot()
+```
+
+```{r}
 #| label: stl-windows
 #| cache: false
 turnover <- aus_retail |>
@@ -1780,7 +1839,7 @@ webr_slider(
     )
   ),
   subtitle = "STL(log(Turnover) ~ trend(window = {t_window}) + season(window = {s_window}))",
-  height = 460
+  height = 400
 )
 ```
 
@@ -1798,6 +1857,9 @@ Seasonally adjusted data removes seasonal patterns to clearly see underlying tre
 Adjusted data is in the `season_adjust` column.
 
 ```{r}
+#| echo: true
+#| code-fold: true
+#| fig-height: 4.2
 as_tsibble(dcmp) |> 
   autoplot(Trips, colour = "#aeaeae") + 
   geom_time_line(aes(y = trend), colour = "steelblue") +
@@ -2027,11 +2089,15 @@ tourism |>
 ::: columns
 ::: {.column width="48%"}
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-width: 6.5
 #| fig-height: 6
 tourism |>
   features(Trips, feat_stl) |>
-  ggplot(aes(x = trend_strength, y = seasonal_strength_year, col = Purpose)) +
+  ggplot(aes(x = trend_strength,
+    y = seasonal_strength_year,
+    col = Purpose)) +
   geom_point() + facet_wrap(vars(State)) +
   theme(legend.position = "bottom")
 ```
