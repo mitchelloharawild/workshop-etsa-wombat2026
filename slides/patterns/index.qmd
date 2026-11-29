@@ -2240,24 +2240,30 @@ state_peaks |>
 
 ## {}
 
-### Mapping the peak season
-
 ::: columns
-::: {.column width="48%"}
-::: {style="font-size: 80%;"}
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### Mapping the peak season
 
 A *choropleth* shades regions by a value.
 
 ```{r}
-#| label: peak-map-data
+#| label: peak-map
 #| echo: true
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
 library(sf)
 library(ozmaps)
 states <- abs_ste |>
   mutate(State = if_else(
     grepl("Capital", NAME), "ACT", NAME
   ))
-peak_map <- states |>
+states |>
   inner_join(state_peaks, by = "State") |>
   ggplot(aes(
     fill = format(seasonal_peak_year),
@@ -2266,19 +2272,7 @@ peak_map <- states |>
   geom_sf() +
   coord_sf(xlim = c(112, 155)) +
   scale_alpha(limits = c(0, 1)) +
-  labs(fill = "Peak", alpha = "Strength")
-```
-
-:::
-:::
-::: {.column width="52%"}
-
-```{r}
-#| label: peak-map
-#| echo: false
-#| fig-width: 6
-#| fig-height: 4.5
-peak_map +
+  labs(fill = "Peak", alpha = "Strength") +
   theme_void(base_size = 16) +
   guides(alpha = guide_legend(
     override.aes = list(fill = "grey20")
@@ -2286,27 +2280,34 @@ peak_map +
 ```
 
 ::: {.fragment .fade-up}
-The north peaks in Q3 (dry season), the south in Q1 (summer).
+North peaks in the dry Q3, south in summer Q1.
 :::
 
 :::
 :::
+
+![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
 
 ## {}
 
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
 ### How big are the peaks?
 
-::: columns
-::: {.column width="48%"}
-::: {style="font-size: 80%;"}
-
-Average the seasonal component for each quarter.
+Average the seasonal effect by quarter.
 
 ```{r}
-#| label: season-heat-code
+#| label: season-heat
 #| echo: true
-#| eval: false
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
 state_tourism |>
   model(STL(log(Trips))) |>
   components() |>
@@ -2331,39 +2332,35 @@ state_tourism |>
   theme_minimal(base_size = 16)
 ```
 
-:::
-:::
-::: {.column width="52%"}
-
-```{r}
-#| label: season-heat
-#| fig-width: 6
-#| fig-height: 4.5
-<<season-heat-code>>
-```
-
 ::: {.fragment .fade-up}
-Territory trips are 60% above trend in Q3, Tasmanian trips 44% above in Q1.
+NT: 60% above trend in Q3. Tasmania: 44% in Q1.
 :::
 
 :::
 :::
+
+![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
 
 ## {}
 
-### Does the purpose matter?
-
 ::: columns
-::: {.column width="48%"}
-::: {style="font-size: 80%;"}
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### Does the purpose matter?
 
 Facets make small maps to compare.
 
 ```{r}
-#| label: purpose-map-code
+#| label: purpose-map
 #| echo: true
-#| eval: false
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
 tourism |>
   group_by(State, Purpose) |>
   summarise(Trips = sum(Trips)) |>
@@ -2386,23 +2383,14 @@ tourism |>
   ))
 ```
 
-:::
-:::
-::: {.column width="52%"}
-
-```{r}
-#| label: purpose-map
-#| fig-width: 6
-#| fig-height: 4.5
-<<purpose-map-code>>
-```
-
 ::: {.fragment .fade-up}
-Holidays follow the climate, while business travel mostly peaks in Q3.
+Holidays follow climate, business peaks in Q3.
 :::
 
 :::
 :::
+
+![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
 
 ## {}
