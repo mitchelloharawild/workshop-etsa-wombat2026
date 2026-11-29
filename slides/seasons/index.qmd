@@ -1725,9 +1725,10 @@ station_loop +
 
 The STL model can also decompose multiple seasonalities.
 
+::: {.fragment .fade-out fragment-index=1}
 ```{r}
 #| echo: true
-#| fig-height: 2.9
+#| eval: false
 dcmp <- vic_elec |>
   model(STL(
     log(Demand) ~ season(period = "year") +
@@ -1738,6 +1739,25 @@ dcmp <- vic_elec |>
 dcmp |>
   autoplot()
 ```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+```{r}
+#| echo: true
+#| code-fold: true
+#| fig-height: 5.5
+#| fig-width: 9
+dcmp <- vic_elec |>
+  model(STL(
+    log(Demand) ~ season(period = "year") +
+      season(period = "week") +
+      season(period = "day")
+  )) |>
+  components()
+dcmp |>
+  autoplot()
+```
+:::
 
 :::
 :::
