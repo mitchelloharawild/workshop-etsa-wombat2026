@@ -128,10 +128,61 @@ tourism |>
   geom_time_line() +
   facet_grid(vars(Region, State, Purpose), scales = "free_y")
 
-# Demo: Peak quarter of each series, as cyclical time ----
+# Demo: Peak quarter of each state, as cyclical time ----
+state_tourism <- tourism |>
+  group_by(State) |>
+  summarise(Trips = sum(Trips))
+state_peaks <- state_tourism |>
+  features(Trips, feat_stl)
+state_peaks |>
+  select(State, Peak = seasonal_peak_year, Trough = seasonal_trough_year)
+
+# A choropleth of the peaks, fainter for weaker seasonality
+# install.packages(c("sf", "ozmaps"))
+library(sf)
+library(ozmaps)
+states <- abs_ste |>
+  mutate(State = if_else(grepl("Capital", NAME), "ACT", NAME))
+states |>
+  inner_join(state_peaks, by = "State") |>
+  ggplot(aes(fill = format(seasonal_peak_year), alpha = seasonal_strength_year)) +
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  labs(fill = "Peak", alpha = "Strength") +
+  theme_void() +
+  guides(alpha = guide_legend(override.aes = list(fill = "grey20")))
+
+# How big are the peaks? The average seasonal effect in each quarter
+state_tourism |>
+  model(STL(log(Trips))) |>
+  components() |>
+  as_tibble() |>
+  group_by(State, Season = format(Quarter, "Q{cyc(quarter, year)}")) |>
+  summarise(Effect = exp(mean(season_year)) - 1, .groups = "drop") |>
+  # Order states by their Q3 effect
+  mutate(State = reorder(State, Effect * (Season == "Q3"), sum)) |>
+  ggplot(aes(Season, State, fill = Effect)) +
+  geom_tile() +
+  scale_fill_gradient2(labels = scales::label_percent()) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal()
+
+# Does the purpose matter? A map for each purpose
 tourism |>
+  group_by(State, Purpose) |>
+  summarise(Trips = sum(Trips)) |>
   features(Trips, feat_stl) |>
-  count(Purpose, seasonal_peak_year)
+  inner_join(x = states, y = _, by = "State") |>
+  ggplot(aes(fill = format(seasonal_peak_year), alpha = seasonal_strength_year)) +
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  facet_wrap(vars(Purpose)) +
+  labs(fill = "Peak", alpha = "Strength") +
+  theme_void() +
+  theme(strip.clip = "off") +
+  guides(alpha = guide_legend(override.aes = list(fill = "grey20")))
 
 
 # Session 2: Seasonality and calendars ----
@@ -144,6 +195,18 @@ pbs_scripts |>
   ggplot(aes(x = Month, y = Scripts)) +
   geom_time_line() +
   coord_loop(time_loops = years(1L))
+
+
+# Demo: Circular time and season plots ----
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = years(1L), coord = coord_radial())
+
+pbs_scripts |>
+  gg_season(Scripts, period = years(1L))
+pbs_scripts |>
+  gg_season(Scripts, period = years(1L), polar = TRUE)
 
 
 # Exercise 9: Describing seasonality ----
@@ -269,24 +332,74 @@ x + hours(24L)
 
 
 # Demo: Absolute and local time ----
-dst <- vic_elec |>
-  filter(
-    date(Time) >= date("2012-03-31"),
-    date(Time) <= date("2012-04-02")
-  )
-# Sub-daily time is shown in absolute time
+dst <- pedestrian |>
+  filter(Sensor == "Southern Cross Station",
+    Date >= "2015-10-03", Date <= "2015-10-04")
+# Sub-daily time is shown in absolute time: 4 October has 23 hours
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
-  scale_x_mixtime(time_breaks = days(1L))
+  scale_x_mixtime(time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 
-# Use tz = NA for local time: changes are dashed
+# Use tz = NA for local time: the skipped hour is dashed
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
   scale_x_mixtime(
-    time_breaks = days(1L),
-    time_chronon = cal_gregorian$minute(30L, tz = NA)
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
+
+
+# Demo: Absolute and local time when looping days ----
+station_loop <- pedestrian |>
+  filter(
+    Sensor == "Southern Cross Station",
+    Date >= "2015-09-13", Date <= "2015-10-26",
+    day_of_week(Date) %in% c("Sun", "Mon")
+  ) |>
+  mutate(Clocks = factor(case_when(
+    Date < "2015-10-04" ~ "Standard time",
+    Date == "2015-10-04" ~ "4 Oct 2015",
+    TRUE ~ "Daylight saving"
+  ), c("Standard time", "4 Oct 2015", "Daylight saving"))) |>
+  ggplot(aes(
+    x = Date_Time, y = Count,
+    colour = Clocks, group = Date
+  )) +
+  geom_time_line() +
+  facet_wrap(
+    vars(day_of_week(Date)), ncol = 1, scales = "free_y"
+  ) +
+  coord_loop(time_loops = days(1L)) +
+  scale_colour_manual(
+    values = c("#E69F00", "black", "#0072B2")
+  ) +
+  labs(x = "Time of day") +
+  theme_grey(base_size = 15) +
+  theme(legend.position = "top")
+
+# Melbourne's daylight saving transition misaligns daily patterns
+station_loop +
+  scale_x_mixtime(
+    time_chronon =
+      cal_gregorian$hour(1L, tz = "Australia/Brisbane"),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+# Absolute Melbourne time: the 23 hour day is an hour early after 2am
+station_loop +
+  scale_x_mixtime(
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+# Local time (tz = NA) aligns every day
+station_loop +
+  scale_x_mixtime(
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
   )
 
 
@@ -350,22 +463,3 @@ pedestrian |>
   scale_y_continuous(breaks = NULL) +
   labs(x = "Time", y = "Pedestrian count")
 # Holidays (e.g. Easter and Anzac Day) have much lower counts.
-
-
-# Exercise 15: Exploring many series ----
-# Which strongly seasonal series peak in Q2?
-tourism |>
-  features(Trips, feat_stl) |>
-  filter(
-    seasonal_strength_year > 0.6,
-    format(seasonal_peak_year) == "Q2"
-  ) |>
-  select(Region, Purpose, seasonal_peak_year)
-
-tourism |>
-  filter(Region == "Blue Mountains") |>
-  filter(Purpose == "Holiday") |>
-  model(STL(Trips)) |>
-  components() |>
-  gg_subseries(season_year, period = years(1L))
-# The Q2 peak is growing since 2010, while Q4 is weakening.

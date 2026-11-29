@@ -46,168 +46,168 @@
     "href": "slides/seasons/index.html#section-6",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\nLooping the plot’s x-axis around each year arranges linear time (year month) cyclically (month of year), which highlights seasonal patterns.\n\n\n\n\n\n\nExercise 8\n\n\nLoop the time axis of this plot with coord_loop().\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = ???)\n\nHint: time_loops is a mixtime duration, such as weeks(2L) for a fortnight."
+    "text": "How looping works\n\n\nCode\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))\n\n\n\n\n\n\n\n\n\n\nMonthly scripts in linear time.\n\n\nEach month belongs to a year. Split the line between years.\n\n\nLoop each year back to the start, one at a time.\n\n\nTime arranged cyclically, drawn with coord_loop().\nDecember still connects to the next January."
   },
   {
     "objectID": "slides/seasons/index.html#section-7",
     "href": "slides/seasons/index.html#section-7",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))"
+    "text": "The seasonal period\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))\n\nThe seasonal period is the length of a repeating pattern.\nLoop over it with time_loops, a mixtime duration.\nOther common seasonal periods include:\n\nweeks(1L)\ndays(1L)\nhours(1L)"
   },
   {
     "objectID": "slides/seasons/index.html#section-8",
     "href": "slides/seasons/index.html#section-8",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "How looping works\n\n\n\n\n\n\n\n\nMonthly scripts in linear time.\n\n\nEach month belongs to a year. Split the line between years.\n\n\nLoop each year back to the start, one at a time.\n\n\nThe season plot: cyclical time.\nDecember still connects to the next January."
+    "text": "Looping over the seasonal period\n\n\nCode\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = months(5L))\n\n\n\n\n\n\n\nWhy does 24 months also work? What about 6?"
   },
   {
     "objectID": "slides/seasons/index.html#section-9",
     "href": "slides/seasons/index.html#section-9",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Why loop time?\nWithout coord_loop(), the season plot needs seasonal factors.\n\naes(\n  x = lubridate::month(Month, label = TRUE),\n  group = lubridate::year(Month)\n)\n\n\n\n\n\n\n\nSeasonal factors are error-prone\n\n\n\nthe wrong group draws sawtooth lines\nDecember isn’t connected to January\neach month has equal length\nx and group both change with the season"
+    "text": "Visualising seasonality\nLooping the plot’s x-axis around each year arranges linear time (year month) cyclically (month of year), which highlights seasonal patterns.\n\n\n\n\n\n\nExercise 8\n\n\nLoop the time axis of this plot with coord_loop().\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = ???)\n\nHint: time_loops is a mixtime duration, such as weeks(2L) for a fortnight."
   },
   {
     "objectID": "slides/seasons/index.html#section-10",
     "href": "slides/seasons/index.html#section-10",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExercise 9\n\n\nDescribe the shape of the seasonal pattern.\nWhen are the most scripts (the peak) and the least scripts (the trough) issued?"
+    "text": "Visualising seasonality\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))"
   },
   {
     "objectID": "slides/seasons/index.html#section-11",
     "href": "slides/seasons/index.html#section-11",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn which month are the fewest scripts usually issued?\n\n\nFebruary\nJune\nSeptember\nDecember"
+    "text": "Circular time\nLoops can also be drawn around a circle.\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(\n    time_loops = years(1L),\n    coord = coord_radial()\n  )"
   },
   {
     "objectID": "slides/seasons/index.html#section-12",
     "href": "slides/seasons/index.html#section-12",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Circular time\nLoops can also be drawn around a circle.\n\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(\n    time_loops = years(1L),\n    coord = coord_radial()\n  )"
+    "text": "The season plot\n\npbs_scripts |&gt;\n  gg_season(Scripts, period = years(1L))\n\n\n\n\n\n\n\n\nThis is a season plot. The helper gg_season() makes it by looping over the seasonal period."
   },
   {
     "objectID": "slides/seasons/index.html#section-13",
     "href": "slides/seasons/index.html#section-13",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "The season plot\n\npbs_scripts |&gt;\n  gg_season(Scripts, period = years(1L))\n\n\n\n\n\n\n\n\nThis plot is known as a season plot, which can be made quickly with the plot helper function gg_season()."
+    "text": "The season plot\n\npbs_scripts |&gt;\n  gg_season(\n    Scripts, period = years(1L), polar = TRUE\n  )\n\n\n\n\n\n\n\n\nUse polar = TRUE to draw the season plot around a circle."
   },
   {
     "objectID": "slides/seasons/index.html#section-14",
     "href": "slides/seasons/index.html#section-14",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "The seasonal period\n\npbs_scripts |&gt;\n  gg_season(Scripts, period = years(1L))\n\nThe period argument is a duration for the length of the data’s seasonal pattern.\nIt uses coord_loop(time_loops = period), so that the time axis loops around each year.\nOther common seasonal periods include:\n\nweeks(1L)\ndays(1L)\nhours(1L)"
+    "text": "Why loop time?\nWithout coord_loop(), the season plot needs seasonal factors.\n\naes(\n  x = lubridate::month(Month, label = TRUE),\n  group = lubridate::year(Month)\n)\n\n\n\n\n\n\n\nSeasonal factors are error-prone\n\n\n\nthe wrong group draws sawtooth lines\nDecember isn’t connected to January\neach month has equal length\nx and group both change with the season"
   },
   {
     "objectID": "slides/seasons/index.html#section-15",
     "href": "slides/seasons/index.html#section-15",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "What if the loop is the wrong length?\n\n\n\n\n\nWhy does 24 months also work? What about 6?"
+    "text": "Visualising seasonality\n\n\nCode\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExercise 9\n\n\nDescribe the shape of the seasonal pattern.\nWhen are the most scripts (the peak) and the least scripts (the trough) issued?"
   },
   {
     "objectID": "slides/seasons/index.html#section-16",
     "href": "slides/seasons/index.html#section-16",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\nThe aus_production dataset contains the production of Australian Gas in petajoules (among other goods).\n\n\naus_production |&gt;\n  autoplot(Gas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExercise 10\n\n\nPlot the shape of the seasonal pattern, in which quarter does Australia produce the most and least gas?"
+    "text": "Visualising seasonality\n\n\n\n\nCode\npbs_scripts |&gt;\n  ggplot(aes(x = Month, y = Scripts)) +\n  geom_time_line() +\n  coord_loop(time_loops = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\nIn which month are the fewest scripts usually issued?\n\n\nFebruary\nJune\nSeptember\nDecember"
   },
   {
     "objectID": "slides/seasons/index.html#section-17",
     "href": "slides/seasons/index.html#section-17",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn which quarter does gas production peak?\n\n\nQ1\nQ2\nQ3\nQ4"
+    "text": "Visualising seasonality\n\nThe aus_production dataset contains the production of Australian Gas in petajoules (among other goods).\n\n\naus_production |&gt;\n  autoplot(Gas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExercise 10\n\n\nPlot the shape of the seasonal pattern, in which quarter does Australia produce the most and least gas?"
   },
   {
     "objectID": "slides/seasons/index.html#section-18",
     "href": "slides/seasons/index.html#section-18",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\naus_production |&gt;\n  gg_season(Gas, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDescribing the seasonal pattern\n\n\nThis plot shows that peak production is in Q3 with a trough in Q1. Seasonality is getting stronger recently.\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nIt’s hard to see the seasonality from the early data, how can we improve it?"
+    "text": "Visualising seasonality\n\n\n\n\nCode\naus_production |&gt;\n  gg_season(Gas, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\nIn which quarter does gas production peak?\n\n\nQ1\nQ2\nQ3\nQ4"
   },
   {
     "objectID": "slides/seasons/index.html#section-19",
     "href": "slides/seasons/index.html#section-19",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\naus_production |&gt;\n  gg_season(log(Gas), period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\naus_production |&gt;\n  gg_season(Gas, period = years(1L)) +\n  scale_y_log10()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlotting log transformed data\n\n\nRecall that log transforming the data rescales multiplicative patterns into additive ones.\n\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nThe trend makes it difficult to compare across and within seasons, can we remove the trend?"
+    "text": "Visualising seasonality\n\naus_production |&gt;\n  gg_season(Gas, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDescribing the seasonal pattern\n\n\nThis plot shows that peak production is in Q3 with a trough in Q1. Seasonality is getting stronger recently.\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nIt’s hard to see the seasonality from the early data, how can we improve it?"
   },
   {
     "objectID": "slides/seasons/index.html#section-20",
     "href": "slides/seasons/index.html#section-20",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  autoplot()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSTL decomposition\n\n\nRecall that STL allows us to separate trend from seasonality, let’s plot only the seasonal component.\n\n\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  gg_season(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlotting seasonality from decomposition\n\n\nRemoving the trend and noise allows us to clearly see the seasonal pattern, and even how it changes over time.\n\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nHow can we more clearly see the changes in the seasonal pattern over time?"
+    "text": "Visualising seasonality\n\n\naus_production |&gt;\n  gg_season(log(Gas), period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\naus_production |&gt;\n  gg_season(Gas, period = years(1L)) +\n  scale_y_log10()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlotting log transformed data\n\n\nRecall that log transforming the data rescales multiplicative patterns into additive ones.\n\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nThe trend makes it difficult to compare across and within seasons, can we remove the trend?"
   },
   {
     "objectID": "slides/seasons/index.html#section-21",
     "href": "slides/seasons/index.html#section-21",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\n\n\n\n\n\nRemap the aesthetics\n\n\nSwap the x and colour aesthetic mappings to plot linear time on the x-axis, with colours for each quarter.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  ggplot(aes(\n    x = Quarter, y = season_year,\n    colour =\n      format(Quarter, \"Q{cyc(quarter, year)}\")\n  )) +\n  geom_time_line() +\n  labs(\n    x = \"Time\",\n    y = \"Seasonality\",\n    colour = \"Quarter\",\n    title = \"Gas production in Australia\"\n  )\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGas production in Q1 is increasing while Q3 is decreasing."
+    "text": "Visualising seasonality\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  autoplot()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSTL decomposition\n\n\nRecall that STL allows us to separate trend from seasonality, let’s plot only the seasonal component.\n\n\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  gg_season(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlotting seasonality from decomposition\n\n\nRemoving the trend and noise allows us to clearly see the seasonal pattern, and even how it changes over time.\n\n\n\n\n\n\n\n\n\n\n\n\nCan we do better?\n\n\nHow can we more clearly see the changes in the seasonal pattern over time?"
   },
   {
     "objectID": "slides/seasons/index.html#section-22",
     "href": "slides/seasons/index.html#section-22",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "From time plot to subseries plot\n\n\n\n\n\n\n\n\nThe seasonal component of log gas production.\n\n\nEach observation belongs to a quarter.\n\n\nJoin observations from the same quarter: four subseries.\n\n\nPlace the subseries side by side to compare quarters.\n\n\nAdd the mean of each quarter: the seasonal subseries plot."
+    "text": "Visualising seasonality\n\n\n\n\n\n\n\nRemap the aesthetics\n\n\nSwap the x and colour aesthetic mappings to plot linear time on the x-axis, with colours for each quarter.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  ggplot(aes(\n    x = Quarter, y = season_year,\n    colour =\n      format(Quarter, \"Q{cyc(quarter, year)}\")\n  )) +\n  geom_time_line() +\n  labs(\n    x = \"Time\",\n    y = \"Seasonality\",\n    colour = \"Quarter\",\n    title = \"Gas production in Australia\"\n  )\n\n\n\n\n\nCode\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  ggplot(aes(\n    x = Quarter, y = season_year,\n    colour =\n      format(Quarter, \"Q{cyc(quarter, year)}\")\n  )) +\n  geom_time_line() +\n  labs(\n    x = \"Time\",\n    y = \"Seasonality\",\n    colour = \"Quarter\",\n    title = \"Gas production in Australia\"\n  )\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGas production in Q1 is increasing while Q3 is decreasing."
   },
   {
     "objectID": "slides/seasons/index.html#section-23",
     "href": "slides/seasons/index.html#section-23",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Visualising seasonality\n\n\n\n\n\n\nFacet by season\n\n\nA ‘seasonal sub-series plot’ shows changing seasonality.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  ggplot(aes(x = Quarter, y = season_year)) +\n  geom_time_line() +\n  facet_grid(cols = vars(\n    format(Quarter, \"Q{cyc(quarter, year)}\")\n  ))"
+    "text": "From time plot to subseries plot\n\n\nCode\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\nThe seasonal component of log gas production.\n\n\nEach observation belongs to a quarter.\n\n\nJoin observations from the same quarter: four subseries.\n\n\nPlace the subseries side by side to compare quarters.\n\n\nAdd the mean of each quarter: the seasonal subseries plot."
   },
   {
     "objectID": "slides/seasons/index.html#section-24",
     "href": "slides/seasons/index.html#section-24",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "The seasonal subseries plot\n\naus_production |&gt;\n  gg_subseries(Gas, period = years(1L))\n\n\n\n\n\n\n\n\nThis plot is known as a seasonal subseries plot, which can be made quickly with the plot helper function gg_subseries()."
+    "text": "Visualising seasonality\n\n\n\n\n\n\nFacet by season\n\n\nA ‘seasonal sub-series plot’ shows changing seasonality.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  ggplot(aes(x = Quarter, y = season_year)) +\n  geom_time_line() +\n  facet_grid(cols = vars(\n    format(Quarter, \"Q{cyc(quarter, year)}\")\n  ))"
   },
   {
     "objectID": "slides/seasons/index.html#section-25",
     "href": "slides/seasons/index.html#section-25",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "The seasonal subseries plot\n\n\n\n\n\n\nSeasonal decomposition advised\n\n\nTrend and noise hide changing seasonality, so this plot works best with STL decomposition.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))"
+    "text": "The seasonal subseries plot\n\naus_production |&gt;\n  gg_subseries(Gas, period = years(1L))\n\n\n\n\n\n\n\n\nThis plot is known as a seasonal subseries plot, which can be made quickly with the plot helper function gg_subseries()."
   },
   {
     "objectID": "slides/seasons/index.html#section-26",
     "href": "slides/seasons/index.html#section-26",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Changing seasonality\n\n\n\n\n\n\nExercise 11\n\n\nIs the seasonal pattern in the total subsidised prescriptions (Scripts) in Australia changing over time?\n\n\n\n\npbs_scripts &lt;- PBS |&gt;\n  summarise(Scripts = sum(Scripts))\npbs_scripts |&gt;\n  autoplot(Scripts)"
+    "text": "The seasonal subseries plot\n\n\n\n\n\n\nSeasonal decomposition advised\n\n\nTrend and noise hide changing seasonality, so this plot works best with STL decomposition.\n\n\n\n\naus_production |&gt;\n  model(STL(log(Gas))) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))"
   },
   {
     "objectID": "slides/seasons/index.html#section-27",
     "href": "slides/seasons/index.html#section-27",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Changing seasonality\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow is the December peak in scripts changing since the mid 1990s?\n\n\nGetting larger\nGetting smaller\nStaying the same"
+    "text": "Changing seasonality\n\n\n\n\n\n\nExercise 11\n\n\nIs the seasonal pattern in the total subsidised prescriptions (Scripts) in Australia changing over time?\n\n\n\n\npbs_scripts &lt;- PBS |&gt;\n  summarise(Scripts = sum(Scripts))\npbs_scripts |&gt;\n  autoplot(Scripts)"
   },
   {
     "objectID": "slides/seasons/index.html#section-28",
     "href": "slides/seasons/index.html#section-28",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Changing seasonality\n\npbs_scripts |&gt;\n  model(STL(Scripts)) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe number of scripts in December is dropping rapidly.\nThey appear to be redistributed into Oct, Nov, and Jan."
+    "text": "Changing seasonality\n\n\n\n\nCode\npbs_scripts |&gt;\n  model(STL(Scripts)) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\nHow is the December peak in scripts changing since the mid 1990s?\n\n\nGetting larger\nGetting smaller\nStaying the same"
   },
   {
     "objectID": "slides/seasons/index.html#section-29",
     "href": "slides/seasons/index.html#section-29",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Recap of plotting time series\n\nTime plots\nSeason plots (coord_loop())\nSeasonal subseries plots"
+    "text": "Changing seasonality\n\npbs_scripts |&gt;\n  model(STL(Scripts)) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe number of scripts in December is dropping rapidly.\nThey appear to be redistributed into Oct, Nov, and Jan."
   },
   {
     "objectID": "slides/seasons/index.html#section-30",
@@ -333,126 +333,133 @@
     "href": "slides/seasons/index.html#section-47",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Absolute and local time\nSub-daily time is shown in absolute time.\n\ndst &lt;- vic_elec |&gt;\n  filter(\n    date(Time) &gt;= date(\"2012-03-31\"),\n    date(Time) &lt;= date(\"2012-04-02\")\n  )\ndst |&gt;\n  ggplot(aes(x = Time, y = Demand)) +\n  geom_time_line() +\n  scale_x_mixtime(time_breaks = days(1L))\n\n\n\n\n\n\n\n\nDaylight saving ended at 3am on 1 April 2012."
+    "text": "Absolute and local time\nAbsolute time keeps true durations: Sunday 4 October 2015 had 23 hours, as daylight saving started.\n\ndst &lt;- pedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\",\n    Date &gt;= \"2015-10-03\", Date &lt;= \"2015-10-04\")\ndst |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  scale_x_mixtime(time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\")"
   },
   {
     "objectID": "slides/seasons/index.html#section-48",
     "href": "slides/seasons/index.html#section-48",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Absolute and local time\n\nUse tz = NA for local time, changes are dashed.\n\n\ndst |&gt;\n  ggplot(aes(x = Time, y = Demand)) +\n  geom_time_line() +\n  scale_x_mixtime(\n    time_breaks = days(1L),\n    time_chronon =\n      cal_gregorian$minute(30L, tz = NA)\n  )\n\n\n\n\n\n\n\n\n\nLocal time aligns human behaviour, absolute time shows when events coincide."
+    "text": "Absolute and local time\n\nIn local time an hour is skipped, so the gap is dashed.\n\n\ndst |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  scale_x_mixtime(\n    time_chronon = cal_gregorian$hour(1L, tz = NA),\n    time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\")\n\n\n\n\n\n\n\n\n\nLocal time aligns human behaviour. Absolute time shows how long things take, and when events coincide."
   },
   {
     "objectID": "slides/seasons/index.html#section-49",
     "href": "slides/seasons/index.html#section-49",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\nThe STL model can also decompose multiple seasonalities.\n\ndcmp &lt;- vic_elec |&gt;\n  model(STL(\n    log(Demand) ~ season(period = \"year\") +\n      season(period = \"week\") +\n      season(period = \"day\")\n  )) |&gt;\n  components()\ndcmp |&gt;\n  autoplot()"
+    "text": "Absolute and local time\nMelbourne’s daylight saving transition misaligns daily patterns.\n\n\nCode\nstation_loop &lt;- pedestrian |&gt;\n  filter(\n    Sensor == \"Southern Cross Station\",\n    Date &gt;= \"2015-09-13\", Date &lt;= \"2015-10-26\",\n    day_of_week(Date) %in% c(\"Sun\", \"Mon\")\n  ) |&gt;\n  mutate(Clocks = factor(case_when(\n    Date &lt; \"2015-10-04\" ~ \"Standard time\",\n    Date == \"2015-10-04\" ~ \"4 Oct 2015\",\n    TRUE ~ \"Daylight saving\"\n  ), c(\"Standard time\", \"4 Oct 2015\", \"Daylight saving\"))) |&gt;\n  ggplot(aes(\n    x = Date_Time, y = Count,\n    colour = Clocks, group = Date\n  )) +\n  geom_time_line() +\n  facet_wrap(\n    vars(day_of_week(Date)), ncol = 1, scales = \"free_y\"\n  ) +\n  coord_loop(time_loops = days(1L)) +\n  scale_colour_manual(\n    values = c(\"#E69F00\", \"black\", \"#0072B2\")\n  ) +\n  labs(x = \"Time of day\") +\n  theme_grey(base_size = 15) +\n  theme(legend.position = \"top\")"
   },
   {
     "objectID": "slides/seasons/index.html#section-50",
     "href": "slides/seasons/index.html#section-50",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_year, period = years(1L))"
+    "text": "Absolute and local time\nAbsolute Melbourne time (default): the 23 hour day is early.\n\n\nCode\nstation_loop +\n  scale_x_mixtime(\n    time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\"\n  )"
   },
   {
     "objectID": "slides/seasons/index.html#section-51",
     "href": "slides/seasons/index.html#section-51",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_week, period = weeks(1L))"
+    "text": "Absolute and local time\nLocal time (tz = NA) aligns every day. The gap is dashed.\n\n\nCode\nstation_loop +\n  scale_x_mixtime(\n    time_chronon = cal_gregorian$hour(1L, tz = NA),\n    time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\"\n  )"
   },
   {
     "objectID": "slides/seasons/index.html#section-52",
     "href": "slides/seasons/index.html#section-52",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_day, period = days(1L)) +\n  scale_x_mixtime(\n    time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\"\n  )"
+    "text": "Seasonal decomposition\nThe STL model can also decompose multiple seasonalities.\n\n\ndcmp &lt;- vic_elec |&gt;\n  model(STL(\n    log(Demand) ~ season(period = \"year\") +\n      season(period = \"week\") +\n      season(period = \"day\")\n  )) |&gt;\n  components()\ndcmp |&gt;\n  autoplot()\n\n\n\n\n\nCode\ndcmp &lt;- vic_elec |&gt;\n  model(STL(\n    log(Demand) ~ season(period = \"year\") +\n      season(period = \"week\") +\n      season(period = \"day\")\n  )) |&gt;\n  components()\ndcmp |&gt;\n  autoplot()"
   },
   {
     "objectID": "slides/seasons/index.html#section-53",
     "href": "slides/seasons/index.html#section-53",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\nSpecific combinations of seasonal patterns can also be computed and plotted.\n\n\ndcmp |&gt;\n  gg_season(\n    season_day + season_week, period = weeks(1L)\n  )\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCaution: model limitations\n\n\nRecall the STL decomposition is additive, so interactions between different seasonality will not be captured. The seasonal components are only as accurate as the model."
+    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_year, period = years(1L))"
   },
   {
     "objectID": "slides/seasons/index.html#section-54",
     "href": "slides/seasons/index.html#section-54",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\n\n\n\n\n\n\nExercise 13\n\n\nUse an STL decomposition and gg_season() to clearly show the seasonal patterns in pedestrian traffic.\n\nped_dcmp &lt;- pedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  fill_gaps(Count = 0) |&gt;\n  model(STL(Count)) |&gt;\n  components()\nped_dcmp |&gt;\n  autoplot()"
+    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_week, period = weeks(1L))"
   },
   {
     "objectID": "slides/seasons/index.html#section-55",
     "href": "slides/seasons/index.html#section-55",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\n\nped_dcmp |&gt;\n  gg_season(season_year, period = years(1L))"
+    "text": "Seasonal decomposition\nThis is effective in combination with season plots to show seasonal patterns.\n\ndcmp |&gt;\n  gg_season(season_day, period = days(1L)) +\n  scale_x_mixtime(\n    time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\"\n  )"
   },
   {
     "objectID": "slides/seasons/index.html#section-56",
     "href": "slides/seasons/index.html#section-56",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\n\nped_dcmp |&gt;\n  gg_season(season_week, period = weeks(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInteraction effects\n\n\nThe weekly seasonal pattern interacts with the daily seasonal pattern, so the model doesn’t work here."
+    "text": "Seasonal decomposition\nSpecific combinations of seasonal patterns can also be computed and plotted.\n\n\ndcmp |&gt;\n  gg_season(\n    season_day + season_week, period = weeks(1L)\n  )\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCaution: model limitations\n\n\nRecall the STL decomposition is additive, so interactions between different seasonality will not be captured. The seasonal components are only as accurate as the model."
   },
   {
     "objectID": "slides/seasons/index.html#section-57",
     "href": "slides/seasons/index.html#section-57",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal decomposition\n\n\n\n\n\n\nInteraction effects\n\n\nCombine interacting seasonalities, separated by colour or facets (e.g. weekdays and weekends).\n\n\n\n\n\nped_dcmp |&gt;\n  as_tsibble() |&gt;\n  mutate(\n    Weekday =\n      day_of_week(Date_Time) &lt; day_of_week(6L)\n  ) |&gt;\n  ggplot(aes(\n    x = Date_Time, y = season_day + season_week,\n    colour = Weekday, group = 1\n  )) +\n  geom_time_line(alpha = 0.2) +\n  coord_loop(time_loops = days(1L)) +\n  scale_x_mixtime(time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\")"
+    "text": "Seasonal decomposition\n\n\n\n\n\n\nExercise 13\n\n\nUse an STL decomposition and gg_season() to clearly show the seasonal patterns in pedestrian traffic.\n\nped_dcmp &lt;- pedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  fill_gaps(Count = 0) |&gt;\n  model(STL(Count)) |&gt;\n  components()\nped_dcmp |&gt;\n  autoplot()"
   },
   {
     "objectID": "slides/seasons/index.html#section-58",
     "href": "slides/seasons/index.html#section-58",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Calendar plots\nWhen seasonal patterns interact, or some days are different, look at each day directly.\nCalendar layouts reveal sub-daily patterns and holidays.\n\nvic_elec |&gt;\n  filter(\n    yearmonth(Time) &lt;= yearmonth(\"2012 Apr\")\n  ) |&gt;\n  ggplot(aes(\n    x = Time, y = Demand,\n    colour = Holiday, group = 1\n  )) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  )"
+    "text": "Seasonal decomposition\n\nped_dcmp |&gt;\n  gg_season(season_year, period = years(1L))"
+  },
+  {
+    "objectID": "slides/seasons/index.html#section-59",
+    "href": "slides/seasons/index.html#section-59",
+    "title": "Exploratory time series analysis",
+    "section": "",
+    "text": "Seasonal decomposition\n\nped_dcmp |&gt;\n  gg_season(season_week, period = weeks(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInteraction effects\n\n\nThe weekly seasonal pattern interacts with the daily seasonal pattern, so the model doesn’t work here."
   },
   {
     "objectID": "slides/seasons/index.html#section-60",
     "href": "slides/seasons/index.html#section-60",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Calendar plots\n\n\n\n\n\n\nExercise 14\n\n\nCreate a calendar plot for the first few months of pedestrians at Southern Cross Station.\nHere’s some code to get you started.\n\npedestrian |&gt; \n  filter(Sensor == \"Southern Cross Station\") |&gt; \n  filter(yearmonth(Date_Time) &lt;= yearmonth(???)) |&gt; \n  ggplot(aes(x = ???, y = ???)) + \n  geom_time_line() + \n  coord_???(rows = ???, cols = ???)\n\nCan you see any holiday effects?"
+    "text": "Seasonal decomposition\n\n\n\n\n\n\nInteraction effects\n\n\nCombine interacting seasonalities, separated by colour or facets (e.g. weekdays and weekends).\n\n\n\n\n\nped_dcmp |&gt;\n  as_tsibble() |&gt;\n  mutate(\n    Weekday =\n      day_of_week(Date_Time) &lt; day_of_week(6L)\n  ) |&gt;\n  ggplot(aes(\n    x = Date_Time, y = season_day + season_week,\n    colour = Weekday, group = 1\n  )) +\n  geom_time_line(alpha = 0.2) +\n  coord_loop(time_loops = days(1L)) +\n  scale_x_mixtime(time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\")\n\n\n\n\n\nCode\nped_dcmp |&gt;\n  as_tsibble() |&gt;\n  mutate(\n    Weekday =\n      day_of_week(Date_Time) &lt; day_of_week(6L)\n  ) |&gt;\n  ggplot(aes(\n    x = Date_Time, y = season_day + season_week,\n    colour = Weekday, group = 1\n  )) +\n  geom_time_line(alpha = 0.2) +\n  coord_loop(time_loops = days(1L)) +\n  scale_x_mixtime(time_breaks = hours(6L),\n    time_labels = \"{cyc(hour, day)}h\")"
   },
   {
     "objectID": "slides/seasons/index.html#section-61",
     "href": "slides/seasons/index.html#section-61",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Calendar plots\n\n\npedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  filter(\n    yearmonth(Date_Time) &lt;=\n      yearmonth(\"2015 Apr\")\n  ) |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  ) +\n  scale_y_continuous(breaks = NULL) +\n  labs(x = \"Time\", y = \"Pedestrian count\")"
+    "text": "Calendar plots\nWhen seasonal patterns interact, or some days are different, look at each day directly.\nCalendar layouts reveal sub-daily patterns and holidays.\n\nvic_elec |&gt;\n  filter(\n    yearmonth(Time) &lt;= yearmonth(\"2012 Apr\")\n  ) |&gt;\n  ggplot(aes(\n    x = Time, y = Demand,\n    colour = Holiday, group = 1\n  )) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  )"
   },
   {
     "objectID": "slides/seasons/index.html#section-62",
     "href": "slides/seasons/index.html#section-62",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Exploring many series\n\n\n\n\n\n\nExercise 15\n\n\nUse features to find an interesting series in tourism (e.g. strongly seasonal, or an unusual peak).\nPlot its seasonality, then explain what you see.\n\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  filter(\n    seasonal_strength_year &gt; ???,\n    format(seasonal_peak_year) == ???\n  )\n\ntourism |&gt;\n  filter(Region == ???, Purpose == ???) |&gt;\n  gg_season(Trips, period = ???)\n\nIs the pattern changing over time?"
+    "text": "Code\nvic_elec |&gt;\n  filter(\n    yearmonth(Time) &lt;= yearmonth(\"2012 Apr\")\n  ) |&gt;\n  ggplot(aes(\n    x = Time, y = Demand,\n    colour = Holiday, group = 1\n  )) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  ) +\n  scale_y_continuous(breaks = NULL) +\n  theme(legend.position = \"bottom\")"
   },
   {
     "objectID": "slides/seasons/index.html#section-63",
     "href": "slides/seasons/index.html#section-63",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Exploring many series\n\nWhich strongly seasonal series peak in Q2?\n\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  filter(\n    seasonal_strength_year &gt; 0.6,\n    format(seasonal_peak_year) == \"Q2\"\n  ) |&gt;\n  select(Region, Purpose, seasonal_peak_year)\n\n# A tibble: 1 × 3\n  Region         Purpose seasonal_peak_year\n  &lt;chr&gt;          &lt;chr&gt;   &lt;mixtime&gt;         \n1 Blue Mountains Holiday Q2                \n\n\n\n\n\ntourism |&gt;\n  filter(Region == \"Blue Mountains\") |&gt;\n  filter(Purpose == \"Holiday\") |&gt;\n  model(STL(Trips)) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Q2 peak (autumn, Easter?) is growing since 2010.\nQ4 is weakening, and is now the trough."
+    "text": "Calendar plots\n\n\n\n\n\n\nExercise 14\n\n\nCreate a calendar plot for the first few months of pedestrians at Southern Cross Station.\nHere’s some code to get you started.\n\npedestrian |&gt; \n  filter(Sensor == \"Southern Cross Station\") |&gt; \n  filter(yearmonth(Date_Time) &lt;= yearmonth(???)) |&gt; \n  ggplot(aes(x = ???, y = ???)) + \n  geom_time_line() + \n  coord_???(rows = ???, cols = ???)\n\nCan you see any holiday effects?"
   },
   {
     "objectID": "slides/seasons/index.html#section-64",
     "href": "slides/seasons/index.html#section-64",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Which tool for which question?\n\n\n\n\nQuestion\nTool\n\n\n\n\nWhich series are interesting?\nFeatures\n\n\nWhat patterns are there?\nTime plot\n\n\nIs it trend or seasonality?\nSTL decomposition\n\n\nWhat shape is the seasonality?\nSeason plot (coord_loop())\n\n\nIs the seasonality changing?\nSeasonal subseries plot\n\n\nAre holidays different?\nCalendar plot"
+    "text": "Calendar plots\n\n\npedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  filter(\n    yearmonth(Date_Time) &lt;=\n      yearmonth(\"2015 Apr\")\n  ) |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  ) +\n  scale_y_continuous(breaks = NULL) +\n  labs(x = \"Time\", y = \"Pedestrian count\")\n\n\n\n\n\nCode\npedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  filter(\n    yearmonth(Date_Time) &lt;=\n      yearmonth(\"2015 Apr\")\n  ) |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  coord_calendar(\n    rows = weeks(1L), cols = months(2L)\n  ) +\n  scale_y_continuous(breaks = NULL) +\n  labs(x = \"Time\", y = \"Pedestrian count\")"
   },
   {
     "objectID": "slides/seasons/index.html#thats-all-we-have-time-for",
     "href": "slides/seasons/index.html#thats-all-we-have-time-for",
     "title": "Exploratory time series analysis",
     "section": "That’s all we have time for!",
-    "text": "That’s all we have time for!\n\n\n\n\n\n\n\n\nLearn more about forecasting\n\n\n\nForecasting principles and practices textbook\n\nFreely available online! https://otexts.com/fpp3/\n\n\n\n\n\n\n\n\n\nI appreciate your feedback\n\n\nShort feedback form: https://feedback.nectric.com.au/w0rw\n\n\n\n\n\n\n\n\n\n\nUseful links\n\n\n social.mitchelloharawild.com\n workshop.nectric.com.au/wombat2026/\n mitchelloharawild/workshop-etsa-wombat2026"
+    "text": "That’s all we have time for!\n\n\n\n\n\n\n\n\nLearn more about forecasting\n\n\n\nForecasting principles and practices textbook\n\nFreely available online! https://otexts.com/fpp3/\n\n\n\n\n\n\n\n\n\n\nUseful links\n\n\n social.mitchelloharawild.com\n workshop.nectric.com.au/wombat2026/\n mitchelloharawild/workshop-etsa-wombat2026"
   },
   {
     "objectID": "slides/seasons/index.html#unsplash-credits",
@@ -595,13 +602,6 @@
     "text": "Exercise 14\n\n\n\n\n\n\nCautionExercise 14\n\n\n\nCreate a calendar plot for the first few months of pedestrians at Southern Cross Station.\nCan you see any holiday effects?\n\n\npedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  filter(yearmonth(Date_Time) &lt;= yearmonth(???)) |&gt;\n  ggplot(aes(x = ???, y = ???)) +\n  geom_time_line() +\n  coord_???(rows = ???, cols = ???)\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\npedestrian |&gt;\n  filter(Sensor == \"Southern Cross Station\") |&gt;\n  filter(yearmonth(Date_Time) &lt;= yearmonth(\"2015 Apr\")) |&gt;\n  ggplot(aes(x = Date_Time, y = Count)) +\n  geom_time_line() +\n  coord_calendar(rows = weeks(1L), cols = months(2L)) +\n  scale_y_continuous(breaks = NULL) +\n  labs(x = \"Time\", y = \"Pedestrian count\")\nHolidays (such as Easter and Anzac Day) have much lower counts."
   },
   {
-    "objectID": "exercises.html#exercise-15",
-    "href": "exercises.html#exercise-15",
-    "title": "Exercises",
-    "section": "Exercise 15",
-    "text": "Exercise 15\n\n\n\n\n\n\nCautionExercise 15\n\n\n\nUse features to find an interesting series in tourism (e.g. strongly seasonal, or an unusual peak).\nPlot its seasonality, then explain what you see. Is the pattern changing over time?\n\n\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  filter(\n    seasonal_strength_year &gt; ???,\n    format(seasonal_peak_year) == ???\n  )\n\ntourism |&gt;\n  filter(Region == ???, Purpose == ???) |&gt;\n  gg_season(Trips, period = ???)\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\n# Which strongly seasonal series peak in Q2?\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  filter(\n    seasonal_strength_year &gt; 0.6,\n    format(seasonal_peak_year) == \"Q2\"\n  ) |&gt;\n  select(Region, Purpose, seasonal_peak_year)\n\ntourism |&gt;\n  filter(Region == \"Blue Mountains\") |&gt;\n  filter(Purpose == \"Holiday\") |&gt;\n  model(STL(Trips)) |&gt;\n  components() |&gt;\n  gg_subseries(season_year, period = years(1L))\nThe Q2 peak (autumn, Easter?) is growing since 2010. Q4 is weakening, and is now the trough."
-  },
-  {
     "objectID": "index.html#course-overview",
     "href": "index.html#course-overview",
     "title": "Exploratory time series analysis",
@@ -634,7 +634,7 @@
     "href": "index.html#required-software",
     "title": "Exploratory time series analysis",
     "section": "Required software",
-    "text": "Required software\nTo be able to complete the exercises of this workshop, please install a suitable IDE (such as RStudio), a recent version of R (4.1+), and the packages fpp3, feasts, mixtime, and ggtime, which can all be installed with the code below.\ninstall.packages(c(\"fpp3\", \"feasts\", \"mixtime\", \"ggtime\"))\nIf you installed these packages before the workshop week, please run this again to get the latest versions.\nPlease have the required software installed before attending the workshop.\n\n\n\n\n\n\nNoteOptional: development versions\n\n\n\n\n\nSome workshop examples use features newer than the CRAN releases. The slides can still be followed with the CRAN versions, but these examples may differ or error:\n\nstat_summary_time() and the axis style used in the slides need the development version of ggtime.\nSeasonal peaks and level shifts shown as times (rather than integers) need the development version of feasts.\n\n# install.packages(\"pak\")\npak::pak(c(\"tidyverts/feasts\", \"mitchelloharawild/ggtime\"))"
+    "text": "Required software\nTo be able to complete the exercises of this workshop, please install a suitable IDE (such as RStudio), a recent version of R (4.1+), and the packages fpp3, feasts, mixtime, and ggtime, which can all be installed with the code below.\ninstall.packages(c(\"fpp3\", \"feasts\", \"mixtime\", \"ggtime\"))\nIf you installed these packages before the workshop week, please run this again to get the latest versions.\nThe maps in the slides also use sf and ozmaps. These aren’t needed for the exercises.\ninstall.packages(c(\"sf\", \"ozmaps\"))\nPlease have the required software installed before attending the workshop.\n\n\n\n\n\n\nNoteOptional: development versions\n\n\n\n\n\nSome workshop examples use features newer than the CRAN releases. The slides can still be followed with the CRAN versions, but these examples may differ or error:\n\nstat_summary_time() and the axis style used in the slides need the development version of ggtime.\nSeasonal peaks shown as times (rather than integers) need the development version of feasts.\n\n# install.packages(\"pak\")\npak::pak(c(\"tidyverts/feasts\", \"mitchelloharawild/ggtime\"))"
   },
   {
     "objectID": "slides/patterns/index.html#section",
@@ -872,7 +872,7 @@
     "href": "slides/patterns/index.html#section-33",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "From lag plots to the ACF\n\n\n\n\n\n\n\n\nQuarterly Australian beer production since 1992.\n\n\nShift a copy (blue) by one quarter, pairing each observation with the one before it.\n\n\nEach pair is a point in the lag plot. The first observation has no pair.\n\n\nThe autocorrelation \\(r_1\\) is the linear relationship in this lag plot (blue line).\nIt is small and negative: the first bar.\n\n\nAt lag 2, quarters are paired with those half a year earlier.\nPeaks meet troughs, so \\(r_2\\) is strongly negative.\n\n\nAt lag 3, quarters are paired with the next quarter of the previous year.\nLike lag 1, these are neighbouring quarters.\n\n\nAt lag 4, quarters are paired with the same quarter a year earlier.\nPeaks meet peaks, so \\(r_4\\) is large and positive.\n\n\nContinue for lags 5, 6, …\nThe seasonal lags 8, 12 and 16 are strongly positive too.\n\n\nThe ACF plot: one bar for each lag plot.\nBars beyond the dashed lines are unlikely for uncorrelated data."
+    "text": "From lag plots to the ACF\n\n\nCode\nbeer &lt;- aus_production |&gt;\n  filter(Quarter &gt;= yearquarter(\"1992 Q1\"))\nbeer |&gt; autoplot(Beer)\nbeer |&gt; gg_lag(Beer, geom = \"point\")\nbeer |&gt; ACF(Beer) |&gt; autoplot()\n\n\n\n\n\n\n\n\n\n\nQuarterly Australian beer production since 1992.\n\n\nShift a copy (blue) by one quarter, pairing each observation with the one before it.\n\n\nEach pair is a point in the lag plot. The first observation has no pair.\n\n\nThe autocorrelation \\(r_1\\) is the linear relationship in this lag plot (blue line).\nIt is small and negative: the first bar.\n\n\nAt lag 2, quarters are paired with those half a year earlier.\nPeaks meet troughs, so \\(r_2\\) is strongly negative.\n\n\nAt lag 3, quarters are paired with the next quarter of the previous year.\nLike lag 1, these are neighbouring quarters.\n\n\nAt lag 4, quarters are paired with the same quarter a year earlier.\nPeaks meet peaks, so \\(r_4\\) is large and positive.\n\n\nContinue for lags 5, 6, …\nThe seasonal lags 8, 12 and 16 are strongly positive too.\n\n\nThe ACF plot: one bar for each lag plot.\nBars beyond the dashed lines are unlikely for uncorrelated data."
   },
   {
     "objectID": "slides/patterns/index.html#section-34",
@@ -886,7 +886,7 @@
     "href": "slides/patterns/index.html#section-35",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Which is which?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMatch each time series (1-4) to its ACF (A-D).\n\n\n1A, 2B, 3C, 4D\n1B, 2A, 3D, 4C\n1B, 2D, 3A, 4C\n1C, 2A, 3D, 4B"
+    "text": "Which is which?\n\n\n\n\nCode\nlibrary(patchwork)\ncowtemp &lt;- read.csv(\"resources/cowtemp.csv\") |&gt;\n  as_tsibble(index = time)\nmink &lt;- read.csv(\"resources/mink.csv\") |&gt;\n  mutate(time = year(as.integer(time))) |&gt;\n  as_tsibble(index = time)\nus_deaths &lt;- as_tsibble(USAccDeaths) |&gt;\n  mutate(index = yearmonth(index))\nair &lt;- as_tsibble(AirPassengers) |&gt;\n  mutate(index = yearmonth(index))\nseries_plot &lt;- function(x, title) {\n  autoplot(x, value) +\n    labs(x = NULL, y = NULL, title = title)\n}\nacf_plot &lt;- function(x, title) {\n  autoplot(ACF(x, value)) +\n    labs(x = NULL, y = NULL, title = title) +\n    ylim(-0.5, 1)\n}\nyear_axis &lt;- scale_x_mixtime(\n  time_breaks = years(4L),\n  time_labels = \"{lin(year)}\"\n)\n(series_plot(cowtemp, \"1. Cow temperature (daily)\") |\n    acf_plot(us_deaths, \"A\")) /\n  (series_plot(us_deaths, \"2. Accidental deaths (monthly)\") +\n    year_axis | acf_plot(cowtemp, \"B\")) /\n  (series_plot(air, \"3. Air passengers (monthly)\") +\n    year_axis | acf_plot(mink, \"C\")) /\n  (series_plot(mink, \"4. Mink trappings (annual)\") |\n    acf_plot(air, \"D\"))\n\n\n\n\n\n\n\n\n\n\n\n\nMatch each time series (1-4) to its ACF (A-D).\n\n\n1A, 2B, 3C, 4D\n1B, 2A, 3D, 4C\n1B, 2D, 3A, 4C\n1C, 2A, 3D, 4B"
   },
   {
     "objectID": "slides/patterns/index.html#section-36",
@@ -900,28 +900,28 @@
     "href": "slides/patterns/index.html#section-37",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal or Cyclical?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMonthly accidental deaths in the USA: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
+    "text": "Seasonal or Cyclical?\n\n\n\n\nCode\nlibrary(patchwork)\ndeaths &lt;- as_tsibble(USAccDeaths) |&gt;\n  mutate(index = yearmonth(index))\n(autoplot(deaths, value) + ylab(NULL)) /\n  autoplot(ACF(deaths, value))\n\n\n\n\n\n\n\n\n\n\n\n\nMonthly accidental deaths in the USA: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
   },
   {
     "objectID": "slides/patterns/index.html#section-38",
     "href": "slides/patterns/index.html#section-38",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal or Cyclical?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAnnual Canadian lynx trappings: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
+    "text": "Seasonal or Cyclical?\n\n\n\n\nCode\nlibrary(patchwork)\nlynx_pelt &lt;- pelt |&gt;\n  mutate(Year = year(as.integer(Year)))\n(autoplot(lynx_pelt, Lynx) + ylab(NULL)) /\n  autoplot(ACF(lynx_pelt, Lynx))\n\n\n\n\n\n\n\n\n\n\n\n\nAnnual Canadian lynx trappings: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
   },
   {
     "objectID": "slides/patterns/index.html#section-39",
     "href": "slides/patterns/index.html#section-39",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal or Cyclical?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nQuarterly Australian clay brick production: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
+    "text": "Seasonal or Cyclical?\n\n\n\n\nCode\nbricks &lt;- aus_production |&gt;\n  filter(!is.na(Bricks))\n(autoplot(bricks, Bricks) + ylab(NULL)) /\n  autoplot(ACF(bricks, Bricks, lag_max = 40))\n\n\n\n\n\n\n\n\n\n\n\n\nQuarterly Australian clay brick production: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
   },
   {
     "objectID": "slides/patterns/index.html#section-40",
     "href": "slides/patterns/index.html#section-40",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal or Cyclical?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDaily Amazon closing stock price: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
+    "text": "Seasonal or Cyclical?\n\n\n\n\nCode\n# Trading days, as there are no prices on\n# weekends and holidays\namazon &lt;- gafa_stock |&gt;\n  filter(\n    Symbol == \"AMZN\",\n    year(Date) &gt;= year(2018L)\n  ) |&gt;\n  as_tibble() |&gt;\n  mutate(Day = row_number()) |&gt;\n  as_tsibble(index = Day)\n(autoplot(amazon, Close) +\n    labs(x = \"Trading day\", y = NULL)) /\n  autoplot(ACF(amazon, Close))\n\n\n\n\n\n\n\n\n\n\n\n\nDaily Amazon closing stock price: seasonal, cyclical, both or neither?\n\n\nSeasonal\nCyclical\nBoth\nNeither"
   },
   {
     "objectID": "slides/patterns/index.html#section-41",
@@ -963,21 +963,21 @@
     "href": "slides/patterns/index.html#section-46",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Additive or multiplicative?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTotal retail turnover: additive or multiplicative patterns?\n\n\nAdditive\nMultiplicative"
+    "text": "Additive or multiplicative?\n\n\n\n\nCode\naus_retail |&gt;\n  summarise(Turnover = sum(Turnover)) |&gt; \n  autoplot(Turnover)\n\n\n\n\n\n\n\n\n\n\n\n\nTotal retail turnover: additive or multiplicative patterns?\n\n\nAdditive\nMultiplicative"
   },
   {
     "objectID": "slides/patterns/index.html#section-47",
     "href": "slides/patterns/index.html#section-47",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Additive or multiplicative?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMultiplicative!\n\n\nSTL won’t accurately decompose the patterns in this data."
+    "text": "Additive or multiplicative?\n\n\nCode\naus_retail |&gt;\n  summarise(Turnover = sum(Turnover)) |&gt; \n  autoplot(Turnover)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMultiplicative!\n\n\nSTL won’t accurately decompose the patterns in this data."
   },
   {
     "objectID": "slides/patterns/index.html#section-48",
     "href": "slides/patterns/index.html#section-48",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "STL for multiplicative patterns\nWhile STL doesn’t work directly with multiplicative patterns, we have a transformational trick 🪄\n\n\\[\\begin{align}\ny_t &= S_t \\times T_t \\times R_t\\\\\n\\log(y_t) &= \\log\\left(S_t \\times T_t \\times R_t\\right)\\log\\\\\n&= \\log(S_t) + \\log(T_t) + \\log(R_t)\n\\end{align}\\]\n\n\n\n\n\n\n\n\nOther transformations\n\n\nMultiplicative patterns aren’t always exactly multiplicative. Instead we often use power transformations via box_cox(y, lambda).\nMore info: https://otexts.com/fpp3/transformations.html"
+    "text": "STL for multiplicative patterns\nWhile STL doesn’t work directly with multiplicative patterns, we have a transformational trick 🪄\n\n\n\\[\\begin{align*}\ny_t &= S_t \\times T_t \\times R_t\\\\\n\\phantom{\\log(y_t)} &\\phantom{= \\log\\left(S_t \\times T_t \\times R_t\\right)}\\\\\n&\\phantom{= \\log(S_t) + \\log(T_t) + \\log(R_t)}\n\\end{align*}\\]\n\n\n\\[\\begin{align*}\n\\phantom{y_t} &\\phantom{= S_t \\times T_t \\times R_t}\\\\\n\\log(y_t) &= \\log\\left(S_t \\times T_t \\times R_t\\right)\\\\\n&= \\log(S_t) + \\log(T_t) + \\log(R_t)\n\\end{align*}\\]\n\n\n\n\n\n\n\n\n\nOther transformations\n\n\nMultiplicative patterns aren’t always exactly multiplicative. Instead we often use power transformations via box_cox(y, lambda).\nMore info: https://otexts.com/fpp3/transformations.html"
   },
   {
     "objectID": "slides/patterns/index.html#section-49",
@@ -1005,14 +1005,14 @@
     "href": "slides/patterns/index.html#section-52",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Fine-tuning decomposition\n\n\n\n\n\nWhen is the trend too wiggly? When is the seasonality too rigid?"
+    "text": "Fine-tuning decomposition\n\n\nCode\naus_retail |&gt;\n  summarise(Turnover = sum(Turnover)) |&gt;\n  model(STL(log(Turnover) ~\n    trend(window = 21) + season(window = 13))) |&gt;\n  components() |&gt;\n  autoplot()\n\n\n\n\n\n\n\nWhen is the trend too wiggly? When is the seasonality too rigid?"
   },
   {
     "objectID": "slides/patterns/index.html#section-53",
     "href": "slides/patterns/index.html#section-53",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Seasonal adjustment\nSeasonally adjusted data removes seasonal patterns to clearly see underlying trends.\nAdjusted data is in the season_adjust column."
+    "text": "Seasonal adjustment\nSeasonally adjusted data removes seasonal patterns to clearly see underlying trends.\nAdjusted data is in the season_adjust column.\n\n\nCode\nas_tsibble(dcmp) |&gt; \n  autoplot(Trips, colour = \"#aeaeae\") + \n  geom_time_line(aes(y = trend), colour = \"steelblue\") +\n  geom_time_line(aes(y = season_adjust), colour = \"hotpink\")"
   },
   {
     "objectID": "slides/patterns/index.html#section-54",
@@ -1068,7 +1068,7 @@
     "href": "slides/patterns/index.html#section-61",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "Time series features\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhich travel purpose is most seasonal?\n\n\nBusiness\nHoliday\nOther\nVisiting"
+    "text": "Time series features\n\n\n\n\nCode\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  ggplot(aes(x = trend_strength,\n    y = seasonal_strength_year,\n    col = Purpose)) +\n  geom_point() + facet_wrap(vars(State)) +\n  theme(legend.position = \"bottom\")\n\n\n\n\n\n\n\n\n\n\n\n\nWhich travel purpose is most seasonal?\n\n\nBusiness\nHoliday\nOther\nVisiting"
   },
   {
     "objectID": "slides/patterns/index.html#section-62",
@@ -1096,25 +1096,32 @@
     "href": "slides/patterns/index.html#section-65",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "When is the peak season?\nSeasonal peaks and troughs are cyclical time.\n\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  select(\n    Purpose,\n    Peak = seasonal_peak_year,\n    Trough = seasonal_trough_year\n  ) |&gt;\n  print(n = 4)\n\n# A tibble: 304 × 3\n  Purpose  Peak      Trough   \n  &lt;chr&gt;    &lt;mixtime&gt; &lt;mixtime&gt;\n1 Business Q3        Q1       \n2 Holiday  Q1        Q2       \n3 Other    Q2        Q1       \n4 Visiting Q1        Q3       \n# ℹ 300 more rows"
+    "text": "When is the peak season?\nSeasonal peaks and troughs are cyclical time.\n\nstate_tourism &lt;- tourism |&gt;\n  group_by(State) |&gt;\n  summarise(Trips = sum(Trips))\nstate_peaks &lt;- state_tourism |&gt;\n  features(Trips, feat_stl)\nstate_peaks |&gt;\n  select(State,\n    Peak = seasonal_peak_year,\n    Trough = seasonal_trough_year)\n\n# A tibble: 8 × 3\n  State              Peak      Trough   \n  &lt;chr&gt;              &lt;mixtime&gt; &lt;mixtime&gt;\n1 ACT                Q2        Q1       \n2 New South Wales    Q1        Q3       \n3 Northern Territory Q3        Q1       \n4 Queensland         Q3        Q1       \n5 South Australia    Q1        Q3       \n6 Tasmania           Q1        Q3       \n7 Victoria           Q1        Q3       \n8 Western Australia  Q1        Q3"
   },
   {
     "objectID": "slides/patterns/index.html#section-66",
     "href": "slides/patterns/index.html#section-66",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "When is the peak season?\n\ntourism |&gt;\n  features(Trips, feat_stl) |&gt;\n  filter(seasonal_strength_year &gt; 0.6) |&gt;\n  ggplot(aes(\n    x = format(seasonal_peak_year),\n    fill = Purpose\n  )) +\n  geom_bar() +\n  labs(x = \"Peak quarter\", y = \"Series count\")"
+    "text": "Mapping the peak season\nA choropleth shades regions by a value.\n\n\nCode\nlibrary(sf)\nlibrary(ozmaps)\nstates &lt;- abs_ste |&gt;\n  mutate(State = if_else(\n    grepl(\"Capital\", NAME), \"ACT\", NAME\n  ))\nstates |&gt;\n  inner_join(state_peaks, by = \"State\") |&gt;\n  ggplot(aes(\n    fill = format(seasonal_peak_year),\n    alpha = seasonal_strength_year\n  )) +\n  geom_sf() +\n  coord_sf(xlim = c(112, 155)) +\n  scale_alpha(limits = c(0, 1)) +\n  labs(fill = \"Peak\", alpha = \"Strength\") +\n  theme_void(base_size = 16) +\n  guides(alpha = guide_legend(\n    override.aes = list(fill = \"grey20\")\n  ))\n\n\n\n\n\n\n\n\n\n\nNorth peaks in the dry Q3, south in summer Q1."
   },
   {
     "objectID": "slides/patterns/index.html#section-67",
     "href": "slides/patterns/index.html#section-67",
     "title": "Exploratory time series analysis",
     "section": "",
-    "text": "When did the level change?\nShift features give the time of the largest change.\n\nPBS |&gt;\n  summarise(Scripts = sum(Scripts)) |&gt;\n  features(Scripts, shift_level_max)\n\n# A tibble: 1 × 2\n  shift_level_max shift_level_index\n            &lt;dbl&gt; &lt;mixtime&gt;        \n1        1001779. 1992 Jul         \n\n\n\n\n\n\n\n\n\nMore shifts\n\n\nshift_var_max() finds changes in variance, and shift_kl_max() finds changes in distribution."
+    "text": "How big are the peaks?\nAverage the seasonal effect by quarter.\n\n\nCode\nstate_tourism |&gt;\n  model(STL(log(Trips))) |&gt;\n  components() |&gt;\n  as_tibble() |&gt;\n  group_by(State, Season = format(\n    Quarter, \"Q{cyc(quarter, year)}\"\n  )) |&gt;\n  summarise(\n    Effect = exp(mean(season_year)) - 1,\n    .groups = \"drop\"\n  ) |&gt;\n  # Order states by their Q3 effect\n  mutate(State = reorder(\n    State, Effect * (Season == \"Q3\"), sum\n  )) |&gt;\n  ggplot(aes(Season, State, fill = Effect)) +\n  geom_tile() +\n  scale_fill_gradient2(\n    labels = scales::label_percent()\n  ) +\n  labs(x = NULL, y = NULL) +\n  theme_minimal(base_size = 16)\n\n\n\n\n\n\n\n\n\n\nNT: 60% above trend in Q3. Tasmania: 44% in Q1."
   },
   {
     "objectID": "slides/patterns/index.html#section-68",
     "href": "slides/patterns/index.html#section-68",
+    "title": "Exploratory time series analysis",
+    "section": "",
+    "text": "Does the purpose matter?\nFacets make small maps to compare.\n\n\nCode\ntourism |&gt;\n  group_by(State, Purpose) |&gt;\n  summarise(Trips = sum(Trips)) |&gt;\n  features(Trips, feat_stl) |&gt;\n  inner_join(x = states, y = _,\n    by = \"State\") |&gt;\n  ggplot(aes(\n    fill = format(seasonal_peak_year),\n    alpha = seasonal_strength_year\n  )) +\n  geom_sf() +\n  coord_sf(xlim = c(112, 155)) +\n  scale_alpha(limits = c(0, 1)) +\n  facet_wrap(vars(Purpose)) +\n  labs(fill = \"Peak\", alpha = \"Strength\") +\n  theme_void(base_size = 16) +\n  theme(strip.clip = \"off\") +\n  guides(alpha = guide_legend(\n    override.aes = list(fill = \"grey20\")\n  ))\n\n\n\n\n\n\n\n\n\n\nHolidays follow climate, business peaks in Q3."
+  },
+  {
+    "objectID": "slides/patterns/index.html#section-69",
+    "href": "slides/patterns/index.html#section-69",
     "title": "Exploratory time series analysis",
     "section": "",
     "text": "Many features for many series\nThere are many features beyond STL decomposition for describing time series patterns.\n\n?features_by_tag\n?features_by_pkg\n\n\n\n\n\n\n\n\nMore applications for features\n\n\nFeatures can also be used for other tasks including clustering and anomaly detection.\nMore info: https://otexts.com/fpp3/features.html"

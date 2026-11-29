@@ -151,10 +151,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://feedback.nectric.com.au/w0rw"> 
-<span class="menu-text">Feedback</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./exercises.html"> 
 <span class="menu-text">Exercises</span></a>
   </li>  
@@ -284,6 +280,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>To be able to complete the exercises of this workshop, please install a suitable IDE (such as RStudio), a recent version of R (4.1+), and the packages fpp3, feasts, mixtime, and ggtime, which can all be installed with the code below.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"fpp3"</span>, <span class="st">"feasts"</span>, <span class="st">"mixtime"</span>, <span class="st">"ggtime"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If you installed these packages before the workshop week, please run this again to get the latest versions.</p>
+<p>The maps in the slides also use sf and ozmaps. These aren’t needed for the exercises.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"sf"</span>, <span class="st">"ozmaps"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Please have the required software installed before attending the workshop.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -300,10 +298,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Some workshop examples use features newer than the CRAN releases. The slides can still be followed with the CRAN versions, but these examples may differ or error:</p>
 <ul>
 <li><code>stat_summary_time()</code> and the axis style used in the slides need the development version of ggtime.</li>
-<li>Seasonal peaks and level shifts shown as times (rather than integers) need the development version of feasts.</li>
+<li>Seasonal peaks shown as times (rather than integers) need the development version of feasts.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="fu">c</span>(<span class="st">"tidyverts/feasts"</span>, <span class="st">"mitchelloharawild/ggtime"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="fu">c</span>(<span class="st">"tidyverts/feasts"</span>, <span class="st">"mitchelloharawild/ggtime"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
