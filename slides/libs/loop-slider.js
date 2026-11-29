@@ -7,7 +7,7 @@
 // years start in January. Made by loop_slider() in R/loop-slider.R.
 (function () {
   var INK = "#4D4D4D", PANEL = "#EBEBEB";
-  var WIDTH = 1256, HEIGHT = 440;
+  var WIDTH = 1256, HEIGHT = 385;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   // Lines of each loop, with the connections between loops split at the edges

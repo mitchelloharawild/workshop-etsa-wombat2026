@@ -306,6 +306,16 @@ pbs_scripts |>
 
 ### How looping works
 
+```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = years(1L))
+```
+
 ::::: {.morph-slide}
 
 ```{r}
@@ -392,6 +402,9 @@ aes(
 ### Visualising seasonality
 
 ```{r}
+#| echo: true
+#| code-fold: true
+#| fig-height: 4
 pbs_scripts |>
   ggplot(aes(x = Month, y = Scripts)) +
   geom_time_line() +
@@ -420,6 +433,8 @@ When are the most scripts (the peak) and the least scripts (the trough) issued?
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 pbs_scripts |>
@@ -442,6 +457,7 @@ In which month are the fewest scripts usually issued?
 
 :::
 :::
+
 
 ## {}
 
@@ -536,6 +552,16 @@ Other common seasonal periods include:
 ### What if the loop is the wrong length?
 
 ```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = months(5L))
+```
+
+```{r}
 #| label: scripts-loop-length
 #| cache: false
 loop_slider(pbs_scripts, "Scripts")
@@ -586,6 +612,8 @@ Plot the shape of the seasonal pattern, in which quarter does Australia produce 
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 aus_production |>
@@ -789,13 +817,15 @@ aus_production |>
 
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
+#| echo: true
+#| code-fold: true
 aus_production |>
   model(STL(log(Gas))) |>
   components() |>
   ggplot(aes(
-    x = Quarter,
-    y = season_year,
-    colour = format(Quarter, "Q{cyc(quarter, year)}")
+    x = Quarter, y = season_year,
+    colour =
+      format(Quarter, "Q{cyc(quarter, year)}")
   )) +
   geom_time_line() +
   labs(
@@ -819,6 +849,16 @@ Gas production in Q1 is increasing while Q3 is decreasing.
 ## {}
 
 ### From time plot to subseries plot
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+aus_production |>
+  model(STL(log(Gas))) |>
+  components() |>
+  gg_subseries(season_year, period = years(1L))
+```
 
 ::::: {.morph-slide}
 
@@ -993,6 +1033,8 @@ pbs_scripts |>
 ::: {.column width="48%"}
 
 ```{r}
+#| echo: true
+#| code-fold: true
 #| fig-height: 6.5
 #| fig-width: 7
 pbs_scripts |>
@@ -1819,7 +1861,8 @@ ped_dcmp |>
 
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
-#| echo: false
+#| echo: true
+#| code-fold: true
 #| fig-height: 4.5
 ped_dcmp |>
   as_tsibble() |>
@@ -1833,10 +1876,8 @@ ped_dcmp |>
   )) +
   geom_time_line(alpha = 0.2) +
   coord_loop(time_loops = days(1L)) +
-  scale_x_mixtime(
-    time_breaks = hours(6L),
-    time_labels = "{cyc(hour, day)}h"
-  )
+  scale_x_mixtime(time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 ```
 :::
 
@@ -1894,12 +1935,21 @@ vic_elec |>
 ::: {.column width="60%"}
 
 ```{r}
-#| fig-height: 9.2
+#| echo: true
+#| code-fold: true
+#| fig-height: 8.6
 vic_elec |>
-  filter(yearmonth(Time) <= yearmonth("2012 Apr")) |>
-  ggplot(aes(x = Time, y = Demand, colour = Holiday, group = 1)) +
+  filter(
+    yearmonth(Time) <= yearmonth("2012 Apr")
+  ) |>
+  ggplot(aes(
+    x = Time, y = Demand,
+    colour = Holiday, group = 1
+  )) +
   geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  coord_calendar(
+    rows = weeks(1L), cols = months(2L)
+  ) +
   scale_y_continuous(breaks = NULL) +
   theme(legend.position = "bottom")
 ```
@@ -1976,13 +2026,20 @@ pedestrian |>
 
 ::: {.fragment .fade-up fragment-index=1}
 ```{r}
-#| fig-height: 8
+#| echo: true
+#| code-fold: true
+#| fig-height: 7.4
 pedestrian |>
   filter(Sensor == "Southern Cross Station") |>
-  filter(yearmonth(Date_Time) <= yearmonth("2015 Apr")) |>
+  filter(
+    yearmonth(Date_Time) <=
+      yearmonth("2015 Apr")
+  ) |>
   ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
-  coord_calendar(rows = weeks(1L), cols = months(2L)) +
+  coord_calendar(
+    rows = weeks(1L), cols = months(2L)
+  ) +
   scale_y_continuous(breaks = NULL) +
   labs(x = "Time", y = "Pedestrian count")
 ```
