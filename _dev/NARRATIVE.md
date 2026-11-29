@@ -13,7 +13,7 @@ many series → study seasonality in detail.**
 |---|---|---|---|
 | 1 | Time series data and patterns (`patterns`) | What is time series data, and what patterns are in it, across many series? | 1–7 |
 | Break | | | |
-| 2 | Seasonality and calendrical patterns (`seasons`) | What shape is the seasonality, how is it changing, and how do several seasons combine? | 8–15 |
+| 2 | Seasonality and calendrical patterns (`seasons`) | What shape is the seasonality, how is it changing, and how do several seasons combine? | 8–14 |
 
 The workshop is on 30 November 2026, 1:30pm to 5:00pm: 3 hours of content and a
 30 minute break.
@@ -126,7 +126,6 @@ A chain of "can we do better?" with Australian gas production:
 3. Morph: time plot → subseries plot
 4. Facet by quarter, then the helper `gg_subseries()`, best used with STL
 5. **Ex 11**: is the seasonality of scripts changing? Poll, then the answer
-6. Recap: time, season and subseries plots
 
 ### 3. Complex seasonality
 
@@ -164,30 +163,13 @@ Before looking at daily patterns:
 2. `coord_calendar()` with electricity demand and holidays
 3. **Ex 14**: calendar plot of pedestrians, then the answer
 
-### 4. Synthesis
-
-1. **Ex 15**: find an interesting series with features and explain its
-   seasonality (links back to session 1), then an example answer
-2. Which tool for which question?
-
-| Question | Tool |
-|---|---|
-| Which series are interesting? | Features |
-| What patterns are there? | Time plot |
-| Is it trend or seasonality? | STL decomposition |
-| What shape is the seasonality? | Season plot (`coord_loop()`) |
-| Is the seasonality changing? | Seasonal subseries plot |
-| Are holidays different? | Calendar plot |
-
-The rows follow an analysis from start to finish, as in Ex 15.
-
 ### Close
 
 Further reading (fpp3) and links.
 
 ## Recurring threads
 
-* **Datasets** return with more depth: `tourism` (tsibbles → features → Ex 15),
+* **Datasets** return with more depth: `tourism` (tsibbles → features),
   scripts (time plot → ACF → season and subseries plots), gas (aggregation → lag
   plots → season and subseries plots), `vic_elec` and `pedestrian` (complex
   seasonality).
@@ -196,4 +178,4 @@ Further reading (fpp3) and links.
 * **STL** is introduced in session 1, reused to isolate seasonality, and extended
   to multiple seasonalities.
 * **Demonstrate, then practise**: demonstrations use one dataset, and exercises
-  often apply the idea to another. `exercises.qmd` has all 15 with answers.
+  often apply the idea to another. `exercises.qmd` has all 14 with answers.

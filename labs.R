@@ -401,22 +401,3 @@ pedestrian |>
   scale_y_continuous(breaks = NULL) +
   labs(x = "Time", y = "Pedestrian count")
 # Holidays (e.g. Easter and Anzac Day) have much lower counts.
-
-
-# Exercise 15: Exploring many series ----
-# Which strongly seasonal series peak in Q2?
-tourism |>
-  features(Trips, feat_stl) |>
-  filter(
-    seasonal_strength_year > 0.6,
-    format(seasonal_peak_year) == "Q2"
-  ) |>
-  select(Region, Purpose, seasonal_peak_year)
-
-tourism |>
-  filter(Region == "Blue Mountains") |>
-  filter(Purpose == "Holiday") |>
-  model(STL(Trips)) |>
-  components() |>
-  gg_subseries(season_year, period = years(1L))
-# The Q2 peak is growing since 2010, while Q4 is weakening.
