@@ -41,8 +41,6 @@ website:
           href: slides/patterns/
         - text: Seasonality and calendrical patterns
           href: slides/seasons/
-    - text: Feedback
-      href: https://feedback.nectric.com.au/w0rw
     - text: Exercises
       href: exercises.qmd
     right:

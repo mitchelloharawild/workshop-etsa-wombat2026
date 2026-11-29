@@ -183,7 +183,7 @@ The rows follow an analysis from start to finish, as in Ex 15.
 
 ### Close
 
-Further reading (fpp3), feedback form and links.
+Further reading (fpp3) and links.
 
 ## Recurring threads
 
