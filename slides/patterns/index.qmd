@@ -1635,15 +1635,25 @@ STL won't accurately decompose the patterns in this data.
 
 While STL doesn't work directly with multiplicative patterns, we have a *transformational* trick :magic_wand:
 
-::: {.fragment .fade-in}
+:::: {.r-stack}
 
-\begin{align}
+::: {}
+\begin{align*}
 y_t &= S_t \times T_t \times R_t\\
-\log(y_t) &= \log\left(S_t \times T_t \times R_t\right)\log\\
-&= \log(S_t) + \log(T_t) + \log(R_t)
-\end{align}
-
+\phantom{\log(y_t)} &\phantom{= \log\left(S_t \times T_t \times R_t\right)}\\
+&\phantom{= \log(S_t) + \log(T_t) + \log(R_t)}
+\end{align*}
 :::
+
+::: {.fragment .fade-in}
+\begin{align*}
+\phantom{y_t} &\phantom{= S_t \times T_t \times R_t}\\
+\log(y_t) &= \log\left(S_t \times T_t \times R_t\right)\\
+&= \log(S_t) + \log(T_t) + \log(R_t)
+\end{align*}
+:::
+
+::::
 
 ::: {.fragment .fade-in}
 ::: {.callout-tip}
