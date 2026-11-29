@@ -1560,23 +1560,20 @@ x + hours(24L)
 
 ### Absolute and local time
 
-Sub-daily time is shown in absolute time.
+Absolute time keeps true durations: Sunday 4 October 2015 had 23 hours, as daylight saving started.
 
 ```{r}
 #| echo: true
-#| fig-height: 2.6
-dst <- vic_elec |>
-  filter(
-    date(Time) >= date("2012-03-31"),
-    date(Time) <= date("2012-04-02")
-  )
+#| fig-height: 2.9
+dst <- pedestrian |>
+  filter(Sensor == "Southern Cross Station",
+    Date >= "2015-10-03", Date <= "2015-10-04")
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
-  scale_x_mixtime(time_breaks = days(1L))
+  scale_x_mixtime(time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 ```
-
-Daylight saving ended at 3am on 1 April 2012.
 
 :::
 :::
@@ -1596,30 +1593,126 @@ Daylight saving ended at 3am on 1 April 2012.
 ### Absolute and local time
 
 ::: {.fragment .fade-out fragment-index=1}
-Use `tz = NA` for local time, changes are dashed.
+In local time an hour is skipped, so the gap is dashed.
 :::
 
 ```{r}
 #| echo: true
-#| fig-height: 3.2
+#| fig-height: 2.9
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
   scale_x_mixtime(
-    time_breaks = days(1L),
-    time_chronon =
-      cal_gregorian$minute(30L, tz = NA)
-  )
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 ```
 
 ::: {.fragment .fade-up fragment-index=1}
-Local time aligns human behaviour, absolute time shows when events coincide.
+Local time aligns human behaviour. Absolute time shows how long things take, and when events coincide.
 :::
 
 :::
 :::
 
 ![](../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
+
+
+## {}
+
+### Absolute and local time
+
+Melbourne's daylight saving transition **misaligns** daily patterns.
+
+```{r}
+#| label: station-offset
+#| echo: true
+#| code-fold: true
+station_loop <- pedestrian |>
+  filter(
+    Sensor == "Southern Cross Station",
+    Date >= "2015-09-13", Date <= "2015-10-26",
+    day_of_week(Date) %in% c("Sun", "Mon")
+  ) |>
+  mutate(Clocks = factor(case_when(
+    Date < "2015-10-04" ~ "Standard time",
+    Date == "2015-10-04" ~ "4 Oct 2015",
+    TRUE ~ "Daylight saving"
+  ), c("Standard time", "4 Oct 2015", "Daylight saving"))) |>
+  ggplot(aes(
+    x = Date_Time, y = Count,
+    colour = Clocks, group = Date
+  )) +
+  geom_time_line() +
+  facet_wrap(
+    vars(day_of_week(Date)), ncol = 1, scales = "free_y"
+  ) +
+  coord_loop(time_loops = days(1L)) +
+  scale_colour_manual(
+    values = c("#E69F00", "black", "#0072B2")
+  ) +
+  labs(x = "Time of day") +
+  theme_grey(base_size = 15) +
+  theme(legend.position = "top")
+```
+
+```{r}
+#| label: station-offset-plot
+#| echo: false
+#| warning: false
+#| fig-width: 11
+#| fig-height: 4.4
+station_loop +
+  scale_x_mixtime(
+    time_chronon =
+      cal_gregorian$hour(1L, tz = "Australia/Brisbane"),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+```
+
+
+## {}
+
+### Absolute and local time
+
+*Absolute* Melbourne time (default): the 23 hour day is early.
+
+```{r}
+#| label: station-absolute
+#| echo: true
+#| code-fold: true
+#| warning: false
+#| fig-width: 11
+#| fig-height: 4.4
+station_loop +
+  scale_x_mixtime(
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+```
+
+
+## {}
+
+### Absolute and local time
+
+*Local* time (`tz = NA`) **aligns** every day. The gap is dashed.
+
+```{r}
+#| label: station-local
+#| echo: true
+#| code-fold: true
+#| warning: false
+#| fig-width: 11
+#| fig-height: 4.4
+station_loop +
+  scale_x_mixtime(
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+```
 
 
 ## {.fragment-remove}

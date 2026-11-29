@@ -147,7 +147,12 @@ show each day directly.
 Before looking at daily patterns:
 
 1. Daylight saving: repeated hours, and days that aren't 24 hours
-2. Absolute and local time on a plot
+2. Time plot of pedestrians when daylight saving starts: absolute time keeps
+   the 23 hour day, local time dashes the skipped hour
+3. Why it matters when looping days (adapted from the removed ggtime vignette
+   on arranging time): the transition misaligns daily patterns; Melbourne's
+   absolute time aligns all but the day clocks change; local time aligns every
+   day
 
 #### 3c. Seasonal decomposition (MSTL)
 

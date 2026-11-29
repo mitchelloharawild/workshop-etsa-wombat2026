@@ -332,24 +332,74 @@ x + hours(24L)
 
 
 # Demo: Absolute and local time ----
-dst <- vic_elec |>
-  filter(
-    date(Time) >= date("2012-03-31"),
-    date(Time) <= date("2012-04-02")
-  )
-# Sub-daily time is shown in absolute time
+dst <- pedestrian |>
+  filter(Sensor == "Southern Cross Station",
+    Date >= "2015-10-03", Date <= "2015-10-04")
+# Sub-daily time is shown in absolute time: 4 October has 23 hours
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
-  scale_x_mixtime(time_breaks = days(1L))
+  scale_x_mixtime(time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
 
-# Use tz = NA for local time: changes are dashed
+# Use tz = NA for local time: the skipped hour is dashed
 dst |>
-  ggplot(aes(x = Time, y = Demand)) +
+  ggplot(aes(x = Date_Time, y = Count)) +
   geom_time_line() +
   scale_x_mixtime(
-    time_breaks = days(1L),
-    time_chronon = cal_gregorian$minute(30L, tz = NA)
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h")
+
+
+# Demo: Absolute and local time when looping days ----
+station_loop <- pedestrian |>
+  filter(
+    Sensor == "Southern Cross Station",
+    Date >= "2015-09-13", Date <= "2015-10-26",
+    day_of_week(Date) %in% c("Sun", "Mon")
+  ) |>
+  mutate(Clocks = factor(case_when(
+    Date < "2015-10-04" ~ "Standard time",
+    Date == "2015-10-04" ~ "4 Oct 2015",
+    TRUE ~ "Daylight saving"
+  ), c("Standard time", "4 Oct 2015", "Daylight saving"))) |>
+  ggplot(aes(
+    x = Date_Time, y = Count,
+    colour = Clocks, group = Date
+  )) +
+  geom_time_line() +
+  facet_wrap(
+    vars(day_of_week(Date)), ncol = 1, scales = "free_y"
+  ) +
+  coord_loop(time_loops = days(1L)) +
+  scale_colour_manual(
+    values = c("#E69F00", "black", "#0072B2")
+  ) +
+  labs(x = "Time of day") +
+  theme_grey(base_size = 15) +
+  theme(legend.position = "top")
+
+# Melbourne's daylight saving transition misaligns daily patterns
+station_loop +
+  scale_x_mixtime(
+    time_chronon =
+      cal_gregorian$hour(1L, tz = "Australia/Brisbane"),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+# Absolute Melbourne time: the 23 hour day is an hour early after 2am
+station_loop +
+  scale_x_mixtime(
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
+  )
+# Local time (tz = NA) aligns every day
+station_loop +
+  scale_x_mixtime(
+    time_chronon = cal_gregorian$hour(1L, tz = NA),
+    time_breaks = hours(6L),
+    time_labels = "{cyc(hour, day)}h"
   )
 
 
