@@ -197,6 +197,18 @@ pbs_scripts |>
   coord_loop(time_loops = years(1L))
 
 
+# Demo: Circular time and season plots ----
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = years(1L), coord = coord_radial())
+
+pbs_scripts |>
+  gg_season(Scripts, period = years(1L))
+pbs_scripts |>
+  gg_season(Scripts, period = years(1L), polar = TRUE)
+
+
 # Exercise 9: Describing seasonality ----
 # Scripts peak in December and are lowest in February.
 # They rise through the year (with a dip in winter), and fall away after

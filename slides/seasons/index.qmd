@@ -243,6 +243,116 @@ How else could we represent time to more clearly show annual seasonal patterns?
 
 ## {}
 
+### How looping works
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = years(1L))
+```
+
+::::: {.morph-slide}
+
+```{r}
+#| label: scripts-loop
+#| cache: false
+#| output: asis
+season_morph(
+  pbs_scripts, Scripts, id = "scripts-loop",
+  alt = "Animation of a time plot of monthly scripts being looped around each year into a season plot."
+)
+```
+
+:::: {.morph-captions}
+
+::: {.morph-step}
+Monthly scripts in *linear* time.
+:::
+
+::: {.morph-step .fragment .fade-in-then-out}
+Each month belongs to a year. Split the line between years.
+:::
+
+::: {.morph-step .fragment .fade-in-then-out}
+Loop each year back to the start, one at a time.
+:::
+
+::: {.morph-step .fragment .fade-in-then-out}
+Time arranged *cyclically*, drawn with `coord_loop()`.
+
+December still connects to the next January.
+:::
+
+::::
+
+:::::
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### The seasonal period
+
+```{r}
+#| echo: true
+#| eval: false
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = years(1L))
+```
+
+The *seasonal period* is the length of a repeating pattern.
+
+Loop over it with `time_loops`, a mixtime duration.
+
+Other common seasonal periods include:
+
+* `weeks(1L)`
+* `days(1L)`
+* `hours(1L)`
+
+:::
+:::
+
+![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
+
+
+## {}
+
+### Looping over the seasonal period
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| eval: false
+pbs_scripts |>
+  ggplot(aes(x = Month, y = Scripts)) +
+  geom_time_line() +
+  coord_loop(time_loops = months(5L))
+```
+
+```{r}
+#| label: scripts-loop-length
+#| cache: false
+loop_slider(pbs_scripts, "Scripts")
+```
+
+Why does 24 months also work? What about 6?
+
+
+## {}
+
 ::: columns
 
 ::: {.column width="40%"}
@@ -304,53 +414,89 @@ pbs_scripts |>
 
 ## {}
 
-### How looping works
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### Circular time
+
+Loops can also be drawn around a circle.
 
 ```{r}
 #| echo: true
-#| code-fold: true
-#| eval: false
+#| fig-height: 4
 pbs_scripts |>
   ggplot(aes(x = Month, y = Scripts)) +
   geom_time_line() +
-  coord_loop(time_loops = years(1L))
+  coord_loop(
+    time_loops = years(1L),
+    coord = coord_radial()
+  )
 ```
 
-::::: {.morph-slide}
+:::
+:::
+
+![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+
+::: {.column width="60%"}
+
+### The season plot
 
 ```{r}
-#| label: scripts-loop
-#| cache: false
-#| output: asis
-season_morph(
-  pbs_scripts, Scripts, id = "scripts-loop",
-  alt = "Animation of a time plot of monthly scripts being looped around each year into a season plot."
-)
+#| echo: true
+#| fig-height: 4
+pbs_scripts |>
+  gg_season(Scripts, period = years(1L))
 ```
 
-:::: {.morph-captions}
+This is a **season plot**. The helper `gg_season()` makes it by looping over the seasonal `period`.
 
-::: {.morph-step}
-Monthly scripts in *linear* time.
+:::
 :::
 
-::: {.morph-step .fragment .fade-in-then-out}
-Each month belongs to a year. Split the line between years.
+![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
+
+
+## {}
+
+::: columns
+
+::: {.column width="40%"}
 :::
 
-::: {.morph-step .fragment .fade-in-then-out}
-Loop each year back to the start, one at a time.
+::: {.column width="60%"}
+
+### The season plot
+
+```{r}
+#| echo: true
+#| warning: false
+#| fig-height: 3.8
+#| fig-width: 6.4
+pbs_scripts |>
+  gg_season(
+    Scripts, period = years(1L), polar = TRUE
+  )
+```
+
+Use `polar = TRUE` to draw the season plot around a circle.
+
+:::
 :::
 
-::: {.morph-step .fragment .fade-in-then-out}
-The season plot: *cyclical* time.
-
-December still connects to the next January.
-:::
-
-::::
-
-:::::
+![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
 
 
 ## {}
@@ -457,117 +603,6 @@ In which month are the fewest scripts usually issued?
 
 :::
 :::
-
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### Circular time
-
-Loops can also be drawn around a circle.
-
-```{r}
-#| echo: true
-#| fig-height: 4
-pbs_scripts |>
-  ggplot(aes(x = Month, y = Scripts)) +
-  geom_time_line() +
-  coord_loop(
-    time_loops = years(1L),
-    coord = coord_radial()
-  )
-```
-
-:::
-:::
-
-![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
-
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### The season plot
-
-```{r}
-#| echo: true
-pbs_scripts |>
-  gg_season(Scripts, period = years(1L))
-```
-
-This plot is known as a **season plot**, which can be made quickly with the plot helper function `gg_season()`.
-
-:::
-:::
-
-![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
-
-## {}
-
-::: columns
-
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### The seasonal period
-
-```{r}
-#| echo: true
-#| eval: false
-pbs_scripts |>
-  gg_season(Scripts, period = years(1L))
-```
-
-The `period` argument is a `duration` for the length of the data's seasonal pattern.
-
-It uses `coord_loop(time_loops = period)`, so that the time axis loops around each year.
-
-Other common seasonal periods include:
-
-* `weeks(1L)`
-* `days(1L)`
-* `hours(1L)`
-
-:::
-:::
-
-![](../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg){.image-left}
-
-## {}
-
-### What if the loop is the wrong length?
-
-```{r}
-#| echo: true
-#| code-fold: true
-#| eval: false
-pbs_scripts |>
-  ggplot(aes(x = Month, y = Scripts)) +
-  geom_time_line() +
-  coord_loop(time_loops = months(5L))
-```
-
-```{r}
-#| label: scripts-loop-length
-#| cache: false
-loop_slider(pbs_scripts, "Scripts")
-```
-
-Why does 24 months also work? What about 6?
 
 
 ## {.fragment-remove}
