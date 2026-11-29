@@ -128,10 +128,61 @@ tourism |>
   geom_time_line() +
   facet_grid(vars(Region, State, Purpose), scales = "free_y")
 
-# Demo: Peak quarter of each series, as cyclical time ----
+# Demo: Peak quarter of each state, as cyclical time ----
+state_tourism <- tourism |>
+  group_by(State) |>
+  summarise(Trips = sum(Trips))
+state_peaks <- state_tourism |>
+  features(Trips, feat_stl)
+state_peaks |>
+  select(State, Peak = seasonal_peak_year, Trough = seasonal_trough_year)
+
+# A choropleth of the peaks, fainter for weaker seasonality
+# install.packages(c("sf", "ozmaps"))
+library(sf)
+library(ozmaps)
+states <- abs_ste |>
+  mutate(State = if_else(grepl("Capital", NAME), "ACT", NAME))
+states |>
+  inner_join(state_peaks, by = "State") |>
+  ggplot(aes(fill = format(seasonal_peak_year), alpha = seasonal_strength_year)) +
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  labs(fill = "Peak", alpha = "Strength") +
+  theme_void() +
+  guides(alpha = guide_legend(override.aes = list(fill = "grey20")))
+
+# How big are the peaks? The average seasonal effect in each quarter
+state_tourism |>
+  model(STL(log(Trips))) |>
+  components() |>
+  as_tibble() |>
+  group_by(State, Season = format(Quarter, "Q{cyc(quarter, year)}")) |>
+  summarise(Effect = exp(mean(season_year)) - 1, .groups = "drop") |>
+  # Order states by their Q3 effect
+  mutate(State = reorder(State, Effect * (Season == "Q3"), sum)) |>
+  ggplot(aes(Season, State, fill = Effect)) +
+  geom_tile() +
+  scale_fill_gradient2(labels = scales::label_percent()) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal()
+
+# Does the purpose matter? A map for each purpose
 tourism |>
+  group_by(State, Purpose) |>
+  summarise(Trips = sum(Trips)) |>
   features(Trips, feat_stl) |>
-  count(Purpose, seasonal_peak_year)
+  inner_join(x = states, y = _, by = "State") |>
+  ggplot(aes(fill = format(seasonal_peak_year), alpha = seasonal_strength_year)) +
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  facet_wrap(vars(Purpose)) +
+  labs(fill = "Peak", alpha = "Strength") +
+  theme_void() +
+  theme(strip.clip = "off") +
+  guides(alpha = guide_legend(override.aes = list(fill = "grey20")))
 
 
 # Session 2: Seasonality and calendars ----

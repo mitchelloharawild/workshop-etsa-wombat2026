@@ -85,9 +85,9 @@ The workshop is on 30 November 2026, 1:30pm to 5:00pm: 3 hours of content and a
 2. `features()` with `feat_stl`: trend and seasonal strength
 3. Plot the features, then a poll on the most seasonal purpose
 4. **Ex 7**: plot the most seasonal series, then the answer and the most trended
-5. Peak seasons (cyclical time)
-6. When did the level change? Shift features
-7. Other features and their applications
+5. Peak seasons (cyclical time) by state: table, choropleth, heatmap of
+   seasonal effects, then choropleths by purpose
+6. Other features and their applications
 
 ### Close
 

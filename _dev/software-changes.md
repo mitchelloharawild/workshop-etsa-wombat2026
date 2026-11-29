@@ -11,14 +11,14 @@ Built from local source on 2026-11-24:
 |---|---|---|---|
 | mixtime | 0.5.0 | `main` | none needed beyond 0.5.0 |
 | ggtime | 1.1.1 | `main` (1.1.1.9000) | `stat_summary_time()`, `geom_time_line()` slopes at transitions, `guide_axis_mixtime()` |
-| feasts | 0.5.0 | `main` | cyclical seasonal peaks, shift times in index class, mixtime duration ACF lags |
+| feasts | 0.5.0 | `main` | cyclical seasonal peaks, mixtime duration ACF lags |
 
 Slides needing the new releases ("CRAN blockers"):
 
 * `stat_summary_time()`: mixed granularities (session 1), weekly aggregation
   (session 2), and `labs.R`. These error on ggtime 1.1.1.
-* Seasonal peaks, and level shifts (session 1). These run on feasts 0.5.0, but
-  show integers rather than times.
+* Seasonal peaks (session 1). These run on feasts 0.5.0, but show integers
+  rather than times, so `format()` gives different labels on the maps.
 
 ggtime's `guide_axis_mixtime()` is the default axis guide of mixtime scales. All
 plots were re-rendered with it, without code changes.
@@ -62,7 +62,7 @@ plots were re-rendered with it, without code changes.
   decomposition, autocorrelation and feature extraction only.
 * `STL()`, `ACF()` and `feat_stl()` work with mixtime indices, with no API change.
 * `feat_stl()` seasonal peaks and troughs are cyclical time (dev): new slides.
-* `shift_*_max()` return the time of the shift (dev): new slide.
+* `shift_*_max()` return the time of the shift (dev): not used.
 * `ACF()` lags are mixtime durations (dev): noted on the ACF slide.
 
 ## Required fixes found by rendering

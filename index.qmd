@@ -66,6 +66,12 @@ install.packages(c("fpp3", "feasts", "mixtime", "ggtime"))
 
 If you installed these packages before the workshop week, please run this again to get the latest versions.
 
+The maps in the slides also use sf and ozmaps. These aren't needed for the exercises.
+
+```r
+install.packages(c("sf", "ozmaps"))
+```
+
 Please have the required software installed before attending the workshop.
 
 ::: {.callout-note collapse="true"}
@@ -74,7 +80,7 @@ Please have the required software installed before attending the workshop.
 Some workshop examples use features newer than the CRAN releases. The slides can still be followed with the CRAN versions, but these examples may differ or error:
 
 - `stat_summary_time()` and the axis style used in the slides need the development version of ggtime.
-- Seasonal peaks and level shifts shown as times (rather than integers) need the development version of feasts.
+- Seasonal peaks shown as times (rather than integers) need the development version of feasts.
 
 ```r
 # install.packages("pak")

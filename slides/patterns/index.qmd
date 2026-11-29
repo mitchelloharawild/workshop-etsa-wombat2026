@@ -2153,15 +2153,17 @@ tourism |>
 Seasonal peaks and troughs are cyclical time.
 
 ```{r}
+#| label: state-peaks
 #| echo: true
-tourism |>
-  features(Trips, feat_stl) |>
-  select(
-    Purpose,
+state_tourism <- tourism |>
+  group_by(State) |>
+  summarise(Trips = sum(Trips))
+state_peaks <- state_tourism |>
+  features(Trips, feat_stl)
+state_peaks |>
+  select(State,
     Peak = seasonal_peak_year,
-    Trough = seasonal_trough_year
-  ) |>
-  print(n = 4)
+    Trough = seasonal_trough_year)
 ```
 
 :::
@@ -2172,65 +2174,169 @@ tourism |>
 
 ## {}
 
+### Mapping the peak season
+
 ::: columns
+::: {.column width="48%"}
+::: {style="font-size: 80%;"}
 
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### When is the peak season?
+A *choropleth* shades regions by a value.
 
 ```{r}
+#| label: peak-map-data
 #| echo: true
-#| fig-height: 4.4
-tourism |>
-  features(Trips, feat_stl) |>
-  filter(seasonal_strength_year > 0.6) |>
+library(sf)
+library(ozmaps)
+states <- abs_ste |>
+  mutate(State = if_else(
+    grepl("Capital", NAME), "ACT", NAME
+  ))
+peak_map <- states |>
+  inner_join(state_peaks, by = "State") |>
   ggplot(aes(
-    x = format(seasonal_peak_year),
-    fill = Purpose
+    fill = format(seasonal_peak_year),
+    alpha = seasonal_strength_year
   )) +
-  geom_bar() +
-  labs(x = "Peak quarter", y = "Series count")
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  labs(fill = "Peak", alpha = "Strength")
 ```
 
 :::
 :::
+::: {.column width="52%"}
 
-![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+```{r}
+#| label: peak-map
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4.5
+peak_map +
+  theme_void(base_size = 16) +
+  guides(alpha = guide_legend(
+    override.aes = list(fill = "grey20")
+  ))
+```
+
+::: {.fragment .fade-up}
+The north peaks in Q3 (dry season), the south in Q1 (summer).
+:::
+
+:::
+:::
 
 
 ## {}
 
+### How big are the peaks?
+
 ::: columns
+::: {.column width="48%"}
+::: {style="font-size: 80%;"}
 
-::: {.column width="40%"}
-:::
-
-::: {.column width="60%"}
-
-### When did the level change?
-
-Shift features give the time of the largest change.
+Average the seasonal component for each quarter.
 
 ```{r}
+#| label: season-heat-code
 #| echo: true
-PBS |>
-  summarise(Scripts = sum(Scripts)) |>
-  features(Scripts, shift_level_max)
+#| eval: false
+state_tourism |>
+  model(STL(log(Trips))) |>
+  components() |>
+  as_tibble() |>
+  group_by(State, Season = format(
+    Quarter, "Q{cyc(quarter, year)}"
+  )) |>
+  summarise(
+    Effect = exp(mean(season_year)) - 1,
+    .groups = "drop"
+  ) |>
+  # Order states by their Q3 effect
+  mutate(State = reorder(
+    State, Effect * (Season == "Q3"), sum
+  )) |>
+  ggplot(aes(Season, State, fill = Effect)) +
+  geom_tile() +
+  scale_fill_gradient2(
+    labels = scales::label_percent()
+  ) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 16)
 ```
 
-::: {.callout-tip .fragment}
-## More shifts
+:::
+:::
+::: {.column width="52%"}
 
-`shift_var_max()` finds changes in variance, and `shift_kl_max()` finds changes in distribution.
+```{r}
+#| label: season-heat
+#| fig-width: 6
+#| fig-height: 4.5
+<<season-heat-code>>
+```
+
+::: {.fragment .fade-up}
+Territory trips are 60% above trend in Q3, Tasmanian trips 44% above in Q1.
 :::
 
 :::
 :::
 
-![](../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+## {}
+
+### Does the purpose matter?
+
+::: columns
+::: {.column width="48%"}
+::: {style="font-size: 80%;"}
+
+Facets make small maps to compare.
+
+```{r}
+#| label: purpose-map-code
+#| echo: true
+#| eval: false
+tourism |>
+  group_by(State, Purpose) |>
+  summarise(Trips = sum(Trips)) |>
+  features(Trips, feat_stl) |>
+  inner_join(x = states, y = _,
+    by = "State") |>
+  ggplot(aes(
+    fill = format(seasonal_peak_year),
+    alpha = seasonal_strength_year
+  )) +
+  geom_sf() +
+  coord_sf(xlim = c(112, 155)) +
+  scale_alpha(limits = c(0, 1)) +
+  facet_wrap(vars(Purpose)) +
+  labs(fill = "Peak", alpha = "Strength") +
+  theme_void(base_size = 16) +
+  theme(strip.clip = "off") +
+  guides(alpha = guide_legend(
+    override.aes = list(fill = "grey20")
+  ))
+```
+
+:::
+:::
+::: {.column width="52%"}
+
+```{r}
+#| label: purpose-map
+#| fig-width: 6
+#| fig-height: 4.5
+<<purpose-map-code>>
+```
+
+::: {.fragment .fade-up}
+Holidays follow the climate, while business travel mostly peaks in Q3.
+:::
+
+:::
+:::
 
 
 ## {}
