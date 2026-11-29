@@ -211,14 +211,11 @@
     <div class="slides">
 
 
-<section class="slide level2">
-
+<section id="section" class="slide level2">
+<h2></h2>
 <script src="../libs/d3.min.js"></script>
 <script src="../libs/plot.umd.min.js"></script>
 <script src="../libs/webr-slider.js"></script>
-</section>
-<section id="section" class="slide level2">
-<h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 
@@ -403,7 +400,9 @@
 <span id="cb1-2"><a aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"fpp3"</span>)</span>
 <span id="cb1-3"><a aria-label="3"></a></span>
 <span id="cb1-4"><a aria-label="4"></a><span class="co"># Time classes, time graphics, and features</span></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"mixtime"</span>, <span class="st">"ggtime"</span>, <span class="st">"feasts"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-label="5"></a><span class="fu">install.packages</span>(</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="fu">c</span>(<span class="st">"mixtime"</span>, <span class="st">"ggtime"</span>, <span class="st">"feasts"</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
 
@@ -413,22 +412,15 @@
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="tidy-time-series-packages-1">Tidy time series packages</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Data manipulation</span></span>
-<span id="cb2-2"><a aria-label="2"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="co"># Plotting functions</span></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co"># Time series class</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="fu">library</span>(tsibble)</span>
-<span id="cb2-7"><a aria-label="7"></a><span class="co"># Tidy time series datasets</span></span>
-<span id="cb2-8"><a aria-label="8"></a><span class="fu">library</span>(tsibbledata)</span>
-<span id="cb2-9"><a aria-label="9"></a><span class="co"># Feature extraction and statistics</span></span>
-<span id="cb2-10"><a aria-label="10"></a><span class="fu">library</span>(feasts)</span>
-<span id="cb2-11"><a aria-label="11"></a><span class="co"># Grammar of time series graphics</span></span>
-<span id="cb2-12"><a aria-label="12"></a><span class="fu">library</span>(ggtime)</span>
-<span id="cb2-13"><a aria-label="13"></a><span class="co"># Semantic time vectors</span></span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">library</span>(mixtime)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)       <span class="co"># Data manipulation</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="fu">library</span>(ggplot2)     <span class="co"># Plotting functions</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">library</span>(tsibble)     <span class="co"># Time series class</span></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="fu">library</span>(tsibbledata) <span class="co"># Time series datasets</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="fu">library</span>(feasts)      <span class="co"># Features and statistics</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="fu">library</span>(ggtime)      <span class="co"># Time series graphics</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="fu">library</span>(mixtime)     <span class="co"># Semantic time vectors</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment fade-in">
-<p><img data-src="resources/fpp3.svg" style="height:200px;float:right;padding-left:10px;margin-top:-50px"></p>
+<p><img data-src="resources/fpp3.svg" style="height:200px;float:right;padding-left:10px;margin-top:-20px"></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># All of the above</span></span>
 <span id="cb3-2"><a aria-label="2"></a><span class="fu">library</span>(fpp3)</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="fu">library</span>(mixtime)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -531,19 +523,14 @@
 <div class="cell-output cell-output-stdout">
 <pre><code># A tsibble: 24,320 x 5 [1Q]
 # Key:       Region, State, Purpose [304]
-   Quarter Region   State           Purpose  Trips
-     &lt;qtr&gt; &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;    &lt;dbl&gt;
- 1 1998 Q1 Adelaide South Australia Business  135.
- 2 1998 Q2 Adelaide South Australia Business  110.
- 3 1998 Q3 Adelaide South Australia Business  166.
- 4 1998 Q4 Adelaide South Australia Business  127.
- 5 1999 Q1 Adelaide South Australia Business  137.
- 6 1999 Q2 Adelaide South Australia Business  200.
- 7 1999 Q3 Adelaide South Australia Business  169.
- 8 1999 Q4 Adelaide South Australia Business  134.
- 9 2000 Q1 Adelaide South Australia Business  154.
-10 2000 Q2 Adelaide South Australia Business  169.
-# ℹ 24,310 more rows</code></pre>
+  Quarter Region   State           Purpose  Trips
+    &lt;qtr&gt; &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;    &lt;dbl&gt;
+1 1998 Q1 Adelaide South Australia Business  135.
+2 1998 Q2 Adelaide South Australia Business  110.
+3 1998 Q3 Adelaide South Australia Business  166.
+4 1998 Q4 Adelaide South Australia Business  127.
+5 1999 Q1 Adelaide South Australia Business  137.
+# ℹ 24,315 more rows</code></pre>
 </div>
 </div>
 </div></div>
@@ -606,19 +593,14 @@
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 66,037 × 5
-   Sensor         Date_Time           Date        Time Count
-   &lt;chr&gt;          &lt;dttm&gt;              &lt;date&gt;     &lt;int&gt; &lt;int&gt;
- 1 Birrarung Marr 2015-01-01 00:00:00 2015-01-01     0  1630
- 2 Birrarung Marr 2015-01-01 01:00:00 2015-01-01     1   826
- 3 Birrarung Marr 2015-01-01 02:00:00 2015-01-01     2   567
- 4 Birrarung Marr 2015-01-01 03:00:00 2015-01-01     3   264
- 5 Birrarung Marr 2015-01-01 04:00:00 2015-01-01     4   139
- 6 Birrarung Marr 2015-01-01 05:00:00 2015-01-01     5    77
- 7 Birrarung Marr 2015-01-01 06:00:00 2015-01-01     6    44
- 8 Birrarung Marr 2015-01-01 07:00:00 2015-01-01     7    56
- 9 Birrarung Marr 2015-01-01 08:00:00 2015-01-01     8   113
-10 Birrarung Marr 2015-01-01 09:00:00 2015-01-01     9   166
-# ℹ 66,027 more rows</code></pre>
+  Sensor    Date_Time           Date        Time Count
+  &lt;chr&gt;     &lt;dttm&gt;              &lt;date&gt;     &lt;int&gt; &lt;int&gt;
+1 Birrarun… 2015-01-01 00:00:00 2015-01-01     0  1630
+2 Birrarun… 2015-01-01 01:00:00 2015-01-01     1   826
+3 Birrarun… 2015-01-01 02:00:00 2015-01-01     2   567
+4 Birrarun… 2015-01-01 03:00:00 2015-01-01     3   264
+5 Birrarun… 2015-01-01 04:00:00 2015-01-01     4   139
+# ℹ 66,032 more rows</code></pre>
 </div>
 </div>
 <div class="callout callout-caution callout-titled callout-style-simple">
@@ -660,19 +642,14 @@
 <div class="cell-output cell-output-stdout">
 <pre><code># A tsibble: 24,320 x 5 [1Q]
 # Key:       Region, State, Purpose [304]
-   Quarter Region   State           Purpose  Trips
-     &lt;qtr&gt; &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;    &lt;dbl&gt;
- 1 1998 Q1 Adelaide South Australia Business  135.
- 2 1998 Q2 Adelaide South Australia Business  110.
- 3 1998 Q3 Adelaide South Australia Business  166.
- 4 1998 Q4 Adelaide South Australia Business  127.
- 5 1999 Q1 Adelaide South Australia Business  137.
- 6 1999 Q2 Adelaide South Australia Business  200.
- 7 1999 Q3 Adelaide South Australia Business  169.
- 8 1999 Q4 Adelaide South Australia Business  134.
- 9 2000 Q1 Adelaide South Australia Business  154.
-10 2000 Q2 Adelaide South Australia Business  169.
-# ℹ 24,310 more rows</code></pre>
+  Quarter Region   State           Purpose  Trips
+    &lt;qtr&gt; &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;    &lt;dbl&gt;
+1 1998 Q1 Adelaide South Australia Business  135.
+2 1998 Q2 Adelaide South Australia Business  110.
+3 1998 Q3 Adelaide South Australia Business  166.
+4 1998 Q4 Adelaide South Australia Business  127.
+5 1999 Q1 Adelaide South Australia Business  137.
+# ℹ 24,315 more rows</code></pre>
 </div>
 </div>
 </div></div>
@@ -698,9 +675,8 @@
 <p>Then use <code>as_tsibble()</code> to convert it into a tsibble.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(fpp3)</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="fu">read.csv</span>(</span>
-<span id="cb11-3"><a aria-label="3"></a>  <span class="st">"https://workshop.nectric.com.au/wombat2026/data/aus_accommodation.csv"</span></span>
-<span id="cb11-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-2"><a aria-label="2"></a>url <span class="ot">&lt;-</span> <span class="st">"https://workshop.nectric.com.au/wombat2026/"</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="fu">read.csv</span>(<span class="fu">paste0</span>(url, <span class="st">"data/aus_accommodation.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -776,13 +752,10 @@
 </table>
 </div>
 </div>
-<div class="callout callout-tip callout-titled callout-style-simple">
+<div class="callout callout-tip callout-style-simple">
 <div class="callout-body">
-<div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
-</div>
-<p><strong>Sub-daily granularity</strong></p>
 </div>
 <div class="callout-content">
 <p><code>mixtime()</code> finds the granularity (e.g.&nbsp;30 minutes), <code>datetime()</code> uses seconds.</p>
@@ -836,7 +809,7 @@
 
 </div><div class="column" style="width:60%;">
 <h3 id="linear-and-cyclical-time">Linear and cyclical time</h3>
-<p>Linear time moves forward, cyclical time repeats.</p>
+<p>Linear time moves on, cyclical time repeats.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>today <span class="ot">&lt;-</span> <span class="fu">date</span>(<span class="st">"2026-11-30"</span>)</span>
 <span id="cb18-2"><a aria-label="2"></a><span class="fu">yearmonth</span>(today)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -856,7 +829,7 @@
 </div>
 </div>
 <div class="fragment fade-up">
-<p>Cyclical time is useful for finding specific seasons.</p>
+<p>Cyclical time finds specific seasons.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="co"># Is it a weekday? (Saturday is day 6)</span></span>
 <span id="cb24-2"><a aria-label="2"></a><span class="fu">day_of_week</span>(today) <span class="sc">&lt;</span> <span class="fu">day_of_week</span>(<span class="dv">6</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -874,44 +847,85 @@
 <div class="column" style="width:40%;">
 
 </div><div class="column" style="width:60%;">
+<h3 id="time-components-extra">Time components <span class="smaller">(extra)</span></h3>
+<p><img data-src="resources/mixtime.svg" class="sticker-float-right"></p>
+<p>Split time into linear and cyclical parts.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">time_components</span>(</span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">date</span>(<span class="st">"2026-11-30"</span>),</span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="at">year =</span> <span class="fu">lin</span>(year), <span class="at">month =</span> <span class="fu">cyc</span>(month, year),</span>
+<span id="cb26-4"><a aria-label="4"></a>  <span class="at">day =</span> <span class="fu">cyc</span>(day, cal_isoweek<span class="sc">$</span>week)</span>
+<span id="cb26-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  year      month     day      
+  &lt;mixtime&gt; &lt;mixtime&gt; &lt;mixtime&gt;
+1 2026      Nov       Mon      </code></pre>
+</div>
+</div>
+<div class="fragment fade-up">
+<p>Use the same parts to parse text.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">time_parse</span>(<span class="st">"30/11/2026"</span>, <span class="at">format =</span> <span class="fu">paste0</span>(</span>
+<span id="cb28-2"><a aria-label="2"></a>  <span class="st">"{cyc(day, month)}/{cyc(month, year)}/"</span>,</span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="st">"{lin(year)}"</span></span>
+<span id="cb28-4"><a aria-label="4"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;mixtime[1]&gt;
+[1] 2026-11-30</code></pre>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
+</section>
+<section id="section-22" class="slide level2 fragment-remove">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
 <h3 id="mixing-granularities">Mixing granularities</h3>
+<div class="fragment fade-out" data-fragment-index="1">
 <p>Time of different granularities can be combined…</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">c</span>(</span>
-<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">year</span>(<span class="dv">2026</span>L), <span class="fu">yearmonth</span>(<span class="st">"2026 Nov"</span>),</span>
-<span id="cb26-3"><a aria-label="3"></a>  <span class="fu">date</span>(<span class="st">"2026-11-30"</span>)</span>
-<span id="cb26-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">c</span>(</span>
+<span id="cb30-2"><a aria-label="2"></a>  <span class="fu">year</span>(<span class="dv">2026</span>L), <span class="fu">yearmonth</span>(<span class="st">"2026 Nov"</span>),</span>
+<span id="cb30-3"><a aria-label="3"></a>  <span class="fu">date</span>(<span class="st">"2026-11-30"</span>)</span>
+<span id="cb30-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;mixtime[3]&gt;
 [1] 2026       2026 Nov   2026-11-30</code></pre>
 </div>
 </div>
-<div class="fragment fade-up">
+</div>
+<div class="fragment fade-up" data-fragment-index="1">
 <p>… but only converted when the result is certain.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">year</span>(<span class="fu">yearmonth</span>(<span class="st">"2026 Nov"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">year</span>(<span class="fu">yearmonth</span>(<span class="st">"2026 Nov"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;mixtime[1]&gt;
 [1] 2026</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="co"># Weeks can span two months!</span></span>
-<span id="cb30-2"><a aria-label="2"></a><span class="fu">yearmonth</span>(<span class="fu">yearweek</span>(<span class="fu">date</span>(<span class="st">"2026-11-30"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="co"># Weeks can span two months!</span></span>
+<span id="cb34-2"><a aria-label="2"></a><span class="fu">yearmonth</span>(<span class="fu">yearweek</span>(<span class="fu">date</span>(<span class="st">"2026-11-30"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
-! Cannot convert 1 week to 1 month, the result is temporally
-  indeterminate.
-✖ A discrete 1 week spans a period of time that 1 month cannot identify.
-ℹ Convert from a time point at least as precise as 1 month, or use continuous
-  time.</code></pre>
+! Cannot convert 1 week to 1 month, the result
+  is temporally indeterminate.
+✖ A discrete 1 week spans a period of time that 1
+  month cannot identify.
+ℹ Convert from a time point at least as precise as 1
+  month, or use continuous time.</code></pre>
 </div>
 </div>
 </div>
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-22" class="slide level2">
+<section id="section-23" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -921,21 +935,21 @@
 <p>mixtime vectors can be the index of a tsibble.</p>
 <p>Let’s update the datasets used in this workshop.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>tourism <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span></span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Quarter =</span> <span class="fu">yearquarter</span>(Quarter))</span>
-<span id="cb32-3"><a aria-label="3"></a>aus_production <span class="ot">&lt;-</span> aus_production <span class="sc">|&gt;</span></span>
-<span id="cb32-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">Quarter =</span> <span class="fu">yearquarter</span>(Quarter))</span>
-<span id="cb32-5"><a aria-label="5"></a>PBS <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
-<span id="cb32-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">yearmonth</span>(Month))</span>
-<span id="cb32-7"><a aria-label="7"></a>aus_retail <span class="ot">&lt;-</span> aus_retail <span class="sc">|&gt;</span></span>
-<span id="cb32-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">yearmonth</span>(Month))</span>
-<span id="cb32-9"><a aria-label="9"></a>vic_elec <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
-<span id="cb32-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">Time =</span> <span class="fu">mixtime</span>(Time))</span>
-<span id="cb32-11"><a aria-label="11"></a>pedestrian <span class="ot">&lt;-</span> pedestrian <span class="sc">|&gt;</span></span>
-<span id="cb32-12"><a aria-label="12"></a>  <span class="fu">mutate</span>(<span class="at">Date_Time =</span> <span class="fu">mixtime</span>(Date_Time))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>tourism <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Quarter =</span> <span class="fu">yearquarter</span>(Quarter))</span>
+<span id="cb36-3"><a aria-label="3"></a>aus_production <span class="ot">&lt;-</span> aus_production <span class="sc">|&gt;</span></span>
+<span id="cb36-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">Quarter =</span> <span class="fu">yearquarter</span>(Quarter))</span>
+<span id="cb36-5"><a aria-label="5"></a>PBS <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
+<span id="cb36-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">yearmonth</span>(Month))</span>
+<span id="cb36-7"><a aria-label="7"></a>aus_retail <span class="ot">&lt;-</span> aus_retail <span class="sc">|&gt;</span></span>
+<span id="cb36-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">yearmonth</span>(Month))</span>
+<span id="cb36-9"><a aria-label="9"></a>vic_elec <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
+<span id="cb36-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">Time =</span> <span class="fu">mixtime</span>(Time))</span>
+<span id="cb36-11"><a aria-label="11"></a>pedestrian <span class="ot">&lt;-</span> pedestrian <span class="sc">|&gt;</span></span>
+<span id="cb36-12"><a aria-label="12"></a>  <span class="fu">mutate</span>(<span class="at">Date_Time =</span> <span class="fu">mixtime</span>(Date_Time))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">interval</span>(vic_elec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="fu">interval</span>(vic_elec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>30m</code></pre>
 </div>
@@ -943,7 +957,7 @@
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-23" class="slide level2">
+<section id="section-24" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -966,11 +980,10 @@
 <div class="callout-content">
 <p>Let’s convert the tourism dataset into a tsibble.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">library</span>(fpp3)</span>
-<span id="cb35-2"><a aria-label="2"></a><span class="fu">library</span>(mixtime)</span>
-<span id="cb35-3"><a aria-label="3"></a><span class="fu">read.csv</span>(</span>
-<span id="cb35-4"><a aria-label="4"></a>  <span class="st">"https://workshop.nectric.com.au/wombat2026/data/tourism.csv"</span></span>
-<span id="cb35-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">library</span>(fpp3)</span>
+<span id="cb39-2"><a aria-label="2"></a><span class="fu">library</span>(mixtime)</span>
+<span id="cb39-3"><a aria-label="3"></a>url <span class="ot">&lt;-</span> <span class="st">"https://workshop.nectric.com.au/wombat2026/"</span></span>
+<span id="cb39-4"><a aria-label="4"></a><span class="fu">read.csv</span>(<span class="fu">paste0</span>(url, <span class="st">"data/tourism.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Hint: parse text with <code>date()</code>, then use <code>yearquarter()</code>.</em></p>
 </div>
@@ -979,7 +992,7 @@
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-24" class="slide level2">
+<section id="section-25" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -1008,7 +1021,7 @@
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-25" class="slide level2">
+<section id="section-26" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -1031,7 +1044,7 @@
 </div></div>
 
 <img data-src="../backgrounds/randy-fath-R5_1N6ZgCOo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-26" class="slide level2">
+<section id="section-27" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -1056,19 +1069,19 @@
 </div></div>
 
 <img data-src="../backgrounds/randy-fath-R5_1N6ZgCOo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-27" class="slide level2">
+<section id="section-28" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="temporal-aggregation">Temporal aggregation</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>aus_gas_annual <span class="ot">&lt;-</span> aus_production <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a aria-label="2"></a>  <span class="fu">filter</span>(<span class="fu">time_is_complete_at</span>(</span>
-<span id="cb36-3"><a aria-label="3"></a>    Quarter, cal_gregorian<span class="sc">$</span>year</span>
-<span id="cb36-4"><a aria-label="4"></a>  )) <span class="sc">|&gt;</span></span>
-<span id="cb36-5"><a aria-label="5"></a>  <span class="fu">index_by</span>(<span class="at">Year =</span> <span class="fu">year</span>(Quarter)) <span class="sc">|&gt;</span></span>
-<span id="cb36-6"><a aria-label="6"></a>  <span class="fu">summarise</span>(<span class="at">Gas =</span> <span class="fu">mean</span>(Gas))</span>
-<span id="cb36-7"><a aria-label="7"></a><span class="fu">tail</span>(aus_gas_annual, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>aus_gas_annual <span class="ot">&lt;-</span> aus_production <span class="sc">|&gt;</span></span>
+<span id="cb40-2"><a aria-label="2"></a>  <span class="fu">filter</span>(<span class="fu">time_is_complete_at</span>(</span>
+<span id="cb40-3"><a aria-label="3"></a>    Quarter, cal_gregorian<span class="sc">$</span>year</span>
+<span id="cb40-4"><a aria-label="4"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb40-5"><a aria-label="5"></a>  <span class="fu">index_by</span>(<span class="at">Year =</span> <span class="fu">year</span>(Quarter)) <span class="sc">|&gt;</span></span>
+<span id="cb40-6"><a aria-label="6"></a>  <span class="fu">summarise</span>(<span class="at">Gas =</span> <span class="fu">mean</span>(Gas))</span>
+<span id="cb40-7"><a aria-label="7"></a><span class="fu">tail</span>(aus_gas_annual, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tsibble: 3 x 2 [1Y]
   Year        Gas
@@ -1096,7 +1109,7 @@
 </div></div>
 
 <img data-src="../backgrounds/randy-fath-R5_1N6ZgCOo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-28" class="slide level2">
+<section id="section-29" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -1116,7 +1129,7 @@
 </div></div>
 
 <img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-29" class="slide level2">
+<section id="section-30" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -1125,14 +1138,14 @@
 <h3 id="time-plots">Time plots</h3>
 <p>The most common time series graphic is the “time plot”, created with <code>autoplot()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>pbs_scripts <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
-<span id="cb38-2"><a aria-label="2"></a>  <span class="fu">summarise</span>(<span class="at">Scripts =</span> <span class="fu">sum</span>(Scripts))</span>
-<span id="cb38-3"><a aria-label="3"></a>pbs_scripts <span class="sc">|&gt;</span></span>
-<span id="cb38-4"><a aria-label="4"></a>  <span class="fu">autoplot</span>(Scripts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>pbs_scripts <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">summarise</span>(<span class="at">Scripts =</span> <span class="fu">sum</span>(Scripts))</span>
+<span id="cb42-3"><a aria-label="3"></a>pbs_scripts <span class="sc">|&gt;</span></span>
+<span id="cb42-4"><a aria-label="4"></a>  <span class="fu">autoplot</span>(Scripts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -1140,26 +1153,26 @@
 </div></div>
 <p><img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-30" class="slide level2">
+<section id="section-31" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 
 </div><div class="column" style="width:60%;">
 <h3 id="time-plots-of-mixed-granularities">Time plots of mixed granularities</h3>
-<p><code>stat_summary_time()</code> aggregates in the plot.</p>
+<p><code>stat_summary_time()</code> aggregates.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>aus_production <span class="sc">|&gt;</span></span>
-<span id="cb39-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Gas)) <span class="sc">+</span></span>
-<span id="cb39-3"><a aria-label="3"></a>  <span class="fu">geom_time_line</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb39-4"><a aria-label="4"></a>  <span class="fu">stat_summary_time</span>(</span>
-<span id="cb39-5"><a aria-label="5"></a>    <span class="at">granule =</span> <span class="fu">years</span>(<span class="dv">1</span>L), <span class="at">fun =</span> mean,</span>
-<span id="cb39-6"><a aria-label="6"></a>    <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb39-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>aus_production <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Gas)) <span class="sc">+</span></span>
+<span id="cb43-3"><a aria-label="3"></a>  <span class="fu">geom_time_line</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb43-4"><a aria-label="4"></a>  <span class="fu">stat_summary_time</span>(</span>
+<span id="cb43-5"><a aria-label="5"></a>    <span class="at">granule =</span> <span class="fu">years</span>(<span class="dv">1</span>L), <span class="at">fun =</span> mean,</span>
+<span id="cb43-6"><a aria-label="6"></a>    <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb43-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-25-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -1202,7 +1215,7 @@
 <!-- ::: -->
 <!-- ![](../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg){.image-left} -->
 </section>
-<section id="section-31" class="slide level2">
+<section id="section-32" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -1211,12 +1224,13 @@
 <h3 id="lag-plots">Lag plots</h3>
 <p>A lag plot compares observations with those before them, coloured by season.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>aus_production <span class="sc">|&gt;</span></span>
-<span id="cb40-2"><a aria-label="2"></a>  <span class="fu">gg_lag</span>(Gas, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>aus_production <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">gg_lag</span>(Gas, <span class="at">geom =</span> <span class="st">"point"</span>,</span>
+<span id="cb44-3"><a aria-label="3"></a>    <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-26-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -1224,7 +1238,7 @@
 </div></div>
 <p><img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-32" class="slide level2">
+<section id="section-33" class="slide level2">
 <h2></h2>
 <h3 id="from-lag-plots-to-the-acf">From lag plots to the ACF</h3>
 <div class="morph-slide">
@@ -1826,22 +1840,22 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div>
 </div>
 </section>
-<section id="section-33" class="slide level2">
+<section id="section-34" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 
 </div><div class="column" style="width:60%;">
 <h3 id="acf-plots">ACF plots</h3>
-<p>An ACF plot shows autocorrelations (lagged relationships). This helps to identify trends, seasons and cycles. Lags are durations (e.g.&nbsp;12 months).</p>
+<p>ACF plots show autocorrelations, revealing trends, seasons and cycles.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>pbs_scripts <span class="sc">|&gt;</span></span>
-<span id="cb41-2"><a aria-label="2"></a>  <span class="fu">ACF</span>(Scripts) <span class="sc">|&gt;</span> </span>
-<span id="cb41-3"><a aria-label="3"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>pbs_scripts <span class="sc">|&gt;</span></span>
+<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">ACF</span>(Scripts) <span class="sc">|&gt;</span> </span>
+<span id="cb45-3"><a aria-label="3"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-25-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-27-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -1849,7 +1863,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-34" class="slide level2">
+<section id="section-35" class="slide level2">
 <h2></h2>
 <h3 id="which-is-which">Which is which?</h3>
 <div class="columns">
@@ -1876,44 +1890,6 @@ PlotMorph.register("acf", function (svg, data, h) {
 </ul>
 </div>
 </div></div>
-</section>
-<section id="section-35" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
-<h3 id="visualising-time-series-1">Visualising time series</h3>
-<div class="callout callout-caution callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Exercise 5</strong></p>
-</div>
-<div class="callout-content">
-<p>Visualise and describe the temporal patterns of visitors to Victoria in the <code>tourism</code> dataset.</p>
-<p>Here’s some code to get you started:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>vic_tourism <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span> </span>
-<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">filter</span>(State <span class="sc">==</span> <span class="st">"Victoria"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb42-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Trips =</span> <span class="fu">sum</span>(Trips))</span>
-<span id="cb42-4"><a aria-label="4"></a>vic_tourism <span class="sc">|&gt;</span> </span>
-<span id="cb42-5"><a aria-label="5"></a>  <span class="fu">autoplot</span>(Trips)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-26-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left"></p>
 </section>
 <section id="section-36" class="slide level2">
 <h2></h2>
@@ -1951,7 +1927,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-27-1.png" width="672"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-28-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1979,7 +1955,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-28-1.png" width="672"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-29-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2007,7 +1983,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-29-1.png" width="672"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-30-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2035,7 +2011,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-30-1.png" width="672"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-31-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2055,6 +2031,44 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div></div>
 </section>
 <section id="section-41" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
+<h3 id="visualising-time-series-1">Visualising time series</h3>
+<div class="callout callout-caution callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Exercise 5</strong></p>
+</div>
+<div class="callout-content">
+<p>Visualise and describe the temporal patterns of visitors to Victoria in the <code>tourism</code> dataset.</p>
+<p>Here’s some code to get you started:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>vic_tourism <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span> </span>
+<span id="cb46-2"><a aria-label="2"></a>  <span class="fu">filter</span>(State <span class="sc">==</span> <span class="st">"Victoria"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb46-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Trips =</span> <span class="fu">sum</span>(Trips))</span>
+<span id="cb46-4"><a aria-label="4"></a>vic_tourism <span class="sc">|&gt;</span> </span>
+<span id="cb46-5"><a aria-label="5"></a>  <span class="fu">autoplot</span>(Trips)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-32-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/nathan-dumlao-5Hl5reICevY-unsplash.jpg" class="image-left"></p>
+</section>
+<section id="section-42" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2082,7 +2096,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div></div>
 
 <img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-42" class="slide level2">
+<section id="section-43" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2092,68 +2106,22 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb43-2"><a aria-label="2"></a></span>
-<span id="cb43-3"><a aria-label="3"></a>i <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">119</span></span>
-<span id="cb43-4"><a aria-label="4"></a>pattern_types_demo <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(</span>
-<span id="cb43-5"><a aria-label="5"></a>  <span class="at">time =</span> <span class="fu">yearmonth</span>(<span class="st">"2000 Jan"</span>) <span class="sc">+</span> i,</span>
-<span id="cb43-6"><a aria-label="6"></a>  <span class="at">season =</span> <span class="fu">sin</span>(i<span class="sc">*</span><span class="dv">2</span><span class="sc">*</span>pi<span class="sc">/</span><span class="dv">12</span>),</span>
-<span id="cb43-7"><a aria-label="7"></a>  <span class="at">trend =</span> i,</span>
-<span id="cb43-8"><a aria-label="8"></a>  <span class="at">remainder =</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(i)),</span>
-<span id="cb43-9"><a aria-label="9"></a>  <span class="at">index =</span> time</span>
-<span id="cb43-10"><a aria-label="10"></a>)</span>
-<span id="cb43-11"><a aria-label="11"></a>pattern_types_demo <span class="sc">|&gt;</span> </span>
-<span id="cb43-12"><a aria-label="12"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(season, trend, remainder)) <span class="sc">|&gt;</span> </span>
-<span id="cb43-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> value, <span class="at">group =</span> name)) <span class="sc">+</span></span>
-<span id="cb43-14"><a aria-label="14"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb43-15"><a aria-label="15"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(name), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span> </span>
-<span id="cb43-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-31-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
-</section>
-<section id="section-43" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="additive-multiplicative-patterns-1">Additive &amp; multiplicative patterns</h3>
-<p><span class="math display">\[y_t = S_t + T_t + R_t\]</span></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>pattern_types_demo <span class="sc">|&gt;</span></span>
-<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(trend <span class="sc">+</span> <span class="dv">10</span><span class="sc">*</span>season <span class="sc">+</span> <span class="dv">3</span><span class="sc">*</span>remainder)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-32-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
-</section>
-<section id="section-44" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="additive-multiplicative-patterns-2">Additive &amp; multiplicative patterns</h3>
-<p><span class="math display">\[y_t = S_t \times T_t \times R_t\]</span></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>pattern_types_demo <span class="sc">|&gt;</span></span>
-<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>((<span class="dv">2</span> <span class="sc">+</span> season) <span class="sc">*</span> trend <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">+</span> remainder))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb47-2"><a aria-label="2"></a></span>
+<span id="cb47-3"><a aria-label="3"></a>i <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">119</span></span>
+<span id="cb47-4"><a aria-label="4"></a>pattern_types_demo <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(</span>
+<span id="cb47-5"><a aria-label="5"></a>  <span class="at">time =</span> <span class="fu">yearmonth</span>(<span class="st">"2000 Jan"</span>) <span class="sc">+</span> i,</span>
+<span id="cb47-6"><a aria-label="6"></a>  <span class="at">season =</span> <span class="fu">sin</span>(i<span class="sc">*</span><span class="dv">2</span><span class="sc">*</span>pi<span class="sc">/</span><span class="dv">12</span>),</span>
+<span id="cb47-7"><a aria-label="7"></a>  <span class="at">trend =</span> i,</span>
+<span id="cb47-8"><a aria-label="8"></a>  <span class="at">remainder =</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(i)),</span>
+<span id="cb47-9"><a aria-label="9"></a>  <span class="at">index =</span> time</span>
+<span id="cb47-10"><a aria-label="10"></a>)</span>
+<span id="cb47-11"><a aria-label="11"></a>pattern_types_demo <span class="sc">|&gt;</span> </span>
+<span id="cb47-12"><a aria-label="12"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(season, trend, remainder)) <span class="sc">|&gt;</span> </span>
+<span id="cb47-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> value, <span class="at">group =</span> name)) <span class="sc">+</span></span>
+<span id="cb47-14"><a aria-label="14"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb47-15"><a aria-label="15"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(name), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span> </span>
+<span id="cb47-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2166,7 +2134,53 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
 </section>
+<section id="section-44" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<h3 id="additive-multiplicative-patterns-1">Additive &amp; multiplicative patterns</h3>
+<p><span class="math display">\[y_t = S_t + T_t + R_t\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>pattern_types_demo <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(trend <span class="sc">+</span> <span class="dv">10</span><span class="sc">*</span>season <span class="sc">+</span> <span class="dv">3</span><span class="sc">*</span>remainder)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-34-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
+</section>
 <section id="section-45" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<h3 id="additive-multiplicative-patterns-2">Additive &amp; multiplicative patterns</h3>
+<p><span class="math display">\[y_t = S_t \times T_t \times R_t\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>pattern_types_demo <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>((<span class="dv">2</span> <span class="sc">+</span> season) <span class="sc">*</span> trend <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">+</span> remainder))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-35-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
+</section>
+<section id="section-46" class="slide level2">
 <h2></h2>
 <h3 id="additive-or-multiplicative">Additive or multiplicative?</h3>
 <div class="columns">
@@ -2175,7 +2189,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-34-1.png" width="672"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-36-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2192,7 +2206,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div>
 </div></div>
 </section>
-<section id="section-46" class="slide level2">
+<section id="section-47" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2201,7 +2215,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-35-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-37-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2224,7 +2238,7 @@ PlotMorph.register("acf", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-47" class="slide level2">
+<section id="section-48" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2256,55 +2270,50 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-48" class="slide level2">
+<section id="section-49" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="stl-decomposition">STL decomposition</h3>
 <p>Estimate with <code>STL()</code>, then access the components with <code>components()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46" data-code-line-numbers="4|5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a><span class="fu">library</span>(feasts)</span>
-<span id="cb46-2"><a aria-label="2"></a>dcmp <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span> </span>
-<span id="cb46-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Trips =</span> <span class="fu">sum</span>(Trips)) <span class="sc">|&gt;</span> </span>
-<span id="cb46-4"><a aria-label="4"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(Trips)) <span class="sc">|&gt;</span> </span>
-<span id="cb46-5"><a aria-label="5"></a>  <span class="fu">components</span>()</span>
-<span id="cb46-6"><a aria-label="6"></a>dcmp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50" data-code-line-numbers="1-3|4|5|6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="fu">library</span>(feasts)</span>
+<span id="cb50-2"><a aria-label="2"></a>dcmp <span class="ot">&lt;-</span> tourism <span class="sc">|&gt;</span> </span>
+<span id="cb50-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Trips =</span> <span class="fu">sum</span>(Trips)) <span class="sc">|&gt;</span> </span>
+<span id="cb50-4"><a aria-label="4"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(Trips)) <span class="sc">|&gt;</span> </span>
+<span id="cb50-5"><a aria-label="5"></a>  <span class="fu">components</span>()</span>
+<span id="cb50-6"><a aria-label="6"></a>dcmp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A dable: 80 x 7 [1Q]
 # Key:     .model [1]
 # :        Trips = trend + season_year + remainder
-   .model     Quarter    Trips  trend season_year remainder season_adjust
-   &lt;chr&gt;      &lt;mixtime&gt;  &lt;dbl&gt;  &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;
- 1 STL(Trips) 1998 Q1   23182. 21378.       1243.     561.         21939.
- 2 STL(Trips) 1998 Q2   20323. 21168.       -346.    -498.         20670.
- 3 STL(Trips) 1998 Q3   19827. 20992.       -739.    -426.         20566.
- 4 STL(Trips) 1998 Q4   20830. 20893.       -159.      96.7        20989.
- 5 STL(Trips) 1999 Q1   22087. 21079.       1244.    -236.         20843.
- 6 STL(Trips) 1999 Q2   21458. 21019.       -343.     782.         21801.
- 7 STL(Trips) 1999 Q3   19914. 20893.       -737.    -241.         20652.
- 8 STL(Trips) 1999 Q4   20028. 20712.       -168.    -516.         20196.
- 9 STL(Trips) 2000 Q1   22339. 20599.       1247.     494.         21093.
-10 STL(Trips) 2000 Q2   19941. 20791.       -339.    -512.         20280.
-# ℹ 70 more rows</code></pre>
+  .model   Quarter  Trips  trend season_year remainder
+  &lt;chr&gt;    &lt;mixti&gt;  &lt;dbl&gt;  &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;
+1 STL(Tri… 1998 Q1 23182. 21378.       1243.     561. 
+2 STL(Tri… 1998 Q2 20323. 21168.       -346.    -498. 
+3 STL(Tri… 1998 Q3 19827. 20992.       -739.    -426. 
+4 STL(Tri… 1998 Q4 20830. 20893.       -159.      96.7
+# ℹ 76 more rows
+# ℹ 1 more variable: season_adjust &lt;dbl&gt;</code></pre>
 </div>
 </div>
 </div></div>
 
 <!-- ![](resources/feasts.svg){.sticker-float-right} -->
 <img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-49" class="slide level2">
+<section id="section-50" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="stl-decomposition-1">STL decomposition</h3>
 <p>Plot the decomposition with <code>autoplot()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span> </span>
-<span id="cb48-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span> </span>
+<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-37-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-39-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2313,7 +2322,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
 <!-- ![](resources/feasts.svg){.sticker-float-right} -->
 </section>
-<section id="section-50" class="slide level2">
+<section id="section-51" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2337,7 +2346,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-51" class="slide level2">
+<section id="section-52" class="slide level2">
 <h2></h2>
 <h3 id="fine-tuning-decomposition-1">Fine-tuning decomposition</h3>
 <div class="cell">
@@ -2347,7 +2356,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div>
 <p>When is the trend too wiggly? When is the seasonality too rigid?</p>
 </section>
-<section id="section-52" class="slide level2">
+<section id="section-53" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2358,7 +2367,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-38-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-40-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2367,7 +2376,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <p><img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right"></p>
 <!-- ![](resources/feasts.svg){.sticker-float-right} -->
 </section>
-<section id="section-53" class="slide level2">
+<section id="section-54" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2383,18 +2392,18 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <div class="callout-content">
 <p>Decompose the cost of antidiabetic scripts, then plot its components and the seasonally adjusted series.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>a10 <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a aria-label="2"></a>  <span class="fu">filter</span>(ATC2 <span class="sc">==</span> <span class="st">"A10"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb49-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Cost =</span> <span class="fu">sum</span>(Cost) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
-<span id="cb49-4"><a aria-label="4"></a>a10_dcmp <span class="ot">&lt;-</span> a10 <span class="sc">|&gt;</span></span>
-<span id="cb49-5"><a aria-label="5"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(???)) <span class="sc">|&gt;</span></span>
-<span id="cb49-6"><a aria-label="6"></a>  <span class="fu">components</span>()</span>
-<span id="cb49-7"><a aria-label="7"></a></span>
-<span id="cb49-8"><a aria-label="8"></a><span class="co"># Plot the components</span></span>
-<span id="cb49-9"><a aria-label="9"></a>a10_dcmp <span class="sc">|&gt;</span> ???</span>
-<span id="cb49-10"><a aria-label="10"></a></span>
-<span id="cb49-11"><a aria-label="11"></a><span class="co"># Plot the seasonally adjusted data</span></span>
-<span id="cb49-12"><a aria-label="12"></a><span class="fu">as_tsibble</span>(a10_dcmp) <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(???)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>a10 <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
+<span id="cb53-2"><a aria-label="2"></a>  <span class="fu">filter</span>(ATC2 <span class="sc">==</span> <span class="st">"A10"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb53-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Cost =</span> <span class="fu">sum</span>(Cost) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb53-4"><a aria-label="4"></a>a10_dcmp <span class="ot">&lt;-</span> a10 <span class="sc">|&gt;</span></span>
+<span id="cb53-5"><a aria-label="5"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(???)) <span class="sc">|&gt;</span></span>
+<span id="cb53-6"><a aria-label="6"></a>  <span class="fu">components</span>()</span>
+<span id="cb53-7"><a aria-label="7"></a></span>
+<span id="cb53-8"><a aria-label="8"></a><span class="co"># Plot the components</span></span>
+<span id="cb53-9"><a aria-label="9"></a>a10_dcmp <span class="sc">|&gt;</span> ???</span>
+<span id="cb53-10"><a aria-label="10"></a></span>
+<span id="cb53-11"><a aria-label="11"></a><span class="co"># Plot the seasonally adjusted data</span></span>
+<span id="cb53-12"><a aria-label="12"></a><span class="fu">as_tsibble</span>(a10_dcmp) <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(???)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Hint: are the patterns additive or multiplicative?</em></p>
 </div>
@@ -2403,19 +2412,19 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/laura-geror-lGeAZjIhQyo-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-54" class="slide level2">
+<section id="section-55" class="slide level2">
 <h2></h2>
 <h3 id="exercise-6-the-cost-of-antidiabetic-scripts">Exercise 6: the cost of antidiabetic scripts</h3>
 <div class="columns">
 <div class="column" style="width:48%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>a10 <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
-<span id="cb50-2"><a aria-label="2"></a>  <span class="fu">filter</span>(ATC2 <span class="sc">==</span> <span class="st">"A10"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb50-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Cost =</span> <span class="fu">sum</span>(Cost) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
-<span id="cb50-4"><a aria-label="4"></a>a10_dcmp <span class="ot">&lt;-</span> a10 <span class="sc">|&gt;</span></span>
-<span id="cb50-5"><a aria-label="5"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(<span class="fu">log</span>(Cost))) <span class="sc">|&gt;</span></span>
-<span id="cb50-6"><a aria-label="6"></a>  <span class="fu">components</span>()</span>
-<span id="cb50-7"><a aria-label="7"></a>a10_dcmp <span class="sc">|&gt;</span> <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>a10 <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
+<span id="cb54-2"><a aria-label="2"></a>  <span class="fu">filter</span>(ATC2 <span class="sc">==</span> <span class="st">"A10"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Cost =</span> <span class="fu">sum</span>(Cost) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb54-4"><a aria-label="4"></a>a10_dcmp <span class="ot">&lt;-</span> a10 <span class="sc">|&gt;</span></span>
+<span id="cb54-5"><a aria-label="5"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(<span class="fu">log</span>(Cost))) <span class="sc">|&gt;</span></span>
+<span id="cb54-6"><a aria-label="6"></a>  <span class="fu">components</span>()</span>
+<span id="cb54-7"><a aria-label="7"></a>a10_dcmp <span class="sc">|&gt;</span> <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2426,9 +2435,9 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div>
 </div><div class="column" style="width:52%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">as_tsibble</span>(a10_dcmp) <span class="sc">|&gt;</span></span>
-<span id="cb51-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(<span class="fu">exp</span>(season_adjust)) <span class="sc">+</span></span>
-<span id="cb51-3"><a aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Cost ($ millions)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">as_tsibble</span>(a10_dcmp) <span class="sc">|&gt;</span></span>
+<span id="cb55-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(<span class="fu">exp</span>(season_adjust)) <span class="sc">+</span></span>
+<span id="cb55-3"><a aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Cost ($ millions)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2443,7 +2452,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </ul>
 </div></div>
 </section>
-<section id="section-55" class="slide level2">
+<section id="section-56" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2453,29 +2462,24 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <p>Most datasets contain many related time series identified by one or more keys.</p>
 <p>For example, <code>tourism</code> contains 304 series.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
-<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">distinct</span>(Region, State, Purpose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
+<span id="cb56-2"><a aria-label="2"></a>  <span class="fu">distinct</span>(Region, State, Purpose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 304 × 3
-   Region         State              Purpose 
-   &lt;chr&gt;          &lt;chr&gt;              &lt;chr&gt;   
- 1 Adelaide       South Australia    Business
- 2 Adelaide       South Australia    Holiday 
- 3 Adelaide       South Australia    Other   
- 4 Adelaide       South Australia    Visiting
- 5 Adelaide Hills South Australia    Business
- 6 Adelaide Hills South Australia    Holiday 
- 7 Adelaide Hills South Australia    Other   
- 8 Adelaide Hills South Australia    Visiting
- 9 Alice Springs  Northern Territory Business
-10 Alice Springs  Northern Territory Holiday 
-# ℹ 294 more rows</code></pre>
+  Region         State           Purpose 
+  &lt;chr&gt;          &lt;chr&gt;           &lt;chr&gt;   
+1 Adelaide       South Australia Business
+2 Adelaide       South Australia Holiday 
+3 Adelaide       South Australia Other   
+4 Adelaide       South Australia Visiting
+5 Adelaide Hills South Australia Business
+# ℹ 299 more rows</code></pre>
 </div>
 </div>
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-56" class="slide level2">
+<section id="section-57" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2484,13 +2488,13 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <h3 id="exploring-many-series-1">Exploring many series</h3>
 <p>This can make visualising the patterns of each time series challenging.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
-<span id="cb54-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(Trips) <span class="sc">+</span> </span>
-<span id="cb54-3"><a aria-label="3"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
+<span id="cb58-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(Trips) <span class="sc">+</span> </span>
+<span id="cb58-3"><a aria-label="3"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-41-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-43-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2498,7 +2502,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 <p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-57" class="slide level2">
+<section id="section-58" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2507,8 +2511,8 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <h3 id="time-series-features">Time series features</h3>
 <p>Instead we can calculate <strong>features</strong> of the time series, which summarise patterns over time.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
-<span id="cb55-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span> </span>
+<span id="cb59-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 304 × 12
    Region State Purpose trend_strength seasonal_strength_year seasonal_peak_year
@@ -2531,7 +2535,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-58" class="slide level2">
+<section id="section-59" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2570,7 +2574,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-59" class="slide level2">
+<section id="section-60" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2579,10 +2583,12 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <h3 id="plotting-features">Plotting features</h3>
 <p>These features can then be plotted to reveal the patterns and structure of many series.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb57-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
-<span id="cb57-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trend_strength, <span class="at">y =</span> seasonal_strength_year, <span class="at">col =</span> Purpose)) <span class="sc">+</span></span>
-<span id="cb57-4"><a aria-label="4"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(State))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb61-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
+<span id="cb61-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trend_strength,</span>
+<span id="cb61-4"><a aria-label="4"></a>    <span class="at">y =</span> seasonal_strength_year,</span>
+<span id="cb61-5"><a aria-label="5"></a>    <span class="at">col =</span> Purpose)) <span class="sc">+</span></span>
+<span id="cb61-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(State))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2594,7 +2600,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 <p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-60" class="slide level2">
+<section id="section-61" class="slide level2">
 <h2></h2>
 <h3 id="time-series-features-2">Time series features</h3>
 <div class="columns">
@@ -2603,7 +2609,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-43-1.png" width="624"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-45-1.png" width="624"></p>
 </figure>
 </div>
 </div>
@@ -2622,7 +2628,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div>
 </div></div>
 </section>
-<section id="section-61" class="slide level2">
+<section id="section-62" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2640,15 +2646,15 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <div class="callout-content">
 <p>Find and plot the three most seasonal series.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb58-2"><a aria-label="2"></a>  <span class="fu">features</span>(???, ???) <span class="sc">|&gt;</span></span>
-<span id="cb58-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(???, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb58-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
-<span id="cb58-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
-<span id="cb58-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ???, <span class="at">y =</span> ???)) <span class="sc">+</span></span>
-<span id="cb58-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb58-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
-<span id="cb58-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb62-2"><a aria-label="2"></a>  <span class="fu">features</span>(???, ???) <span class="sc">|&gt;</span></span>
+<span id="cb62-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(???, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb62-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
+<span id="cb62-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
+<span id="cb62-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ???, <span class="at">y =</span> ???)) <span class="sc">+</span></span>
+<span id="cb62-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb62-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
+<span id="cb62-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Extension: which series have the strongest trend?</em></p>
 </div>
@@ -2657,7 +2663,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-62" class="slide level2">
+<section id="section-63" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2665,47 +2671,19 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div><div class="column" style="width:60%;">
 <h3 id="the-most-seasonal-series-1">The most seasonal series</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb59-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
-<span id="cb59-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(seasonal_strength_year, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb59-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
-<span id="cb59-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
-<span id="cb59-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Trips)) <span class="sc">+</span></span>
-<span id="cb59-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb59-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
-<span id="cb59-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb63-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
+<span id="cb63-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(seasonal_strength_year, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb63-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
+<span id="cb63-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
+<span id="cb63-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Trips)) <span class="sc">+</span></span>
+<span id="cb63-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb63-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
+<span id="cb63-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
 <p><img data-src="index_files/figure-revealjs/season-plot-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
-</section>
-<section id="section-63" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
-<h3 id="the-most-trendy-series">The most ‘trendy’ series</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb60-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
-<span id="cb60-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(trend_strength, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb60-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
-<span id="cb60-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
-<span id="cb60-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Trips)) <span class="sc">+</span></span>
-<span id="cb60-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb60-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
-<span id="cb60-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/trend-plot-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2719,17 +2697,45 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <div class="column" style="width:40%;">
 
 </div><div class="column" style="width:60%;">
+<h3 id="the-most-trendy-series">The most ‘trendy’ series</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb64-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
+<span id="cb64-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(trend_strength, <span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb64-4"><a aria-label="4"></a>  <span class="fu">inner_join</span>(<span class="at">x =</span> tourism, <span class="at">y =</span> _,</span>
+<span id="cb64-5"><a aria-label="5"></a>    <span class="at">by =</span> <span class="fu">join_by</span>(Region, State, Purpose)) <span class="sc">|&gt;</span></span>
+<span id="cb64-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> Trips)) <span class="sc">+</span></span>
+<span id="cb64-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb64-8"><a aria-label="8"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(Region, State, Purpose),</span>
+<span id="cb64-9"><a aria-label="9"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/trend-plot-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
+</section>
+<section id="section-65" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
 <h3 id="when-is-the-peak-season">When is the peak season?</h3>
 <p>Seasonal peaks and troughs are cyclical time.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb61-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
-<span id="cb61-3"><a aria-label="3"></a>  <span class="fu">select</span>(</span>
-<span id="cb61-4"><a aria-label="4"></a>    Purpose,</span>
-<span id="cb61-5"><a aria-label="5"></a>    <span class="at">Peak =</span> seasonal_peak_year,</span>
-<span id="cb61-6"><a aria-label="6"></a>    <span class="at">Trough =</span> seasonal_trough_year</span>
-<span id="cb61-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb61-8"><a aria-label="8"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb65-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
+<span id="cb65-3"><a aria-label="3"></a>  <span class="fu">select</span>(</span>
+<span id="cb65-4"><a aria-label="4"></a>    Purpose,</span>
+<span id="cb65-5"><a aria-label="5"></a>    <span class="at">Peak =</span> seasonal_peak_year,</span>
+<span id="cb65-6"><a aria-label="6"></a>    <span class="at">Trough =</span> seasonal_trough_year</span>
+<span id="cb65-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb65-8"><a aria-label="8"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 304 × 3
   Purpose  Peak      Trough   
@@ -2744,7 +2750,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-65" class="slide level2">
+<section id="section-66" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2752,18 +2758,19 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div><div class="column" style="width:60%;">
 <h3 id="when-is-the-peak-season-1">When is the peak season?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
-<span id="cb63-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
-<span id="cb63-3"><a aria-label="3"></a>  <span class="fu">filter</span>(seasonal_strength_year <span class="sc">&gt;</span> <span class="fl">0.6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb63-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb63-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="fu">format</span>(seasonal_peak_year), <span class="at">fill =</span> Purpose</span>
-<span id="cb63-6"><a aria-label="6"></a>  )) <span class="sc">+</span></span>
-<span id="cb63-7"><a aria-label="7"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb63-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Peak quarter"</span>, <span class="at">y =</span> <span class="st">"Number of series"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a>tourism <span class="sc">|&gt;</span></span>
+<span id="cb67-2"><a aria-label="2"></a>  <span class="fu">features</span>(Trips, feat_stl) <span class="sc">|&gt;</span></span>
+<span id="cb67-3"><a aria-label="3"></a>  <span class="fu">filter</span>(seasonal_strength_year <span class="sc">&gt;</span> <span class="fl">0.6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb67-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb67-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="fu">format</span>(seasonal_peak_year),</span>
+<span id="cb67-6"><a aria-label="6"></a>    <span class="at">fill =</span> Purpose</span>
+<span id="cb67-7"><a aria-label="7"></a>  )) <span class="sc">+</span></span>
+<span id="cb67-8"><a aria-label="8"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb67-9"><a aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Peak quarter"</span>, <span class="at">y =</span> <span class="st">"Series count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-46-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-48-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2771,7 +2778,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 <p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-66" class="slide level2">
+<section id="section-67" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2780,9 +2787,9 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <h3 id="when-did-the-level-change">When did the level change?</h3>
 <p>Shift features give the time of the largest change.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>PBS <span class="sc">|&gt;</span></span>
-<span id="cb64-2"><a aria-label="2"></a>  <span class="fu">summarise</span>(<span class="at">Scripts =</span> <span class="fu">sum</span>(Scripts)) <span class="sc">|&gt;</span></span>
-<span id="cb64-3"><a aria-label="3"></a>  <span class="fu">features</span>(Scripts, shift_level_max)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a>PBS <span class="sc">|&gt;</span></span>
+<span id="cb68-2"><a aria-label="2"></a>  <span class="fu">summarise</span>(<span class="at">Scripts =</span> <span class="fu">sum</span>(Scripts)) <span class="sc">|&gt;</span></span>
+<span id="cb68-3"><a aria-label="3"></a>  <span class="fu">features</span>(Scripts, shift_level_max)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 2
   shift_level_max shift_level_index
@@ -2808,7 +2815,7 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 
 <img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-67" class="slide level2">
+<section id="section-68" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -2817,8 +2824,8 @@ y_t &amp;= S_t \times T_t \times R_t\\
 <h3 id="many-features-for-many-series">Many features for many series</h3>
 <p>There are many features beyond STL decomposition for describing time series patterns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a>?features_by_tag</span>
-<span id="cb66-2"><a aria-label="2"></a>?features_by_pkg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a>?features_by_tag</span>
+<span id="cb70-2"><a aria-label="2"></a>?features_by_pkg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment fade-in">
 <div class="callout callout-tip callout-titled callout-style-simple">
@@ -2880,46 +2887,6 @@ y_t &amp;= S_t \times T_t \times R_t\\
 </div></div>
 <p><img data-src="../backgrounds/sander-weeteling-KABfjuSOx74-unsplash.jpg" class="image-right"></p>
 <!-- Made with :heart: and [Quarto](https://quarto.org/). -->
-</section>
-<section id="section-68" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
-<h3 id="time-components-extra">Time components <span class="smaller">(extra)</span></h3>
-<p><img data-src="resources/mixtime.svg" class="sticker-float-right"></p>
-<p>Split time into linear and cyclical parts.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a><span class="fu">time_components</span>(</span>
-<span id="cb67-2"><a aria-label="2"></a>  <span class="fu">date</span>(<span class="st">"2026-11-30"</span>),</span>
-<span id="cb67-3"><a aria-label="3"></a>  <span class="at">year =</span> <span class="fu">lin</span>(year), <span class="at">month =</span> <span class="fu">cyc</span>(month, year),</span>
-<span id="cb67-4"><a aria-label="4"></a>  <span class="at">day =</span> <span class="fu">cyc</span>(day, cal_isoweek<span class="sc">$</span>week)</span>
-<span id="cb67-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 3
-  year      month     day      
-  &lt;mixtime&gt; &lt;mixtime&gt; &lt;mixtime&gt;
-1 2026      Nov       Mon      </code></pre>
-</div>
-</div>
-<div class="fragment fade-up">
-<p>Use the same parts to parse text.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a><span class="fu">time_parse</span>(</span>
-<span id="cb69-2"><a aria-label="2"></a>  <span class="st">"30/11/2026"</span>, <span class="at">format =</span> <span class="fu">paste0</span>(</span>
-<span id="cb69-3"><a aria-label="3"></a>    <span class="st">"{cyc(day, month)}/{cyc(month, year)}/"</span>,</span>
-<span id="cb69-4"><a aria-label="4"></a>    <span class="st">"{lin(year)}"</span></span>
-<span id="cb69-5"><a aria-label="5"></a>  )</span>
-<span id="cb69-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;mixtime[1]&gt;
-[1] 2026-11-30</code></pre>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg" class="image-left"></p>
 </section>
 <section id="unsplash-credits" class="slide level2">
 <h2>Unsplash credits</h2>

@@ -210,14 +210,11 @@
     <div class="slides">
 
 
-<section class="slide level2">
-
+<section id="section" class="slide level2">
+<h2></h2>
 <script src="../libs/d3.min.js"></script>
 <script src="../libs/plot.umd.min.js"></script>
 <script src="../libs/loop-slider.js"></script>
-</section>
-<section id="section" class="slide level2">
-<h2></h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 
@@ -287,7 +284,7 @@
 
 </div><div class="column" style="width:60%;">
 <h3 id="visualising-temporal-patterns">Visualising temporal patterns</h3>
-<p>Recall the time plot allowed us to identify temporal patterns including trend, seasonality, and cycles.</p>
+<p>Recall time plots reveal trend, seasonality, and cycles.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>pbs_scripts <span class="ot">&lt;-</span> PBS <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a aria-label="2"></a>  <span class="fu">summarise</span>(<span class="at">Scripts =</span> <span class="fu">sum</span>(Scripts))</span>
@@ -311,7 +308,7 @@
 
 </div><div class="column" style="width:60%;">
 <h3 id="visualising-temporal-patterns-1">Visualising temporal patterns</h3>
-<p>Creating a time plot with <code>autoplot()</code> is quick and easy. A time plot can also be made with the grammar of time series graphics for more options.</p>
+<p><code>autoplot()</code> is quick, but the grammar of time series graphics gives more options.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pbs_scripts <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">y =</span> Scripts)) <span class="sc">+</span></span>
@@ -922,67 +919,6 @@ PlotMorph.register("season", function (svg, data, h) {
 <div class="column" style="width:40%;">
 
 </div><div class="column" style="width:60%;">
-<h3 id="visualising-seasonality-2">Visualising seasonality</h3>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-caution callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Exercise 9</strong></p>
-</div>
-<div class="callout-content">
-<p>Describe the shape of the seasonal pattern.</p>
-<p>When are the most scripts (the peak) and the least scripts (the trough) issued?</p>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg" class="image-left"></p>
-</section>
-<section id="section-10" class="slide level2">
-<h2></h2>
-<h3 id="visualising-seasonality-3">Visualising seasonality</h3>
-<div class="columns">
-<div class="column" style="width:48%;">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-9-1.png" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:52%;">
-<div id="scripts-trough-month" class="lq-question lq-poll" data-lq="{&quot;correct&quot;:[0],&quot;id&quot;:&quot;scripts-trough-month&quot;,&quot;options&quot;:[&quot;February&quot;,&quot;June&quot;,&quot;September&quot;,&quot;December&quot;],&quot;prompt&quot;:&quot;In which month are the fewest scripts usually issued?&quot;,&quot;results&quot;:&quot;hidden&quot;,&quot;type&quot;:&quot;poll&quot;}">
-<div class="lq-text">
-<p>In which month are the fewest scripts usually issued?</p>
-</div>
-<ul>
-<li>February</li>
-<li>June</li>
-<li>September</li>
-<li>December</li>
-</ul>
-</div>
-</div></div>
-</section>
-<section id="section-11" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
 <h3 id="why-loop-time">Why loop time?</h3>
 <p>Without <code>coord_loop()</code>, the season plot needs seasonal factors.</p>
 <div class="cell">
@@ -1012,6 +948,67 @@ PlotMorph.register("season", function (svg, data, h) {
 </div></div>
 
 <img data-src="../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg" class="image-left r-stretch"></section>
+<section id="section-10" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
+<h3 id="visualising-seasonality-2">Visualising seasonality</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-caution callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Exercise 9</strong></p>
+</div>
+<div class="callout-content">
+<p>Describe the shape of the seasonal pattern.</p>
+<p>When are the most scripts (the peak) and the least scripts (the trough) issued?</p>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/autumn-mott-rodeheaver-SPd9CSoWCkY-unsplash.jpg" class="image-left"></p>
+</section>
+<section id="section-11" class="slide level2">
+<h2></h2>
+<h3 id="visualising-seasonality-3">Visualising seasonality</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-10-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:52%;">
+<div id="scripts-trough-month" class="lq-question lq-poll" data-lq="{&quot;correct&quot;:[0],&quot;id&quot;:&quot;scripts-trough-month&quot;,&quot;options&quot;:[&quot;February&quot;,&quot;June&quot;,&quot;September&quot;,&quot;December&quot;],&quot;prompt&quot;:&quot;In which month are the fewest scripts usually issued?&quot;,&quot;results&quot;:&quot;hidden&quot;,&quot;type&quot;:&quot;poll&quot;}">
+<div class="lq-text">
+<p>In which month are the fewest scripts usually issued?</p>
+</div>
+<ul>
+<li>February</li>
+<li>June</li>
+<li>September</li>
+<li>December</li>
+</ul>
+</div>
+</div></div>
+</section>
 <section id="section-12" class="slide level2">
 <h2></h2>
 <div class="columns">
@@ -1019,7 +1016,7 @@ PlotMorph.register("season", function (svg, data, h) {
 
 </div><div class="column" style="width:60%;">
 <h3 id="circular-time">Circular time</h3>
-<p>Looped time can also be drawn around a circle.</p>
+<p>Loops can also be drawn around a circle.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>pbs_scripts <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">y =</span> Scripts)) <span class="sc">+</span></span>
@@ -1377,18 +1374,17 @@ PlotMorph.register("season", function (svg, data, h) {
 <span id="cb17-2"><a aria-label="2"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(<span class="fu">log</span>(Gas))) <span class="sc">|&gt;</span></span>
 <span id="cb17-3"><a aria-label="3"></a>  <span class="fu">components</span>() <span class="sc">|&gt;</span></span>
 <span id="cb17-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb17-5"><a aria-label="5"></a>    <span class="at">x =</span> Quarter,</span>
-<span id="cb17-6"><a aria-label="6"></a>    <span class="at">y =</span> season_year,</span>
-<span id="cb17-7"><a aria-label="7"></a>    <span class="at">colour =</span></span>
-<span id="cb17-8"><a aria-label="8"></a>      <span class="fu">format</span>(Quarter, <span class="st">"Q{cyc(quarter, year)}"</span>)</span>
-<span id="cb17-9"><a aria-label="9"></a>  )) <span class="sc">+</span></span>
-<span id="cb17-10"><a aria-label="10"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb17-11"><a aria-label="11"></a>  <span class="fu">labs</span>(</span>
-<span id="cb17-12"><a aria-label="12"></a>    <span class="at">x =</span> <span class="st">"Time"</span>,</span>
-<span id="cb17-13"><a aria-label="13"></a>    <span class="at">y =</span> <span class="st">"Seasonality"</span>,</span>
-<span id="cb17-14"><a aria-label="14"></a>    <span class="at">colour =</span> <span class="st">"Quarter"</span>,</span>
-<span id="cb17-15"><a aria-label="15"></a>    <span class="at">title =</span> <span class="st">"Gas production in Australia"</span></span>
-<span id="cb17-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="at">x =</span> Quarter, <span class="at">y =</span> season_year,</span>
+<span id="cb17-6"><a aria-label="6"></a>    <span class="at">colour =</span></span>
+<span id="cb17-7"><a aria-label="7"></a>      <span class="fu">format</span>(Quarter, <span class="st">"Q{cyc(quarter, year)}"</span>)</span>
+<span id="cb17-8"><a aria-label="8"></a>  )) <span class="sc">+</span></span>
+<span id="cb17-9"><a aria-label="9"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb17-10"><a aria-label="10"></a>  <span class="fu">labs</span>(</span>
+<span id="cb17-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Time"</span>,</span>
+<span id="cb17-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Seasonality"</span>,</span>
+<span id="cb17-13"><a aria-label="13"></a>    <span class="at">colour =</span> <span class="st">"Quarter"</span>,</span>
+<span id="cb17-14"><a aria-label="14"></a>    <span class="at">title =</span> <span class="st">"Gas production in Australia"</span></span>
+<span id="cb17-15"><a aria-label="15"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment fade-up" data-fragment-index="1">
@@ -1888,11 +1884,9 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <span id="cb18-3"><a aria-label="3"></a>  <span class="fu">components</span>() <span class="sc">|&gt;</span></span>
 <span id="cb18-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Quarter, <span class="at">y =</span> season_year)) <span class="sc">+</span></span>
 <span id="cb18-5"><a aria-label="5"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb18-6"><a aria-label="6"></a>  <span class="fu">facet_grid</span>(</span>
-<span id="cb18-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="fu">vars</span>(</span>
-<span id="cb18-8"><a aria-label="8"></a>      <span class="fu">format</span>(Quarter, <span class="st">"Q{cyc(quarter, year)}"</span>)</span>
-<span id="cb18-9"><a aria-label="9"></a>    )</span>
-<span id="cb18-10"><a aria-label="10"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-6"><a aria-label="6"></a>  <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(</span>
+<span id="cb18-7"><a aria-label="7"></a>    <span class="fu">format</span>(Quarter, <span class="st">"Q{cyc(quarter, year)}"</span>)</span>
+<span id="cb18-8"><a aria-label="8"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -1942,7 +1936,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <p><strong>Seasonal decomposition advised</strong></p>
 </div>
 <div class="callout-content">
-<p>Seeing changes in seasonality when the data has trend, noise, and other patterns is tricky! This plot works best in combination with STL decomposition.</p>
+<p>Trend and noise hide changing seasonality, so this plot works best with STL decomposition.</p>
 </div>
 </div>
 </div>
@@ -2139,7 +2133,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="complex-seasonality-1">Complex seasonality</h3>
-<p>There are three key strategies for clearly plotting multiple seasonal patterns:</p>
+<p>Three ways to plot complex seasonality:</p>
 <div class="fragment fade-up">
 <div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
@@ -2163,11 +2157,11 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Calendar plots</strong></p>
+<p><strong>Seasonal decomposition</strong></p>
 </div>
 <div class="callout-content">
-<p>Lay out time like a calendar.</p>
-<p>Useful for holidays and sub-daily patterns.</p>
+<p>Separate each seasonal pattern with MSTL (multiple STL).</p>
+<p>Best for daily / weekly seasonality.</p>
 </div>
 </div>
 </div>
@@ -2179,11 +2173,11 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Seasonal decomposition</strong></p>
+<p><strong>Calendar plots</strong></p>
 </div>
 <div class="callout-content">
-<p>Separate each seasonal pattern with MSTL (multiple STL).</p>
-<p>Best for daily / weekly seasonality.</p>
+<p>Lay out time like a calendar.</p>
+<p>Useful for holidays and sub-daily patterns.</p>
 </div>
 </div>
 </div>
@@ -2282,16 +2276,18 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="column" style="width:60%;">
 <h3 id="temporal-aggregation-4">Temporal aggregation</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" data-code-line-numbers="5-6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>vic_daily <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" data-code-line-numbers="1-3|4-10|5-8|11-12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>vic_daily <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
 <span id="cb27-2"><a aria-label="2"></a>  <span class="fu">index_by</span>(<span class="at">Day =</span> <span class="fu">date</span>(Time)) <span class="sc">|&gt;</span></span>
 <span id="cb27-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">Demand =</span> <span class="fu">sum</span>(Demand))</span>
 <span id="cb27-4"><a aria-label="4"></a>vic_weekly <span class="ot">&lt;-</span> vic_daily <span class="sc">|&gt;</span></span>
 <span id="cb27-5"><a aria-label="5"></a>  <span class="co"># Only days in weeks with all 7 days</span></span>
-<span id="cb27-6"><a aria-label="6"></a>  <span class="fu">filter</span>(<span class="fu">time_is_complete_at</span>(Day, cal_isoweek<span class="sc">$</span>week)) <span class="sc">|&gt;</span></span>
-<span id="cb27-7"><a aria-label="7"></a>  <span class="fu">index_by</span>(<span class="at">Week =</span> <span class="fu">yearweek</span>(Day)) <span class="sc">|&gt;</span></span>
-<span id="cb27-8"><a aria-label="8"></a>  <span class="fu">summarise</span>(<span class="at">Demand =</span> <span class="fu">sum</span>(Demand))</span>
-<span id="cb27-9"><a aria-label="9"></a>vic_weekly <span class="sc">|&gt;</span></span>
-<span id="cb27-10"><a aria-label="10"></a>  <span class="fu">autoplot</span>(Demand)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-6"><a aria-label="6"></a>  <span class="fu">filter</span>(</span>
+<span id="cb27-7"><a aria-label="7"></a>    <span class="fu">time_is_complete_at</span>(Day, cal_isoweek<span class="sc">$</span>week)</span>
+<span id="cb27-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb27-9"><a aria-label="9"></a>  <span class="fu">index_by</span>(<span class="at">Week =</span> <span class="fu">yearweek</span>(Day)) <span class="sc">|&gt;</span></span>
+<span id="cb27-10"><a aria-label="10"></a>  <span class="fu">summarise</span>(<span class="at">Demand =</span> <span class="fu">sum</span>(Demand))</span>
+<span id="cb27-11"><a aria-label="11"></a>vic_weekly <span class="sc">|&gt;</span></span>
+<span id="cb27-12"><a aria-label="12"></a>  <span class="fu">autoplot</span>(Demand)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2382,7 +2378,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="temporal-aggregation-7">Temporal aggregation</h3>
-<p>The <code>pedestrian</code> dataset contains the hourly number of pedestrians at various places in Melbourne, Australia.</p>
+<p><code>pedestrian</code> contains hourly pedestrian counts around Melbourne.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>pedestrian <span class="sc">|&gt;</span></span>
 <span id="cb30-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
@@ -2408,13 +2404,13 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <span id="cb31-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb31-3"><a aria-label="3"></a>  <span class="fu">index_by</span>(<span class="at">Day =</span> <span class="fu">date</span>(Date_Time)) <span class="sc">|&gt;</span></span>
 <span id="cb31-4"><a aria-label="4"></a>  <span class="fu">summarise</span>(<span class="at">Count =</span> <span class="fu">sum</span>(Count)) <span class="sc">|&gt;</span></span>
-<span id="cb31-5"><a aria-label="5"></a>  <span class="fu">filter</span>(<span class="fu">time_is_complete_at</span>(Day, cal_isoweek<span class="sc">$</span>week)) <span class="sc">|&gt;</span></span>
-<span id="cb31-6"><a aria-label="6"></a>  <span class="fu">index_by</span>(<span class="at">Week =</span> <span class="fu">yearweek</span>(Day)) <span class="sc">|&gt;</span></span>
-<span id="cb31-7"><a aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">Count =</span> <span class="fu">sum</span>(Count)) <span class="sc">|&gt;</span></span>
-<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">gg_season</span>(</span>
-<span id="cb31-9"><a aria-label="9"></a>    Count,</span>
-<span id="cb31-10"><a aria-label="10"></a>    <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L, <span class="at">calendar =</span> cal_isoweek)</span>
-<span id="cb31-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-5"><a aria-label="5"></a>  <span class="fu">filter</span>(</span>
+<span id="cb31-6"><a aria-label="6"></a>    <span class="fu">time_is_complete_at</span>(Day, cal_isoweek<span class="sc">$</span>week)</span>
+<span id="cb31-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">index_by</span>(<span class="at">Week =</span> <span class="fu">yearweek</span>(Day)) <span class="sc">|&gt;</span></span>
+<span id="cb31-9"><a aria-label="9"></a>  <span class="fu">summarise</span>(<span class="at">Count =</span> <span class="fu">sum</span>(Count)) <span class="sc">|&gt;</span></span>
+<span id="cb31-10"><a aria-label="10"></a>  <span class="fu">gg_season</span>(Count,</span>
+<span id="cb31-11"><a aria-label="11"></a>    <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L, <span class="at">calendar =</span> cal_isoweek))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2485,13 +2481,11 @@ PlotMorph.register("subseries", function (svg, data, h) {
 
 </div><div class="column" style="width:60%;">
 <h3 id="time-zones">Time zones</h3>
-<p>Local time repeats when daylight saving ends.</p>
+<p>Daily patterns follow the local clock, which repeats when daylight saving ends.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">datetime</span>(</span>
-<span id="cb34-2"><a aria-label="2"></a>  <span class="st">"2026-04-05 01:30:00"</span>,</span>
-<span id="cb34-3"><a aria-label="3"></a>  <span class="at">tz =</span> <span class="st">"Australia/Melbourne"</span></span>
-<span id="cb34-4"><a aria-label="4"></a>)</span>
-<span id="cb34-5"><a aria-label="5"></a>x <span class="sc">+</span> <span class="fu">hours</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">datetime</span>(<span class="st">"2026-04-05 01:30:00"</span>,</span>
+<span id="cb34-2"><a aria-label="2"></a>  <span class="at">tz =</span> <span class="st">"Australia/Melbourne"</span>)</span>
+<span id="cb34-3"><a aria-label="3"></a>x <span class="sc">+</span> <span class="fu">hours</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;mixtime[2]&gt;
 [1] 2026-04-05 02:30:00 AEDT 2026-04-05 02:30:00 AEST</code></pre>
@@ -2578,39 +2572,42 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg" class="image-left"></p>
 </section>
-<section id="section-49" class="slide level2">
+<section id="section-49" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
-<h3 id="calendar-plots-1">Calendar plots</h3>
-<p>Using calendar layouts for time plots helps to visualise a large number of frequent (sub-daily) observations.</p>
-<p>This is especially useful to show calendar specific patterns such as holidays.</p>
+<div class="column" style="width:60%;">
+<h3 id="seasonal-decomposition-1">Seasonal decomposition</h3>
+<p>The STL model can also decompose multiple seasonalities.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>vic_elec <span class="sc">|&gt;</span></span>
-<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">filter</span>(</span>
-<span id="cb42-3"><a aria-label="3"></a>    <span class="fu">yearmonth</span>(Time) <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(<span class="st">"2012 Apr"</span>)</span>
-<span id="cb42-4"><a aria-label="4"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb42-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb42-6"><a aria-label="6"></a>    <span class="at">x =</span> Time, <span class="at">y =</span> Demand,</span>
-<span id="cb42-7"><a aria-label="7"></a>    <span class="at">colour =</span> Holiday, <span class="at">group =</span> <span class="dv">1</span></span>
-<span id="cb42-8"><a aria-label="8"></a>  )) <span class="sc">+</span></span>
-<span id="cb42-9"><a aria-label="9"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb42-10"><a aria-label="10"></a>  <span class="fu">coord_calendar</span>(</span>
-<span id="cb42-11"><a aria-label="11"></a>    <span class="at">rows =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L), <span class="at">cols =</span> <span class="fu">months</span>(<span class="dv">2</span>L)</span>
-<span id="cb42-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>dcmp <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(</span>
+<span id="cb42-3"><a aria-label="3"></a>    <span class="fu">log</span>(Demand) <span class="sc">~</span> <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"year"</span>) <span class="sc">+</span></span>
+<span id="cb42-4"><a aria-label="4"></a>      <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"week"</span>) <span class="sc">+</span></span>
+<span id="cb42-5"><a aria-label="5"></a>      <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"day"</span>)</span>
+<span id="cb42-6"><a aria-label="6"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb42-7"><a aria-label="7"></a>  <span class="fu">components</span>()</span>
+<span id="cb42-8"><a aria-label="8"></a>dcmp <span class="sc">|&gt;</span></span>
+<span id="cb42-9"><a aria-label="9"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-43-1.png" width="960"></p>
+</figure>
+</div>
+</div>
 </div>
 </div></div>
-
-<img data-src="../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg" class="image-left r-stretch"></section>
-<section id="section-50" class="slide level2">
+<p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
+</section>
+<section id="section-50" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
-<div class="column" style="width:40%;">
-
-</div><div class="column" style="width:60%;">
+<div class="column" style="width:60%;">
+<h3 id="seasonal-decomposition-2">Seasonal decomposition</h3>
+<p>This is effective in combination with season plots to show seasonal patterns.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_year, <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2620,134 +2617,21 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div>
 </div>
 </div></div>
-<p><img data-src="../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg" class="image-left"></p>
+<p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
 </section>
 <section id="section-51" class="slide level2 fragment-remove">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="calendar-plots-2">Calendar plots</h3>
-<div class="callout callout-caution callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Exercise 13</strong></p>
-</div>
-<div class="callout-content">
-<p>Create a calendar plot for the first few months of pedestrians at Southern Cross Station.</p>
-<p>Here’s some code to get you started.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>pedestrian <span class="sc">|&gt;</span> </span>
-<span id="cb43-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb43-3"><a aria-label="3"></a>  <span class="fu">filter</span>(<span class="fu">yearmonth</span>(Date_Time) <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(???)) <span class="sc">|&gt;</span> </span>
-<span id="cb43-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ???, <span class="at">y =</span> ???)) <span class="sc">+</span> </span>
-<span id="cb43-5"><a aria-label="5"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span> </span>
-<span id="cb43-6"><a aria-label="6"></a>  coord_???(<span class="at">rows =</span> ???, <span class="at">cols =</span> ???)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Can you see any holiday effects?</p>
-</div>
-</div>
-</div>
-</div></div>
-
-<img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right r-stretch"></section>
-<section id="section-52" class="slide level2 fragment-remove">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="calendar-plots-3">Calendar plots</h3>
-<div class="fragment fade-out" data-fragment-index="1">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>pedestrian <span class="sc">|&gt;</span></span>
-<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb44-3"><a aria-label="3"></a>  <span class="fu">filter</span>(</span>
-<span id="cb44-4"><a aria-label="4"></a>    <span class="fu">yearmonth</span>(Date_Time) <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(<span class="st">"2015 Apr"</span>)</span>
-<span id="cb44-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb44-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Date_Time, <span class="at">y =</span> Count)) <span class="sc">+</span></span>
-<span id="cb44-7"><a aria-label="7"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
-<span id="cb44-8"><a aria-label="8"></a>  <span class="fu">coord_calendar</span>(</span>
-<span id="cb44-9"><a aria-label="9"></a>    <span class="at">rows =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L), <span class="at">cols =</span> <span class="fu">months</span>(<span class="dv">2</span>L)</span>
-<span id="cb44-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb44-11"><a aria-label="11"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb44-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time"</span>, <span class="at">y =</span> <span class="st">"Pedestrian count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div class="fragment fade-up" data-fragment-index="1">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-47-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right"></p>
-</section>
-<section id="section-53" class="slide level2 fragment-remove">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="seasonal-decomposition-1">Seasonal decomposition</h3>
-<p>The STL model can also decompose multiple seasonalities.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>dcmp <span class="ot">&lt;-</span> vic_elec <span class="sc">|&gt;</span></span>
-<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(</span>
-<span id="cb45-3"><a aria-label="3"></a>    <span class="fu">log</span>(Demand) <span class="sc">~</span> <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"year"</span>) <span class="sc">+</span></span>
-<span id="cb45-4"><a aria-label="4"></a>      <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"week"</span>) <span class="sc">+</span></span>
-<span id="cb45-5"><a aria-label="5"></a>      <span class="fu">season</span>(<span class="at">period =</span> <span class="st">"day"</span>)</span>
-<span id="cb45-6"><a aria-label="6"></a>  )) <span class="sc">|&gt;</span></span>
-<span id="cb45-7"><a aria-label="7"></a>  <span class="fu">components</span>()</span>
-<span id="cb45-8"><a aria-label="8"></a>dcmp <span class="sc">|&gt;</span></span>
-<span id="cb45-9"><a aria-label="9"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-48-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
-</section>
-<section id="section-54" class="slide level2 fragment-remove">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<h3 id="seasonal-decomposition-2">Seasonal decomposition</h3>
-<p>This is effective in combination with season plots to show seasonal patterns.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
-<span id="cb46-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_year, <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-49-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
-</section>
-<section id="section-55" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="seasonal-decomposition-3">Seasonal decomposition</h3>
 <p>This is effective in combination with season plots to show seasonal patterns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
-<span id="cb47-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-50-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-45-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2755,23 +2639,23 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-56" class="slide level2 fragment-remove">
+<section id="section-52" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="seasonal-decomposition-4">Seasonal decomposition</h3>
 <p>This is effective in combination with season plots to show seasonal patterns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
-<span id="cb48-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_day, <span class="at">period =</span> <span class="fu">days</span>(<span class="dv">1</span>L)) <span class="sc">+</span></span>
-<span id="cb48-3"><a aria-label="3"></a>  <span class="fu">scale_x_mixtime</span>(</span>
-<span id="cb48-4"><a aria-label="4"></a>    <span class="at">time_breaks =</span> <span class="fu">hours</span>(<span class="dv">6</span>L),</span>
-<span id="cb48-5"><a aria-label="5"></a>    <span class="at">time_labels =</span> <span class="st">"{cyc(hour, day)}h"</span></span>
-<span id="cb48-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
+<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_day, <span class="at">period =</span> <span class="fu">days</span>(<span class="dv">1</span>L)) <span class="sc">+</span></span>
+<span id="cb45-3"><a aria-label="3"></a>  <span class="fu">scale_x_mixtime</span>(</span>
+<span id="cb45-4"><a aria-label="4"></a>    <span class="at">time_breaks =</span> <span class="fu">hours</span>(<span class="dv">6</span>L),</span>
+<span id="cb45-5"><a aria-label="5"></a>    <span class="at">time_labels =</span> <span class="st">"{cyc(hour, day)}h"</span></span>
+<span id="cb45-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-51-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-46-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2779,7 +2663,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-57" class="slide level2 fragment-remove">
+<section id="section-53" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2787,14 +2671,14 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <p>Specific combinations of seasonal patterns can also be computed and plotted.</p>
 <div class="fragment fade-out" data-fragment-index="1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(</span>
-<span id="cb49-3"><a aria-label="3"></a>    season_day <span class="sc">+</span> season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L)</span>
-<span id="cb49-4"><a aria-label="4"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>dcmp <span class="sc">|&gt;</span></span>
+<span id="cb46-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(</span>
+<span id="cb46-3"><a aria-label="3"></a>    season_day <span class="sc">+</span> season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L)</span>
+<span id="cb46-4"><a aria-label="4"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-52-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-47-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2818,7 +2702,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/aaron-burden-Qy-CBKUg_X8-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-58" class="slide level2 fragment-remove">
+<section id="section-54" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2829,22 +2713,22 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Exercise 14</strong></p>
+<p><strong>Exercise 13</strong></p>
 </div>
 <div class="callout-content">
 <p>Use an STL decomposition and <code>gg_season()</code> to clearly show the seasonal patterns in pedestrian traffic.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>ped_dcmp <span class="ot">&lt;-</span> pedestrian <span class="sc">|&gt;</span></span>
-<span id="cb50-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb50-3"><a aria-label="3"></a>  <span class="fu">fill_gaps</span>(<span class="at">Count =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb50-4"><a aria-label="4"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(Count)) <span class="sc">|&gt;</span></span>
-<span id="cb50-5"><a aria-label="5"></a>  <span class="fu">components</span>()</span>
-<span id="cb50-6"><a aria-label="6"></a>ped_dcmp <span class="sc">|&gt;</span></span>
-<span id="cb50-7"><a aria-label="7"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>ped_dcmp <span class="ot">&lt;-</span> pedestrian <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a aria-label="3"></a>  <span class="fu">fill_gaps</span>(<span class="at">Count =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb47-4"><a aria-label="4"></a>  <span class="fu">model</span>(<span class="fu">STL</span>(Count)) <span class="sc">|&gt;</span></span>
+<span id="cb47-5"><a aria-label="5"></a>  <span class="fu">components</span>()</span>
+<span id="cb47-6"><a aria-label="6"></a>ped_dcmp <span class="sc">|&gt;</span></span>
+<span id="cb47-7"><a aria-label="7"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-53-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-48-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2855,18 +2739,18 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-59" class="slide level2 fragment-remove">
+<section id="section-55" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="seasonal-decomposition-7">Seasonal decomposition</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
-<span id="cb51-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_year, <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_year, <span class="at">period =</span> <span class="fu">years</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-54-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-49-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2874,18 +2758,18 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-60" class="slide level2 fragment-remove">
+<section id="section-56" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <h3 id="seasonal-decomposition-8">Seasonal decomposition</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
-<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a aria-label="2"></a>  <span class="fu">gg_season</span>(season_week, <span class="at">period =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/unnamed-chunk-55-1.png" width="960"></p>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-50-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2908,7 +2792,7 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div></div>
 <p><img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right"></p>
 </section>
-<section id="section-61" class="slide level2 fragment-remove">
+<section id="section-57" class="slide level2 fragment-remove">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -2928,22 +2812,131 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </div>
 <div class="fragment fade-out" data-fragment-index="1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
-<span id="cb53-2"><a aria-label="2"></a>  <span class="fu">as_tsibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb53-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb53-4"><a aria-label="4"></a>    <span class="at">Weekday =</span></span>
-<span id="cb53-5"><a aria-label="5"></a>      <span class="fu">day_of_week</span>(Date_Time) <span class="sc">&lt;</span> <span class="fu">day_of_week</span>(<span class="dv">6</span>L)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>ped_dcmp <span class="sc">|&gt;</span></span>
+<span id="cb50-2"><a aria-label="2"></a>  <span class="fu">as_tsibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb50-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb50-4"><a aria-label="4"></a>    <span class="at">Weekday =</span></span>
+<span id="cb50-5"><a aria-label="5"></a>      <span class="fu">day_of_week</span>(Date_Time) <span class="sc">&lt;</span> <span class="fu">day_of_week</span>(<span class="dv">6</span>L)</span>
+<span id="cb50-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb50-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb50-8"><a aria-label="8"></a>    <span class="at">x =</span> Date_Time, <span class="at">y =</span> season_day <span class="sc">+</span> season_week,</span>
+<span id="cb50-9"><a aria-label="9"></a>    <span class="at">colour =</span> Weekday, <span class="at">group =</span> <span class="dv">1</span></span>
+<span id="cb50-10"><a aria-label="10"></a>  )) <span class="sc">+</span></span>
+<span id="cb50-11"><a aria-label="11"></a>  <span class="fu">geom_time_line</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb50-12"><a aria-label="12"></a>  <span class="fu">coord_loop</span>(<span class="at">time_loops =</span> <span class="fu">days</span>(<span class="dv">1</span>L)) <span class="sc">+</span></span>
+<span id="cb50-13"><a aria-label="13"></a>  <span class="fu">scale_x_mixtime</span>(<span class="at">time_breaks =</span> <span class="fu">hours</span>(<span class="dv">6</span>L),</span>
+<span id="cb50-14"><a aria-label="14"></a>    <span class="at">time_labels =</span> <span class="st">"{cyc(hour, day)}h"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="fragment fade-up" data-fragment-index="1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-52-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right"></p>
+</section>
+<section id="section-58" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
+<h3 id="calendar-plots-1">Calendar plots</h3>
+<p>When seasonal patterns interact, or some days are different, look at each day directly.</p>
+<p>Calendar layouts reveal sub-daily patterns and holidays.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>vic_elec <span class="sc">|&gt;</span></span>
+<span id="cb51-2"><a aria-label="2"></a>  <span class="fu">filter</span>(</span>
+<span id="cb51-3"><a aria-label="3"></a>    <span class="fu">yearmonth</span>(Time) <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(<span class="st">"2012 Apr"</span>)</span>
+<span id="cb51-4"><a aria-label="4"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb51-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb51-6"><a aria-label="6"></a>    <span class="at">x =</span> Time, <span class="at">y =</span> Demand,</span>
+<span id="cb51-7"><a aria-label="7"></a>    <span class="at">colour =</span> Holiday, <span class="at">group =</span> <span class="dv">1</span></span>
+<span id="cb51-8"><a aria-label="8"></a>  )) <span class="sc">+</span></span>
+<span id="cb51-9"><a aria-label="9"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb51-10"><a aria-label="10"></a>  <span class="fu">coord_calendar</span>(</span>
+<span id="cb51-11"><a aria-label="11"></a>    <span class="at">rows =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L), <span class="at">cols =</span> <span class="fu">months</span>(<span class="dv">2</span>L)</span>
+<span id="cb51-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+
+<img data-src="../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg" class="image-left r-stretch"></section>
+<section id="section-59" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+
+</div><div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-54-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><img data-src="../backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg" class="image-left"></p>
+</section>
+<section id="section-60" class="slide level2 fragment-remove">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<h3 id="calendar-plots-2">Calendar plots</h3>
+<div class="callout callout-caution callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Exercise 14</strong></p>
+</div>
+<div class="callout-content">
+<p>Create a calendar plot for the first few months of pedestrians at Southern Cross Station.</p>
+<p>Here’s some code to get you started.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>pedestrian <span class="sc">|&gt;</span> </span>
+<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb52-3"><a aria-label="3"></a>  <span class="fu">filter</span>(<span class="fu">yearmonth</span>(Date_Time) <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(???)) <span class="sc">|&gt;</span> </span>
+<span id="cb52-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ???, <span class="at">y =</span> ???)) <span class="sc">+</span> </span>
+<span id="cb52-5"><a aria-label="5"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span> </span>
+<span id="cb52-6"><a aria-label="6"></a>  coord_???(<span class="at">rows =</span> ???, <span class="at">cols =</span> ???)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Can you see any holiday effects?</p>
+</div>
+</div>
+</div>
+</div></div>
+
+<img data-src="../backgrounds/nao-takabayashi-dh_2ouVgIYY-unsplash.jpg" class="image-right r-stretch"></section>
+<section id="section-61" class="slide level2 fragment-remove">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<h3 id="calendar-plots-3">Calendar plots</h3>
+<div class="fragment fade-out" data-fragment-index="1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>pedestrian <span class="sc">|&gt;</span></span>
+<span id="cb53-2"><a aria-label="2"></a>  <span class="fu">filter</span>(Sensor <span class="sc">==</span> <span class="st">"Southern Cross Station"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb53-3"><a aria-label="3"></a>  <span class="fu">filter</span>(</span>
+<span id="cb53-4"><a aria-label="4"></a>    <span class="fu">yearmonth</span>(Date_Time) <span class="sc">&lt;=</span></span>
+<span id="cb53-5"><a aria-label="5"></a>      <span class="fu">yearmonth</span>(<span class="st">"2015 Apr"</span>)</span>
 <span id="cb53-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb53-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb53-8"><a aria-label="8"></a>    <span class="at">x =</span> Date_Time, <span class="at">y =</span> season_day <span class="sc">+</span> season_week,</span>
-<span id="cb53-9"><a aria-label="9"></a>    <span class="at">colour =</span> Weekday, <span class="at">group =</span> <span class="dv">1</span></span>
-<span id="cb53-10"><a aria-label="10"></a>  )) <span class="sc">+</span></span>
-<span id="cb53-11"><a aria-label="11"></a>  <span class="fu">geom_time_line</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb53-12"><a aria-label="12"></a>  <span class="fu">coord_loop</span>(<span class="at">time_loops =</span> <span class="fu">days</span>(<span class="dv">1</span>L)) <span class="sc">+</span></span>
-<span id="cb53-13"><a aria-label="13"></a>  <span class="fu">scale_x_mixtime</span>(</span>
-<span id="cb53-14"><a aria-label="14"></a>    <span class="at">time_breaks =</span> <span class="fu">hours</span>(<span class="dv">6</span>L),</span>
-<span id="cb53-15"><a aria-label="15"></a>    <span class="at">time_labels =</span> <span class="st">"{cyc(hour, day)}h"</span></span>
-<span id="cb53-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb53-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Date_Time, <span class="at">y =</span> Count)) <span class="sc">+</span></span>
+<span id="cb53-8"><a aria-label="8"></a>  <span class="fu">geom_time_line</span>() <span class="sc">+</span></span>
+<span id="cb53-9"><a aria-label="9"></a>  <span class="fu">coord_calendar</span>(</span>
+<span id="cb53-10"><a aria-label="10"></a>    <span class="at">rows =</span> <span class="fu">weeks</span>(<span class="dv">1</span>L), <span class="at">cols =</span> <span class="fu">months</span>(<span class="dv">2</span>L)</span>
+<span id="cb53-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb53-12"><a aria-label="12"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb53-13"><a aria-label="13"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time"</span>, <span class="at">y =</span> <span class="st">"Pedestrian count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment fade-up" data-fragment-index="1">
@@ -3072,8 +3065,16 @@ PlotMorph.register("subseries", function (svg, data, h) {
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">Which series are interesting?</td>
+<td style="text-align: left;">Features</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">What patterns are there?</td>
 <td style="text-align: left;">Time plot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Is it trend or seasonality?</td>
+<td style="text-align: left;">STL decomposition</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">What shape is the seasonality?</td>
@@ -3086,14 +3087,6 @@ PlotMorph.register("subseries", function (svg, data, h) {
 <tr class="even">
 <td style="text-align: left;">Are holidays different?</td>
 <td style="text-align: left;">Calendar plot</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Is it trend or seasonality?</td>
-<td style="text-align: left;">STL decomposition</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Which series are interesting?</td>
-<td style="text-align: left;">Features</td>
 </tr>
 </tbody>
 </table>
